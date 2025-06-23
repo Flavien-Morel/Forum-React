@@ -19,7 +19,7 @@ const Navbar = () =>{
             <ul className="flex gap-3 m-0 p-0 list-none text-[#323232] text-[22px] font-semibold">
               <li>
                 <a
-                  href="#"
+                  href="/"
                   className="inline-block px-1 py-0 bg-[#C2C2C2] border-4 border-black rounded-lg transition hover:bg-[#C2C2C2]"
                 >
                   Accueil
