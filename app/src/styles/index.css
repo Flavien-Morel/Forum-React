@@ -1,0 +1,31 @@
+/*Font*/
+
+@font-face {
+  font-family: 'Pixelify SemiBold';
+  src: url('font/PixelifySans-SemiBold.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Pixelify Bold';
+  src: url('font/PixelifySans-Bold.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Pixelify Medium';
+  src: url('font/PixelifySans-Medium.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Pixelify Regular';
+  src: url('font/PixelifySans-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+/*Tailwind CSS*/
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

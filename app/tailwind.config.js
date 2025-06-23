@@ -5,7 +5,14 @@ export default {
     "./src/**/*.jsx",
   ],
   theme: {
-    extend: {},
-  },
-  plugins: [],
+    extend: {
+      fontFamily: {
+        semibold: ['Pixelify SemiBold'],
+        regular: ['Pixelify Regular'],
+        bold: ['Pixelify Bold'],
+        medium: ['Pixelify Medium'],
+      },
+    },
+    plugins: [],
+  }
 }
