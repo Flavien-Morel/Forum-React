@@ -77,19 +77,6 @@ export default function Profile() {
             <button className="w-full bg-gray-300 text-[#323232] text-[30px] py-2 rounded-xl border border-black hover:bg-gray-200 transition font-regular text-lg">
               Publier
             </button>
-          {/*<h2 className="text-xl font-bold mb-2">Crée un post</h2>
-
-          <div className="w-[100px] h-[100px] flex items-center justify-center">
-              <label for="file-input" classNamr="w-full h-full bg-[#f0f0f0] border-2 border-dashed border-[#ccc] flex items-center justify-center text-[30px] font-bold text-[#666] cursor-pointer rounded-[10px] overflow-hidden relative">
-                  <span>+</span>
-              </label>
-              <input type="file" id="file-input" accept="image/*" />
-          </div>
-
-          <input type="text" placeholder="Titre" className="w-full mb-2 p-2 bg-neutral-800 rounded" />
-          <input type="text" placeholder="Catégorie" className="w-full mb-2 p-2 bg-neutral-800 rounded" />
-          <textarea placeholder="Contenu" className="w-full h-24 p-2 bg-neutral-800 rounded mb-2"></textarea>
-          <button className="w-full bg-green-600 hover:bg-green-700 p-2 rounded">Publier</button>*/}
         </div>
 
         <div className="p-4 rounded-lg bg-cover bg-center bg-no-repeat border-4 border-black flex flex-col h-full"
@@ -131,17 +118,6 @@ export default function Profile() {
             >  
               Se déconnecter
             </button>
-          
-          {/*<h2 className="text-xl font-bold mb-2">Mon profil</h2>
-          <div className="space-y-2">
-            <p>Pseudo : Rendu50</p>
-            <button className="bg-blue-500 hover:bg-blue-600 text-white px-2 py-1 rounded text-sm">Modifier</button>
-            <p>Email : Rendu50@gmail.com</p>
-            <button className="bg-blue-500 hover:bg-blue-600 text-white px-2 py-1 rounded text-sm">Modifier</button>
-            <p>Mot de passe</p>
-            <button className="bg-blue-500 hover:bg-blue-600 text-white px-2 py-1 rounded text-sm">Modifier</button>
-            <button className="bg-red-600 hover:bg-red-700 text-white px-2 py-1 rounded text-sm">Se déconnecter</button>
-          </div>*/}
         </div>
       </section>
 
