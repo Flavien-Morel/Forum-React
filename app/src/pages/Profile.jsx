@@ -1,5 +1,7 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Navbar from "../components/Navbar";
+
+import { logout, onAuthChange } from "../Backend/Auth/Auth";
 
 // Exemple d'import d'image (à adapter selon votre structure)
 import Backround from "../assets/img/Components/Backround.png";
@@ -12,10 +14,21 @@ import BackroundInfo from "../assets/img/HomePage/BackroundInfo.webp";
 import IconBook from "../assets/img/HomePage/Icon/book.png";
 import IconXp from "../assets/img/HomePage/Icon/xp.png";
 import IconFeather from "../assets/img/HomePage/Icon/feather.png";
+import { Navigate } from 'react-router-dom';
 
 export default function Profile() {
+  const [user, setUser] = useState(null);
+  
   const [dateFilter, setDateFilter] = useState('recent');
   const [categoryFilter, setCategoryFilter] = useState('');
+
+  useEffect(() => {
+    const unsubscribe = onAuthChange(setUser);
+    return () => unsubscribe();
+  }, []);
+
+  console.log("User in Profile:", user);
+  
   return (
     <div
       className="min-h-screen text-[#121212] bg-cover flex gap-[2%] flex-wrap content-start"
@@ -79,7 +92,7 @@ export default function Profile() {
           <button className="w-full bg-green-600 hover:bg-green-700 p-2 rounded">Publier</button>*/}
         </div>
 
-        <div className="p-4 rounded-lg bg-cover bg-center bg-no-repeat border-4 border-black"
+        <div className="p-4 rounded-lg bg-cover bg-center bg-no-repeat border-4 border-black flex flex-col h-full"
              style={{ imageRendering: "crisp-edges",
              backgroundImage: `url('${BackroundProfile}')`
              }}
@@ -88,44 +101,34 @@ export default function Profile() {
               Mon profil
             </h2>
             <div className="flex gap-4 w-full">
-            <div className="w-20 h-20 mb-6 rounded-xl border border-black bg-[#8A8A8A] text-[#323232] flex items-center justify-center text-2xl">
-              +
-            </div>
+            <img src={user ? user.photoURL : "..."} className="w-20 h-20 mb-6 rounded-xl border border-black bg-[#8A8A8A] text-[#323232] flex items-center justify-center text-2xl"/>
 
             {/* Pseudo */}
             <div className="text-left ml-16 w-[84%]">
               <div className="bg-[#C2C2C2] text-[#323232] px-4 py-2 rounded-xl border border-black mb-2">
-                Pseudo : flavduS0
+                Pseudo : {user ? user.displayName : "Chargement..."}
               </div>
-              <button className="bg-[#8A8A8A] text-[#323232] px-4 py-1 rounded-full border border-black hover:bg-gray-400 transition">
-                Modifier
-              </button>
             </div>
             </div>
 
             {/* Email */}
             <div className="mb-4 text-left ml-40">
               <div className="bg-[#C2C2C2] text-[#323232] px-4 py-2 rounded-xl border border-black mb-2">
-                Email : flavduS0@gmail.com
+                Email : {user ? user.email : "Chargement..."}
               </div>
-              <button className="bg-[#8A8A8A] text-[#323232] px-4 py-1 rounded-full border border-black hover:bg-gray-400 transition">
-                Modifier
-              </button>
-            </div>
-
-            {/* Mot de passe */}
-            <div className="mb-6 text-left ml-40">
-              <div className="bg-[#C2C2C2] text-[#323232] px-4 py-2 rounded-xl border border-black mb-2">
-                Mot de passe
-              </div>
-              <button className="bg-[#8A8A8A] text-[#323232] px-4 py-1 rounded-full border border-black hover:bg-gray-400 transition">
-                Modifier
-              </button>
             </div>
             
 
             {/* Déconnexion */}
-            <button className="bg-[#C2C2C2] text-[#323232] px-6 py-2 rounded-xl border border-black hover:bg-gray-200 transition">
+            <button className="bg-[#C2C2C2] text-[#323232] px-6 py-2 rounded-xl border border-black hover:bg-gray-200 transition mt-auto mr-auto"
+                    onClick={async () => {
+                      try {
+                            await logout();
+                            window.location.href = "/"; // Redirige vers la page d'accueil après déconnexion
+                      } catch (err) {
+                        console.error("Erreur de déconnexion :", err);
+                      }}}
+            >  
               Se déconnecter
             </button>
           

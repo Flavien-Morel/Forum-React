@@ -1,6 +1,6 @@
 // src/components/Auth.jsx
 import { useEffect, useState } from "react";
-import { login, logout, onAuthChange } from "../Backend/Auth/Auth";
+import { login, onAuthChange } from "../Backend/Auth/Auth";
 
 export default function LoginRegister() {
   const [user, setUser] = useState(null);
@@ -14,10 +14,11 @@ export default function LoginRegister() {
     <div>
       {user ? (
         <>
-          <a onClick={logout}
+          <a
+            href="/profile"
             className="cursor-pointer inline-block px-1 py-0 bg-[#C2C2C2] border-4 border-black rounded-lg transition hover:bg-[#C2C2C2]"
           >
-            {user.displayName}
+            Profile
           </a>
         </>
       ) : (
