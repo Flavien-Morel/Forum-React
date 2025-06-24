@@ -2,6 +2,7 @@ import React from "react";
 
 import logo from "../assets/img/Components/Logo.png";
 import Banner from "../assets/img/Components/Green NavBar.png";
+import LoginRegister from "./LoginRegister";
 
 const Navbar = () =>{
     return (
@@ -42,20 +43,7 @@ const Navbar = () =>{
                 </a>
               </li>
               <li>
-                <a
-                  href="#"
-                  className="inline-block px-1 py-0 bg-[#C2C2C2] border-4 border-black rounded-lg transition hover:bg-[#C2C2C2]"
-                >
-                  Connexion
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#"
-                  className="inline-block px-1 py-0 bg-[#C2C2C2] border-4 border-black rounded-lg transition hover:bg-[#C2C2C2]"
-                >
-                  Inscription
-                </a>
+                <LoginRegister />
               </li>
             </ul>
           </nav>
