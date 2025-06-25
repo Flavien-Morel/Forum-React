@@ -14,7 +14,6 @@ import BackroundInfo from "../assets/img/HomePage/BackroundInfo.webp";
 import IconBook from "../assets/img/HomePage/Icon/book.png";
 import IconXp from "../assets/img/HomePage/Icon/xp.png";
 import IconFeather from "../assets/img/HomePage/Icon/feather.png";
-import { Navigate } from 'react-router-dom';
 
 export default function Profile() {
   const [user, setUser] = useState(null);
@@ -26,8 +25,6 @@ export default function Profile() {
     const unsubscribe = onAuthChange(setUser);
     return () => unsubscribe();
   }, []);
-
-  console.log("User in Profile:", user);
   
   return (
     <div
