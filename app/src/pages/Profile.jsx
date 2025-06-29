@@ -3,7 +3,7 @@ import Navbar from "../components/Navbar";
 import ThreadList from '../components/ThreadList';
 
 import { logout, onAuthChange } from "../Backend/Auth/Auth";
-import { PostThreads } from "../Backend/Threads/PostThreads";
+import { PostThreads } from "../Backend/Threads/CrudThreads";
 
 // Exemple d'import d'image (à adapter selon votre structure)
 import Backround from "../assets/img/Components/Backround.png";
