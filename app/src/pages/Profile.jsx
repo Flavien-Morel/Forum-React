@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import Navbar from "../components/Navbar";
 
 import { logout, onAuthChange } from "../Backend/Auth/Auth";
+import { PostThreads } from "../Backend/Threads/PostThreads";
 
 // Exemple d'import d'image (à adapter selon votre structure)
 import Backround from "../assets/img/Components/Backround.png";
@@ -20,6 +21,19 @@ export default function Profile() {
   
   const [dateFilter, setDateFilter] = useState('recent');
   const [categoryFilter, setCategoryFilter] = useState('');
+
+  const [title, setTitle] = useState("");
+  const [category, setCategory] = useState("");
+  const [content, setContent] = useState("");
+
+  const handleSubmit = () => {
+    if (!title || !content || !user || !category) {
+      alert("Remplis tous les champs");
+      return;
+    }
+
+    PostThreads(title, user.uid, "https://", category, content); // Envoie les données
+  };
 
   useEffect(() => {
     const unsubscribe = onAuthChange(setUser);
@@ -56,11 +70,15 @@ export default function Profile() {
                 <input
                   type="text"
                   placeholder="Titre"
+                  value={title}
+                  onChange={(e) => setTitle(e.target.value)}
                   className="bg-[#8A8A8A] text-[#323232] rounded-full px-4 py-2 border border-black"
                 />
                 <input
                   type="text"
                   placeholder="Catégorie"
+                  value={category}
+                  onChange={(e) => setCategory(e.target.value)}
                   className="bg-[#8A8A8A] text-[#323232] rounded-full px-4 py-2 border border-black"
                 />
               </div>
@@ -69,9 +87,14 @@ export default function Profile() {
             <textarea
               className="w-full h-40 bg-[#8A8A8A] text-[#323232] rounded-2xl p-4 border border-black resize-none mb-4"
               placeholder="Contenu"
+              value={content}
+              onChange={(e) => setContent(e.target.value)}
             />
 
-            <button className="w-full bg-gray-300 text-[#323232] text-[30px] py-2 rounded-xl border border-black hover:bg-gray-200 transition font-regular text-lg">
+            <button 
+              className="w-full bg-gray-300 text-[#323232] text-[30px] py-2 rounded-xl border border-black hover:bg-gray-200 transition font-regular text-lg"
+              onClick={handleSubmit}
+            >
               Publier
             </button>
         </div>
