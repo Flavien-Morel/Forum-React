@@ -3,7 +3,7 @@ import { collection, addDoc, getDocs, orderBy, query} from "firebase/firestore";
 import { db } from "../../Config/firebaseConfig"; // importe ton fichier firebase.js
 
 
-export const PostThreads = async (title, authorId, authorName, url, category, content) => {
+export const CreateThreads = async (title, authorId, authorName, url, category, content) => {
   try {
     const docRef = await addDoc(collection(db, "threads"), {
       title: title,
@@ -22,7 +22,7 @@ export const PostThreads = async (title, authorId, authorName, url, category, co
 };
 
 // 🔄 Récupérer tous les threads (option : tri par date)
-export const getAllThreads = async () => {
+export const GetThreads = async () => {
   try {
     const threadsRef = collection(db, "threads");
     const q = query(threadsRef, orderBy("createdAt", "desc")); // tri du plus récent au plus ancien

@@ -3,7 +3,7 @@ import Navbar from "../components/Navbar";
 import ThreadList from '../components/ThreadList';
 
 import { logout, onAuthChange } from "../Backend/Auth/Auth";
-import { PostThreads } from "../Backend/Threads/CrudThreads";
+import { CreateThreads } from "../Backend/Threads/CrudThreads";
 
 // Exemple d'import d'image (à adapter selon votre structure)
 import Backround from "../assets/img/Components/Backround.png";
@@ -32,7 +32,7 @@ export default function Profile() {
       return;
     }
 
-    PostThreads(title, user.uid, user.displayName,"https://", category, content); // Envoie les données
+    CreateThreads(title, user.uid, user.displayName,"https://", category, content); // Envoie les données
   };
 
   useEffect(() => {

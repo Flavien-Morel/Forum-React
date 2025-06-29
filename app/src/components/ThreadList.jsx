@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { getAllThreads } from "../Backend/Threads/CrudThreads";
+import { GetThreads } from "../Backend/Threads/CrudThreads";
 import BackroundInfo from "../assets/img/HomePage/BackroundInfo.webp";
 
 import IconBook from "../assets/img/HomePage/Icon/book.png";
@@ -14,7 +14,7 @@ const ThreadList = () => {
   useEffect(() => {
     const fetchThreads = async () => {
       try {
-        const data = await getAllThreads();
+        const data = await GetThreads();
         setThreads(data);
       } catch (err) {
         alert("Erreur lors du chargement des threads");
