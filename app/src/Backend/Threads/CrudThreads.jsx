@@ -22,10 +22,10 @@ export const CreateThreads = async (title, authorId, authorName, url, category, 
 };
 
 // 🔄 Récupérer tous les threads (option : tri par date)
-export const GetThreads = async () => {
+export const GetThreads = async (Filtre = "desc") => {
   try {
     const threadsRef = collection(db, "threads");
-    const q = query(threadsRef, orderBy("createdAt", "desc")); // tri du plus récent au plus ancien
+    const q = query(threadsRef, orderBy("createdAt", Filtre)); // tri du plus récent au plus ancien
     const snapshot = await getDocs(q);
 
     return snapshot.docs.map(doc => ({

@@ -19,7 +19,8 @@ import IconFeather from "../assets/img/HomePage/Icon/feather.png";
 export default function Profile() {
   const [user, setUser] = useState(null);
   
-  const [dateFilter, setDateFilter] = useState('recent');
+  //Filtre
+  const [dateFilter, setDateFilter] = useState('desc');
   const [categoryFilter, setCategoryFilter] = useState('');
 
   const [title, setTitle] = useState("");
@@ -162,8 +163,8 @@ export default function Profile() {
                     onChange={(e) => setDateFilter(e.target.value)}
                     className="border-black border-2 rounded-[15px] px-2 py-1 mx-2 bg-[#8A8A8A]"
                   >
-                    <option value="recent">Plus récent</option>
-                    <option value="ancien">Plus ancien</option>
+                    <option value="desc">Plus récent</option>
+                    <option value="asc">Plus ancien</option>
                   </select>
                 </div>
                 
@@ -186,7 +187,11 @@ export default function Profile() {
             </div>
         </div>
 
-        <ThreadList />
+        <ThreadList 
+          dateFilter={dateFilter} 
+          categoryFilter={categoryFilter} 
+        />
+
 
       </section>
 
