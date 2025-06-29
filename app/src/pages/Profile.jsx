@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import Navbar from "../components/Navbar";
+import ThreadList from '../components/ThreadList';
 
 import { logout, onAuthChange } from "../Backend/Auth/Auth";
 import { PostThreads } from "../Backend/Threads/PostThreads";
@@ -10,7 +11,6 @@ import BackroundProfile from "../assets/img/ProfilePage/Top_Craft.png";
 import BackroundPostEdit from "../assets/img/ProfilePage/smithing_table_side.png";
 import BackroundPost from "../assets/img/HomePage/BackroundPost.png";
 import BackroundThreads from "../assets/img/ThreadPage/BackroundThread.png";
-import BackroundInfo from "../assets/img/HomePage/BackroundInfo.webp";
 
 import IconBook from "../assets/img/HomePage/Icon/book.png";
 import IconXp from "../assets/img/HomePage/Icon/xp.png";
@@ -32,7 +32,7 @@ export default function Profile() {
       return;
     }
 
-    PostThreads(title, user.uid, "https://", category, content); // Envoie les données
+    PostThreads(title, user.uid, user.displayName,"https://", category, content); // Envoie les données
   };
 
   useEffect(() => {
@@ -185,16 +185,9 @@ export default function Profile() {
               </div>
             </div>
         </div>
-        <Thread
-            title="Votre meilleur build médiéval ?"
-            meta="Posté par BuilderPro31 • 14 juin 2025 "
-            excerpt="Montrez vos châteaux, villages ou forteresses médiévales. Screens, seeds, ressources pack... Tout est bon à partager !"
-          />
-        <Thread
-          title="[Guide] Bien débuter en Redstone"
-          meta="Posté par RedstonerFR • 13 juin 2025 "
-          excerpt="Petit tuto pour ceux qui veulent comprendre les bases : portes logiques, systèmes simples, circuits d'automatisation..."
-        />
+
+        <ThreadList />
+
       </section>
 
       {/* Mes commentaires */}
@@ -318,101 +311,6 @@ function Message({meta, excerpt }) {
             Répondre
             <img src={IconFeather} alt="Répondre" className="w-[29px] h-[29px]" />
           </button>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-// Composant Thread pour un sujet du forum
-function Thread({ title, meta, excerpt }) {
-  return (
-    <div
-    className="thread-backround border-4 border-black bg-cover bg-center rounded-lg shadow-lg px-4 pt-6 mb-3"
-    style={{ imageRendering: "crisp-edges",
-             backgroundImage: `url('${BackroundInfo}')`
-    }}>
-
-      <div className="thread border-4 border-black p-3 rounded-lg font-bold bg-[#A09172aa] text-[#cfcfcf] relative mb-6">
-        <div className="thread-title text-[30px] font-bold text-[#D0FA98] mb-1"
-             style={{ textShadow: `
-                        1px 1px 0 #302101,
-                        -1px 1px 0 #302101,
-                        1px -1px 0 #302101,
-                        -1px -1px 0 #302101,
-                        0 1px 0 #302101,
-                        1px 0 0 #302101,
-                        0 -1px 0 #302101,
-                        -1px 0 0 #302101
-                      `
-              }}>
-          {title}
-        </div>
-        <div className="thread-meta text-[22px] text-[#66B152] mb-2"
-             style={{ textShadow: `
-                        1px 1px 0 #392604,
-                        -1px 1px 0 #392604,
-                        1px -1px 0 #392604,
-                        -1px -1px 0 #392604,
-                        0 1px 0 #392604,
-                        1px 0 0 #392604,
-                        0 -1px 0 #392604,
-                        -1px 0 0 #392604
-                      `}}>
-          {meta}
-        </div>
-        <div className="thread-excerpt text-[25px] text-[#675C43] mb-2 drop-shadow"
-             style={{ textShadow: `
-                        2px 2px 0 #A09172,
-                        -2px 2px 0 #A09172,
-                        2px -2px 0 #A09172,
-                        -2px -2px 0 #A09172,
-                        0 2px 0 #A09172,
-                        2px 0 0 #A09172,
-                        0 -2px 0 #A09172,
-                        -2px 0 0 #A09172
-                      `}}>
-          {excerpt}
-        </div>
-        {/* Actions (exemple) */}
-        <div className="thread-actions flex items-center justify-between gap-4 px-2 py-1">
-          <div className="eyes-counter flex items-center bg-[#C2C2C2] border-2 border-black rounded px-2 py-1 text-[#89ED37] text-[17px] cursor-pointer"
-               style={{ textShadow: `
-                        1px 1px 0 #213D09,
-                        -1px 1px 0 #213D09,
-                        1px -1px 0 #213D09,
-                        -1px -1px 0 #213D09,
-                        0 1px 0 #213D09,
-                        1px 0 0 #213D09,
-                        0 -1px 0 #213D09,
-                        -1px 0 0 #213D09
-                      `}}>
-            <img src={IconXp} alt="Vue" className="w-[28px] h-[28px] mr-1" />
-            120
-          </div>
-          <div className="message-btn-container flex items-center">
-            <button className="message-btn flex items-center bg-[#C2C2C2] text-[#323232] border-2 border-black rounded px-2 py-1 text-[17px] font-semibold">
-              Message
-              <img src={IconBook} alt="Msg" className="w-[25px] h-[25px] mr-1 ml-1" />
-              <span className="text-[#89ED37] py-px rounded-full ml-1 text-[17px]"
-                    style={{ textShadow: `
-                        1px 1px 0 #213D09,
-                        -1px 1px 0 #213D09,
-                        1px -1px 0 #213D09,
-                        -1px -1px 0 #213D09,
-                        0 1px 0 #213D09,
-                        1px 0 0 #213D09,
-                        0 -1px 0 #213D09,
-                        -1px 0 0 #213D09
-                      `}}>
-                5
-              </span>
-            </button>
-            <button className="reply-btn flex items-center bg-[#C2C2C2] text-[#323232] border-2 border-black rounded pl-2 pr-1 py-[4px] text-[17px] font-semibold ml-3">
-              Répondre
-              <img src={IconFeather} alt="Répondre" className="w-[29px] h-[29px]" />
-            </button>
-          </div>
         </div>
       </div>
     </div>
