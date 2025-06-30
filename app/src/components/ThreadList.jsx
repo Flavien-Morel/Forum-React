@@ -38,19 +38,25 @@ const ThreadList = ({ dateFilter = "desc", categoryFilter = "" }) => { // 1. Ajo
             }}>
         
               <div className="thread border-4 border-black p-3 rounded-lg font-bold bg-[#A09172aa] text-[#cfcfcf] relative mb-6">
-                <div className="thread-title text-[30px] font-bold text-[#D0FA98] mb-1"
-                     style={{ textShadow: `
-                                1px 1px 0 #302101,
-                                -1px 1px 0 #302101,
-                                1px -1px 0 #302101,
-                                -1px -1px 0 #302101,
-                                0 1px 0 #302101,
-                                1px 0 0 #302101,
-                                0 -1px 0 #302101,
-                                -1px 0 0 #302101
-                              `
-                      }}>
-                  {thread.title}
+                <div className="flex justify-between">
+                    <div className="thread-title text-[30px] font-bold text-[#D0FA98] mb-1"
+                         style={{ textShadow: `
+                                    1px 1px 0 #302101,
+                                    -1px 1px 0 #302101,
+                                    1px -1px 0 #302101,
+                                    -1px -1px 0 #302101,
+                                    0 1px 0 #302101,
+                                    1px 0 0 #302101,
+                                    0 -1px 0 #302101,
+                                    -1px 0 0 #302101
+                                  `
+                          }}>
+                      {thread.title}
+                    </div>
+                    <div className="flex gap-3 mb-auto mt-1 font-regular">
+                        <button type="submit" className="bg-[#8A8A8A] text-[#323232] rounded-full px-2 py-1 border border-black hover:bg-[#777777] transition">Supprimer</button>
+                        <button type="reset" className="bg-[#8A8A8A] text-[#323232] rounded-full px-2 py-1 border border-black hover:bg-[#777777] transition">Modifier</button>
+                    </div>
                 </div>
                 <div className="thread-meta text-[22px] text-[#66B152] mb-2"
                      style={{ textShadow: `
