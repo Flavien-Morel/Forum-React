@@ -70,7 +70,7 @@ const ThreadList = ({ key = 0, userId = "null", dateFilter = "desc", categoryFil
           >
             <div className="thread border-4 border-black p-3 rounded-lg font-bold bg-[#A09172aa] text-[#cfcfcf] relative mb-6">
               {editingThreadId === thread.id ? (
-                <div>
+                <div onClick={(e) => {e.stopPropagation();}}>
                   <input type="text" value={editForm.title} onChange={e => setEditForm({ ...editForm, title: e.target.value })} className="w-full p-2 mb-2 rounded text-black" placeholder="Titre" />
                   <textarea value={editForm.content} onChange={e => setEditForm({ ...editForm, content: e.target.value })} className="w-full p-2 mb-2 rounded text-black" placeholder="Contenu" />
                   <div className="flex gap-2">
@@ -99,11 +99,27 @@ const ThreadList = ({ key = 0, userId = "null", dateFilter = "desc", categoryFil
                     {thread.title}</div>
                     {isAuthor && (
                       <div className="flex gap-3 mb-auto mt-1 font-regular">
-                        <button onClick={() => handleDelete(thread.id)} className="bg-[#8A8A8A] text-[#323232] rounded-full px-2 py-1 border border-black hover:bg-[#777777] transition">Supprimer</button>
-                        <button onClick={() => {
-                          setEditingThreadId(thread.id);
-                          setEditForm({ title: thread.title, content: thread.content });
-                        }} className="bg-[#8A8A8A] text-[#323232] rounded-full px-2 py-1 border border-black hover:bg-[#777777] transition">Modifier</button>
+                        <button
+                          onClick={(e) => {
+                            e.stopPropagation(); // Empêche la propagation du clic vers le parent
+                            handleDelete(thread.id);
+                          }}
+                          className="bg-[#8A8A8A] text-[#323232] rounded-full px-2 py-1 border border-black hover:bg-[#777777] transition"
+                        >
+                          Supprimer
+                        </button>
+                        
+                        <button
+                          onClick={(e) => {
+                            e.stopPropagation(); // Empêche la propagation du clic vers le parent
+                            setEditingThreadId(thread.id);
+                            setEditForm({ title: thread.title, content: thread.content });
+                          }}
+                          className="bg-[#8A8A8A] text-[#323232] rounded-full px-2 py-1 border border-black hover:bg-[#777777] transition"
+                        >
+                          Modifier
+                        </button>
+
                       </div>
                     )}
                   </div>
