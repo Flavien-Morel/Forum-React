@@ -5,6 +5,8 @@ import { GetThreads, deleteThread, updateThread } from "../Backend/Threads/CrudT
 import BackroundInfo from "../assets/img/HomePage/BackroundInfo.webp";
 import { getAuth } from "firebase/auth";
 
+import { FormatDate, updateDate } from "./Utils.jsx"
+
 import IconBook from "../assets/img/HomePage/Icon/book.png";
 import IconXp from "../assets/img/HomePage/Icon/xp.png";
 import IconFeather from "../assets/img/HomePage/Icon/feather.png";
@@ -54,23 +56,6 @@ const ThreadList = ({ key = 0, userId = "null", dateFilter = "desc", categoryFil
   };
 
   if (loading) return <div className="text-white p-4">Chargement...</div>;
-
-  //Format Date
-const FormatDate = (dateObj) => {
-    //Time
-  let date = dateObj?.toDate
-    ? dateObj.toDate()
-    : new Date(dateObj?.seconds * 1000);
-    //Positionne
-  return date?.toLocaleDateString('fr-FR', {
-    day: 'numeric', month: 'long', year: 'numeric'
-  }) || "";
-};
-
-const updateDate = (date) => {
-    if (!date) return;
-    return "Modifier le " + FormatDate(date)
-}
 
   return (
     <div className="space-y-4 p-4">
