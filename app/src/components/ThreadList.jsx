@@ -52,16 +52,27 @@ const ThreadList = ({ userId = "null", dateFilter = "desc", categoryFilter = "",
 
   if (loading) return <div className="text-white p-4">Chargement...</div>;
 
+  //Format Date
+const FormatDate = (dateObj) => {
+    //Time
+  let date = dateObj?.toDate
+    ? dateObj.toDate()
+    : new Date(dateObj?.seconds * 1000);
+    //Positionne
+  return date?.toLocaleDateString('fr-FR', {
+    day: 'numeric', month: 'long', year: 'numeric'
+  }) || "";
+};
+
+const updateDate = (date) => {
+    if (!date) return;
+    return "Modifier le " + FormatDate(date)
+}
+
   return (
     <div className="space-y-4 p-4">
       {threads.map(thread => {
-        let date = thread.createdAt?.toDate
-          ? thread.createdAt.toDate()
-          : new Date(thread.createdAt?.seconds * 1000);
 
-        const dateString = date?.toLocaleDateString('fr-FR', {
-          day: 'numeric', month: 'long', year: 'numeric'
-        }) || "";
 
         const isAuthor = user?.uid === thread.authorId && location.pathname === '/profile';
 
@@ -117,7 +128,8 @@ const ThreadList = ({ userId = "null", dateFilter = "desc", categoryFilter = "",
                               0 -1px 0 #392604,
                               -1px 0 0 #392604
                             `}}>
-                  Posté par {thread.authorName} • {dateString}</div>
+                  Posté par {thread.authorName} • {FormatDate(thread.createdAt)}</div>
+                  <span className="opacity-45 text-[17px]">{updateDate(thread.updatedAt)}</span>
                   <div className="thread-excerpt text-[25px] text-[#675C43] mb-2 drop-shadow"
                        style={{ textShadow: `
                               2px 2px 0 #A09172,
