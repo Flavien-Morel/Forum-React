@@ -5,6 +5,7 @@ import {
   where, 
   orderBy, 
   getDocs,
+  getDoc,
   doc,
   deleteDoc,
   addDoc,
@@ -59,38 +60,51 @@ export const deleteThread = async (threadId) => {
   }
 };
 
-// 🔄 Récupérer tous les threads (option : tri par date)
+// 🔄 Récupérer tous les threads
 export const GetThreads = async (
-  userId = "null", 
-  Filtre = "desc", 
-  threadsLimit = null // Nouveau paramètre optionnel
+  userId = "null",
+  Filtre = "desc",
+  threadsLimit = null,
+  threadId = null 
 ) => {
   try {
+    // ✅ 1. Si un ID est fourni → on récupère le thread unique
+    if (threadId) {
+      const docRef = doc(db, "threads", threadId);
+      const docSnap = await getDoc(docRef);
+      if (docSnap.exists()) {
+        return [{ id: docSnap.id, ...docSnap.data() }];
+      } else {
+        console.warn("⚠️ Aucun thread trouvé avec cet ID :", threadId);
+        return []; 
+      }
+    }
+
+    // ✅ 2. Sinon → récupérer plusieurs threads
     const constraints = [];
-    
+
     if (userId !== "null") {
       constraints.push(where("authorId", "==", userId));
     }
-    
+
     constraints.push(orderBy("createdAt", Filtre));
-    
+
     let q = query(collection(db, "threads"), ...constraints);
-    
-    // Ajout de la limite si spécifiée
+
     if (threadsLimit && typeof threadsLimit === "number" && threadsLimit > 0) {
       q = query(q, limit(threadsLimit));
     }
-    
+
     const snapshot = await getDocs(q);
 
     return snapshot.docs.map(doc => ({
       id: doc.id,
       ...doc.data()
     }));
+
   } catch (err) {
     console.error("❌ Erreur de lecture Firestore :", err);
     throw err;
   }
 };
-
 

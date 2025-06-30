@@ -1,5 +1,9 @@
-import React from "react";
+import { useEffect, useState } from "react"
+import { useParams } from "react-router-dom";
 import Navbar from "../components/Navbar";
+
+import { GetThreads } from "../Backend/Threads/CrudThreads";
+import { FormatDate, updateDate } from "../components/Utils";
 
 // Exemple d'import d'image (à adapter selon votre structure)
 import Backround from "../assets/img/Components/Backround.png";
@@ -11,6 +15,33 @@ import IconXp from "../assets/img/HomePage/Icon/xp.png";
 import IconFeather from "../assets/img/HomePage/Icon/feather.png";
 
 export default function Thread() {
+  const { id } = useParams();
+  const [thread, setThread] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchThread = async () => {
+      try {
+        const data = await GetThreads(null, null, null, id);
+
+        if (data.length >= 0) {
+          setThread(data[0]);
+        } else {
+          console.error("❌ Aucun thread trouvé");
+        }
+      } catch (err) {
+        console.error("❌ Erreur de chargement :", err);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchThread();
+  }, [id]);
+
+  if (loading) return <div className="text-white p-4">Chargement du thread...</div>;
+  if (!thread) return <div className="text-red-600 p-4">Thread introuvable ❌</div>;
+
   return (
     <div
       className="min-h-screen text-[#121212] bg-cover flex gap-[2%] flex-wrap content-start"
@@ -43,7 +74,7 @@ export default function Thread() {
                           -1px 0 0 #302101
                         `
                 }}>
-            Test
+            {thread.title}
           </div>
           <div className="thread-meta text-[22px] text-[#66B152] mb-2"
                style={{ textShadow: `
@@ -56,8 +87,8 @@ export default function Thread() {
                           0 -1px 0 #392604,
                           -1px 0 0 #392604
                         `}}>
-            Voila Voila
-          </div>
+            Posté par {thread.authorName} • {FormatDate(thread.createdAt)}</div>
+            <span className="opacity-45 text-[17px]">{updateDate(thread.updatedAt)}</span>
           <div className="thread-excerpt text-[25px] text-[#675C43] mb-2 drop-shadow"
                style={{ textShadow: `
                           2px 2px 0 #A09172,
@@ -69,7 +100,7 @@ export default function Thread() {
                           0 -2px 0 #A09172,
                           -2px 0 0 #A09172
                         `}}>
-            AU zut
+            {thread.content}
           </div>
           {/* Actions (exemple) */}
           <div className="thread-actions flex items-center justify-between gap-4 px-2 py-1">
