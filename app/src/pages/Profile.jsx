@@ -192,6 +192,7 @@ export default function Profile() {
             userId={user.uid}
             dateFilter={dateFilter} 
             categoryFilter={categoryFilter} 
+            threadsLimit='null'
           />
         )}
 

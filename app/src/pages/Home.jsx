@@ -1,5 +1,6 @@
 import React from "react";
 import Navbar from "../components/Navbar";
+import ThreadList from "../components/ThreadList";
 
 // Exemple d'import d'image (à adapter selon votre structure)
 import Backround from "../assets/img/Components/Backround.png";
@@ -60,25 +61,8 @@ export default function Home() {
           Derniers sujets du forum
         </h2>
           {/* Exemple de thread */}
-          <Thread
-            title="Votre meilleur build médiéval ?"
-            meta="Posté par BuilderPro31 • 14 juin 2025 "
-            excerpt="Montrez vos châteaux, villages ou forteresses médiévales. Screens, seeds, ressources pack... Tout est bon à partager !"
-          />
-          <Thread
-            title="[Guide] Bien débuter en Redstone"
-            meta="Posté par RedstonerFR • 13 juin 2025 "
-            excerpt="Petit tuto pour ceux qui veulent comprendre les bases : portes logiques, systèmes simples, circuits d'automatisation..."
-          />
-          <Thread
-            title="Serveur survie - Recherche joueurs"
-            meta="Posté par AlexCraft • 12 juin 2025 "
-            excerpt="On lance un petit serveur vanilla avec quelques plugins qualité de vie. Ambiance chill, 18+, whitelist !"
-          />
-          <Thread
-            title="Comment vaincre le Warden ?"
-            meta="Posté par DarkExplorer • 11 juin 2025 "
-            excerpt="J’ai essayé 4 fois… impossible. Vous avez des astuces ? Armure, potions, stratégie ? Je prends tout !"
+          <ThreadList 
+            threadsLimit={5} // Récupère seulement 10 threads
           />
       </main>
 
