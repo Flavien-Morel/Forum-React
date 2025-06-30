@@ -62,10 +62,9 @@ const CommentsList = ({ threadId }) => {
   if (loading) return <p className="text-white">Chargement des commentaires...</p>;
 
   return (
-    <div className="text-[#1a1a1a] p-4 mt-4">
-      <h3 className="text-xl font-bold mb-3">Commentaires</h3>
+    <div className="text-[#1a1a1a] p-4">
 
-      <div className="mt-4">
+      <div className="mb-6">
         <textarea
           className="w-full border border-gray-500 rounded p-2 text-black"
           rows={2}
@@ -75,16 +74,40 @@ const CommentsList = ({ threadId }) => {
         />
         <button
           onClick={handleAddComment}
-          className="mt-2 bg-green-600 text-white px-4 py-1 rounded hover:bg-green-700"
+          className="flex bg-[#C2C2C2] text-[#323232] text-center border-2 border-black rounded pl-2 pr-1 pt-[4px] text-[17px] font-semibold mt-2"
         >
-          Publier
+          Publier <img src={IconFeather} alt="Répondre" className="w-[29px] h-[29px] translate-y-[-3px]" />
         </button>
       </div>
 
       {comments.map(comment => (
-        <div key={comment.id} className="thread border-4 border-black p-3 text-[#000000] relative mb-6 ml-60 mr-60">
-          <div className="thread-meta text-[30px] mb-2 font-bold">
+        <div key={comment.id} className="thread border-4 border-black p-3 text-[#000000] relative mb-6">
+          <div className="flex justify-between thread-meta text-[30px] mb-2 font-bold">
             {comment.authorName} • {FormatDate(comment.createdAt)}
+            {user && user.uid === comment.authorId && (
+              <div className="flex gap-2 mb-auto mt-1 font-regular">
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation(); // Empêche la propagation du clic vers le parent
+                    handleDelete(thread.id);
+                  }}
+                  className="bg-[#8A8A8A] text-[#323232] text-[15px] rounded-full px-2 py-1 border border-black hover:bg-[#777777] transition"
+                >
+                  Supprimer
+                </button>
+              
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation(); // Empêche la propagation du clic vers le parent
+                    setEditingThreadId(thread.id);
+                    setEditForm({ title: thread.title, content: thread.content });
+                  }}
+                  className="bg-[#8A8A8A] text-[#323232] text-[15px] rounded-full px-2 py-1 border border-black hover:bg-[#777777] transition"
+                >
+                  Modifier
+                </button>
+              </div>
+            )}
           </div>
           <div className="thread-excerpt text-[25px] mb-2 drop-shadow">
             {comment.content}

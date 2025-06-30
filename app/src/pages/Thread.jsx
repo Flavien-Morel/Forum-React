@@ -20,6 +20,10 @@ export default function Thread() {
   const [thread, setThread] = useState(null);
   const [loading, setLoading] = useState(true);
 
+  //Filtre
+  const [dateFilter, setDateFilter] = useState('desc');
+  const [categoryFilter, setCategoryFilter] = useState('');
+
   useEffect(() => {
     const fetchThread = async () => {
       try {
@@ -149,12 +153,51 @@ export default function Thread() {
 
       {/* Main */}
       <main
-        className="w-[99%] mx-auto px-2 ml-6 bg-center bg-cover bg-no-repeat rounded-lg pt-20 pb-28"
+        className="w-[99%] mx-auto px-2 ml-6 bg-center bg-cover bg-no-repeat rounded-lg pt-10 pb-16"
         style={{ imageRendering: "crisp-edges",
                  backgroundImage: `url(${BackroundThreads})`,
                   backgroundSize: "100% 100%"
          }}
       >
+        <div className="ml-48 mr-60">
+          <div className="p-2 flex justify-between items-center text-sm rounded">
+            <h2 className="font-bold  flex items-center bg-[#C2C2C2] text-[#000] border-4 border-black rounded-lg px-2 py-2 text-[27px]">
+              Mes Commentaires
+            </h2>
+              <div className="font-bold  flex items-center bg-[#C2C2C2] text-[#000] border-4 border-black rounded-lg px-1 py-1 text-[15px]">
+                <div>
+                    <label htmlFor="filter-date" className="font-medium mb-1">
+                      Filtrer par date :
+                    </label>
+                    <select
+                      id="filter-date"
+                      value={dateFilter}
+                      onChange={(e) => setDateFilter(e.target.value)}
+                      className="border-black border-2 rounded-[15px] px-2 py-1 mx-2 bg-[#8A8A8A]"
+                    >
+                      <option value="desc">Plus récent</option>
+                      <option value="asc">Plus ancien</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label htmlFor="filter-category" className="font-medium mb-1">
+                      Filtrer par catégorie :
+                    </label>
+                    <select
+                      id="filter-category"
+                      value={categoryFilter}
+                      onChange={(e) => setCategoryFilter(e.target.value)}
+                      className="border-black border-2 rounded-[15px] px-2 py-1 mx-2 bg-[#8A8A8A]"
+                    >
+                      <option value="">Toutes les catégories</option>
+                      <option value="Prison">Prison</option>
+                      <option value="Bedwars">Bedwars</option>
+                      <option value="Serveur">Serveur</option>
+                    </select>
+                </div>
+              </div>
+          </div>
           {/* Exemple de thread */}
           <CommentsList threadId={id} />
           {/*<Message
@@ -177,6 +220,7 @@ export default function Thread() {
             meta="Posté par DarkExplorer • 11 juin 2025 "
             excerpt="J’ai essayé 4 fois… impossible. Vous avez des astuces ? Armure, potions, stratégie ? Je prends tout !"
           />*/}
+        </div>
       </main>
 
       {/* Footer */}
