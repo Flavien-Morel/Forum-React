@@ -1,4 +1,6 @@
 import React, { useEffect, useState } from "react";
+import { useNavigate } from 'react-router-dom';
+
 import { GetThreads, deleteThread, updateThread } from "../Backend/Threads/CrudThreads";
 import BackroundInfo from "../assets/img/HomePage/BackroundInfo.webp";
 import { getAuth } from "firebase/auth";
@@ -12,6 +14,7 @@ const ThreadList = ({ key = 0, userId = "null", dateFilter = "desc", categoryFil
   const [threads, setThreads] = useState([]);
   const [loading, setLoading] = useState(true);
   const user = getAuth().currentUser;
+  const navigate = useNavigate();
 
   const [editingThreadId, setEditingThreadId] = useState(null);
   const [editForm, setEditForm] = useState({ title: "", content: "" });
@@ -77,7 +80,9 @@ const updateDate = (date) => {
         const isAuthor = user?.uid === thread.authorId && location.pathname === '/profile';
 
         return (
-          <div key={thread.id} className="thread-backround border-4 border-black bg-cover bg-center rounded-lg shadow-lg px-4 pt-6 mb-3" style={{ backgroundImage: `url('${BackroundInfo}')`, imageRendering: "crisp-edges" }}>
+          <div key={thread.id} className="thread-backround border-4 border-black bg-cover bg-center rounded-lg shadow-lg px-4 pt-6 mb-3" style={{ backgroundImage: `url('${BackroundInfo}')`, imageRendering: "crisp-edges" }}
+               onClick={() => navigate(`/thread/${thread.id}`)}
+          >
             <div className="thread border-4 border-black p-3 rounded-lg font-bold bg-[#A09172aa] text-[#cfcfcf] relative mb-6">
               {editingThreadId === thread.id ? (
                 <div>
