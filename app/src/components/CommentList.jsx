@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { getComments, addComment, deleteComment } from "../Backend/Comment/CrudComments";
+import { getComments, addComment } from "../Backend/Comment/CrudComments";
 import { getAuth } from "firebase/auth";
 
 import { FormatDate, updateDate } from "./Utils.jsx"
