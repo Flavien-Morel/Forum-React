@@ -27,14 +27,23 @@ export default function Profile() {
   const [category, setCategory] = useState("");
   const [content, setContent] = useState("");
 
-  const handleSubmit = () => {
-    if (!title || !content || !user || !category) {
-      alert("Remplis tous les champs");
-      return;
-    }
+const [refreshKey, setRefreshKey] = useState(0);
 
-    CreateThreads(title, user.uid, user.displayName,"https://", category, content); // Envoie les données
-  };
+const handleSubmit = () => {
+  if (!title || !content || !user || !category) {
+    alert("Remplis tous les champs");
+    return;
+  }
+  CreateThreads(title, user.uid, user.displayName, "https://", category, content)
+    .then(() => {
+      setRefreshKey(prev => prev + 1); // Incrémente la clé pour forcer le rafraîchissement
+      setTitle("");
+      setContent("");
+      setCategory("");
+    })
+    .catch(err => console.error("Erreur création thread:", err));
+};
+
 
   useEffect(() => {
     const unsubscribe = onAuthChange(setUser);
@@ -189,10 +198,10 @@ export default function Profile() {
 
         {user && (
           <ThreadList 
+            key={refreshKey}
             userId={user.uid}
             dateFilter={dateFilter} 
             categoryFilter={categoryFilter} 
-            threadsLimit='null'
           />
         )}
 

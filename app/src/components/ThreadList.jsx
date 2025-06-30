@@ -8,7 +8,7 @@ import IconXp from "../assets/img/HomePage/Icon/xp.png";
 import IconFeather from "../assets/img/HomePage/Icon/feather.png";
 import IconBarrier from "../assets/img/ThreadPage/Barrier.webp"
 
-const ThreadList = ({ userId = "null", dateFilter = "desc", categoryFilter = "", threadsLimit = "null" }) => {
+const ThreadList = ({ key = 0, userId = "null", dateFilter = "desc", categoryFilter = "", threadsLimit = "null" }) => {
   const [threads, setThreads] = useState([]);
   const [loading, setLoading] = useState(true);
   const user = getAuth().currentUser;
@@ -29,7 +29,7 @@ const ThreadList = ({ userId = "null", dateFilter = "desc", categoryFilter = "",
     };
 
     fetchThreads();
-  }, [dateFilter]);
+  }, [dateFilter, key]);
 
   const handleDelete = async (threadId) => {
     if (!window.confirm("Confirmer la suppression du thread ?")) return;
