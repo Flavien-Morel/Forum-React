@@ -7,14 +7,14 @@ import IconXp from "../assets/img/HomePage/Icon/xp.png";
 import IconFeather from "../assets/img/HomePage/Icon/feather.png";
 
 // Composant Thread pour un sujet du forum
-const ThreadList = ({ dateFilter = "desc", categoryFilter = "" }) => { // 1. Ajout des props
+const ThreadList = ({ userId = "null", dateFilter = "desc", categoryFilter = "" }) => { // 1. Ajout des props
   const [threads, setThreads] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const fetchThreads = async () => { 
       try {
-        const data = await GetThreads(dateFilter); 
+        const data = await GetThreads(userId, dateFilter); 
         setThreads(data);
       } catch (err) {
         alert("Erreur lors du chargement des threads");

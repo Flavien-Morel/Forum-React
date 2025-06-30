@@ -187,10 +187,14 @@ export default function Profile() {
             </div>
         </div>
 
-        <ThreadList 
-          dateFilter={dateFilter} 
-          categoryFilter={categoryFilter} 
-        />
+        {user && (
+          <ThreadList 
+            userId={user.uid}
+            dateFilter={dateFilter} 
+            categoryFilter={categoryFilter} 
+          />
+        )}
+
 
 
       </section>

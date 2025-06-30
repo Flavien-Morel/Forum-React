@@ -1,5 +1,11 @@
 // TestFirebase.js
-import { collection, addDoc, getDocs, orderBy, query} from "firebase/firestore";
+import { 
+  collection, 
+  query, 
+  where, 
+  orderBy, 
+  getDocs 
+} from "firebase/firestore";
 import { db } from "../../Config/firebaseConfig"; // importe ton fichier firebase.js
 
 
@@ -22,10 +28,15 @@ export const CreateThreads = async (title, authorId, authorName, url, category, 
 };
 
 // 🔄 Récupérer tous les threads (option : tri par date)
-export const GetThreads = async (Filtre = "desc") => {
+export const GetThreads = async (userId = "null", Filtre = "desc") => {
   try {
-    const threadsRef = collection(db, "threads");
-    const q = query(threadsRef, orderBy("createdAt", Filtre)); // tri du plus récent au plus ancien
+    const constraints = [];
+    if (userId !== "null") {
+      constraints.push(where("authorId", "==", userId));
+    }
+    constraints.push(orderBy("createdAt", Filtre));
+
+    const q = query(collection(db, "threads"), ...constraints);
     const snapshot = await getDocs(q);
 
     return snapshot.docs.map(doc => ({
@@ -37,3 +48,5 @@ export const GetThreads = async (Filtre = "desc") => {
     throw err;
   }
 };
+
+
