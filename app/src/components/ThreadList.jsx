@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
-import { GetThreads } from "../Backend/Threads/CrudThreads";
+import { GetThreads, deleteThread } from "../Backend/Threads/CrudThreads";
 import BackroundInfo from "../assets/img/HomePage/BackroundInfo.webp";
+import { getAuth } from "firebase/auth";
 
 import IconBook from "../assets/img/HomePage/Icon/book.png";
 import IconXp from "../assets/img/HomePage/Icon/xp.png";
@@ -10,6 +11,9 @@ import IconFeather from "../assets/img/HomePage/Icon/feather.png";
 const ThreadList = ({ userId = "null", dateFilter = "desc", categoryFilter = "", threadsLimit = "null" }) => { // 1. Ajout des props
   const [threads, setThreads] = useState([]);
   const [loading, setLoading] = useState(true);
+
+  const user = getAuth().currentUser;
+
 
   useEffect(() => {
     const fetchThreads = async () => { 
@@ -25,6 +29,16 @@ const ThreadList = ({ userId = "null", dateFilter = "desc", categoryFilter = "",
 
     fetchThreads();
   }, [dateFilter]);
+
+  const handleDelete = async (threadId) => {
+    if (!window.confirm("Confirmer la suppression du thread ?")) return;
+    try {
+      await deleteThread(threadId);
+      setThreads(threads.filter(t => t.id !== threadId));
+    } catch (err) {
+      alert("Erreur lors de la suppression");
+    }
+  };
 
   if (loading) return <div className="text-white p-4">Chargement...</div>;
 
@@ -68,10 +82,12 @@ const ThreadList = ({ userId = "null", dateFilter = "desc", categoryFilter = "",
                     }}>
                   {thread.title}
                 </div>
-                {location.pathname == '/profile' && (
+                {location.pathname == '/profile' && user && user.uid === thread.authorId && (
                     <div className="flex gap-3 mb-auto mt-1 font-regular">
-                      <button type="submit" className="bg-[#8A8A8A] text-[#323232] rounded-full px-2 py-1 border border-black hover:bg-[#777777] transition">Supprimer</button>
-                      <button type="reset" className="bg-[#8A8A8A] text-[#323232] rounded-full px-2 py-1 border border-black hover:bg-[#777777] transition">Modifier</button>
+                      <button onClick={() => handleDelete(thread.id)} 
+                              className="bg-[#8A8A8A] text-[#323232] rounded-full px-2 py-1 border border-black hover:bg-[#777777] transition">Supprimer</button>
+                      <button onClick={() => handleDelete(thread.id)} 
+                              className="bg-[#8A8A8A] text-[#323232] rounded-full px-2 py-1 border border-black hover:bg-[#777777] transition">Modifier</button>
                     </div>
                 )}
               </div>

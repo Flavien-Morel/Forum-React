@@ -5,6 +5,8 @@ import {
   where, 
   orderBy, 
   getDocs,
+  doc,
+  deleteDoc,
   addDoc,
   limit  // Ajout de l'import limit
 } from "firebase/firestore";
@@ -26,6 +28,18 @@ export const CreateThreads = async (title, authorId, authorName, url, category, 
   } catch (error) {
     console.error("❌ Erreur de connexion Firebase :", error);
     alert("Échec de la connexion Firebase ❌");
+  }
+};
+
+// 🧨 Supprimer un thread + ses commentaires
+export const deleteThread = async (threadId) => {
+  try {
+    //await deleteRepliesOfThread(threadId);
+    await deleteDoc(doc(db, "threads", threadId));
+    console.log(`✅ Thread ${threadId} supprimé.`);
+  } catch (err) {
+    console.error("❌ Erreur de suppression du thread :", err);
+    throw err;
   }
 };
 
