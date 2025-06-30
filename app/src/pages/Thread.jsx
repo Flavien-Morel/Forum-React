@@ -4,6 +4,7 @@ import Navbar from "../components/Navbar";
 
 import { GetThreads } from "../Backend/Threads/CrudThreads";
 import { FormatDate, updateDate } from "../components/Utils";
+import CommentsList from "../components/CommentList"
 
 // Exemple d'import d'image (à adapter selon votre structure)
 import Backround from "../assets/img/Components/Backround.png";
@@ -155,7 +156,8 @@ export default function Thread() {
          }}
       >
           {/* Exemple de thread */}
-          <Message
+          <CommentsList threadId={id} />
+          {/*<Message
             title="Votre meilleur build médiéval ?"
             meta="BuilderPro31 • 14 juin 2025 "
             excerpt="Montrez vos châteaux, villages ou forteresses médiévales. Screens, seeds, ressources pack... Tout est bon à partager !"
@@ -174,7 +176,7 @@ export default function Thread() {
             title="Comment vaincre le Warden ?"
             meta="Posté par DarkExplorer • 11 juin 2025 "
             excerpt="J’ai essayé 4 fois… impossible. Vous avez des astuces ? Armure, potions, stratégie ? Je prends tout !"
-          />
+          />*/}
       </main>
 
       {/* Footer */}
