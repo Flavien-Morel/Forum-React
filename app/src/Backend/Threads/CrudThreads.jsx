@@ -8,6 +8,7 @@ import {
   doc,
   deleteDoc,
   addDoc,
+  updateDoc,
   limit  // Ajout de l'import limit
 } from "firebase/firestore";
 import { db } from "../../Config/firebaseConfig"; // importe ton fichier firebase.js
@@ -28,6 +29,21 @@ export const CreateThreads = async (title, authorId, authorName, url, category, 
   } catch (error) {
     console.error("❌ Erreur de connexion Firebase :", error);
     alert("Échec de la connexion Firebase ❌");
+  }
+};
+
+// 📝 Modifier un thread (title, content, etc.)
+export const updateThread = async (threadId, data) => {
+  try {
+    const threadRef = doc(db, "threads", threadId);
+    await updateDoc(threadRef, {
+      ...data,
+      updatedAt: new Date()
+    });
+    console.log(`✅ Thread ${threadId} mis à jour`);
+  } catch (err) {
+    console.error("❌ Erreur lors de la mise à jour :", err);
+    throw err;
   }
 };
 
