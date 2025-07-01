@@ -77,11 +77,23 @@ const CommentsList = ({ threadId, Filtre = "desc" }) => {
   };
 
   const toggleReplies = (commentId) => {
-    setOpenReplies(prev => ({
-      ...prev,
-      [commentId]: !prev[commentId],
-    }));
+      setOpenReplies(prev => ({
+        ...prev,
+        [commentId]: !prev[commentId],
+      }));
+    };
+  
+  const countNestedReplies = (comments, parentId) => {
+    const directChildren = comments.filter(c => c.parentId === parentId);
+    let count = directChildren.length;
+  
+    for (const child of directChildren) {
+      count += countNestedReplies(comments, child.id);
+    }
+  
+    return count;
   };
+
 
 
 const renderNestedComments = (comments, parentId = null, depth = 1) => {
@@ -186,7 +198,7 @@ const renderNestedComments = (comments, parentId = null, depth = 1) => {
                               0 -1px 0 #213D09,
                               -1px 0 0 #213D09
                             `}}>
-                      5
+                    {countNestedReplies(comments, comment.id)}
                     </span>
                   </button>
                   <button
