@@ -36,12 +36,12 @@ export const addComment = async (threadId, comment) => {
 //  }
 //};
 //
-//// ❌ Supprimer un commentaire
-//export const deleteComment = async (threadId, commentId) => {
-//  try {
-//    await deleteDoc(doc(db, "threads", threadId, "comments", commentId));
-//  } catch (err) {
-//    console.error("❌ Erreur deleteComment :", err);
-//    throw err;
-//  }
-//};
+// ❌ Supprimer un commentaire
+export const deleteComment = async (threadId, commentId) => {
+  try {
+    await deleteDoc(doc(db, "threads", threadId, "comments", commentId));
+  } catch (err) {
+    console.error("❌ Erreur deleteComment :", err);
+    throw err;
+  }
+};

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { getComments } from "../Backend/Comment/CrudComments";
+import { getComments, deleteComment } from "../Backend/Comment/CrudComments";
 import { getAuth } from "firebase/auth";
 
 import { FormatDate, updateDate } from "./Utils.jsx"
@@ -52,8 +52,7 @@ const CommentsList = ({ key = 0, threadId }) => {
               <div className="flex gap-2 mb-auto mt-1 font-regular">
                 <button
                   onClick={(e) => {
-                    e.stopPropagation(); // Empêche la propagation du clic vers le parent
-                    handleDelete(thread.id);
+                    handleDeleteComment(comment.id);
                   }}
                   className="bg-[#8A8A8A] text-[#323232] text-[15px] rounded-full px-2 py-1 border border-black hover:bg-[#777777] transition"
                 >
@@ -62,7 +61,6 @@ const CommentsList = ({ key = 0, threadId }) => {
               
                 <button
                   onClick={(e) => {
-                    e.stopPropagation(); // Empêche la propagation du clic vers le parent
                     setEditingThreadId(thread.id);
                     setEditForm({ title: thread.title, content: thread.content });
                   }}
