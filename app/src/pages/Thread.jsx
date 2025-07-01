@@ -222,7 +222,11 @@ export default function Thread() {
               Publier <img src={IconFeather} alt="Répondre" className="w-[29px] h-[29px] translate-y-[-3px]" />
             </button>
           </div>
-          <CommentsList key={refreshKey} threadId={id} />
+          <CommentsList 
+            key={refreshKey} 
+            threadId={id} 
+            Filtre={dateFilter} 
+          />
           {/*<Message
             title="Votre meilleur build médiéval ?"
             meta="BuilderPro31 • 14 juin 2025 "

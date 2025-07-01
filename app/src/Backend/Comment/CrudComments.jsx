@@ -2,9 +2,9 @@ import { collection, addDoc, getDocs, doc, deleteDoc, updateDoc, query, orderBy 
 import { db } from "../../Config/firebaseConfig";
 
 // 🔄 Lire les commentaires d'un thread
-export const getComments = async (threadId) => {
+export const getComments = async (threadId, Filtre = "desc") => {
   try {
-    const q = query(collection(db, "threads", threadId, "comments"), orderBy("createdAt", "asc"));
+    const q = query(collection(db, "threads", threadId, "comments"), orderBy("createdAt", Filtre));
     const snapshot = await getDocs(q);
     return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
   } catch (err) {

@@ -8,7 +8,7 @@ import IconBook from "../assets/img/HomePage/Icon/book.png";
 import IconXp from "../assets/img/HomePage/Icon/xp.png";
 import IconFeather from "../assets/img/HomePage/Icon/feather.png";
 
-const CommentsList = ({ key = 0, threadId }) => {
+const CommentsList = ({ key = 0, threadId, Filtre = "desc" }) => {
   const [comments, setComments] = useState([]);
   const [loading, setLoading] = useState(true);
   const user = getAuth().currentUser;
@@ -16,7 +16,7 @@ const CommentsList = ({ key = 0, threadId }) => {
   useEffect(() => {
     const fetchComments = async () => {
       try {
-        const data = await getComments(threadId);
+        const data = await getComments(threadId, Filtre);
         setComments(data);
       } catch (err) {
         console.error("Erreur chargement commentaires :", err);
@@ -26,7 +26,7 @@ const CommentsList = ({ key = 0, threadId }) => {
     };
 
     fetchComments();
-  }, [threadId, key]);
+  }, [threadId, key, Filtre]);
 
   const handleDeleteComment = async (commentId) => {
     if (!window.confirm("Supprimer ce commentaire ?")) return;
