@@ -184,8 +184,8 @@ export default function Thread() {
                   backgroundSize: "100% 100%"
          }}
       >
-        <div className="ml-48 mr-60">
-          <div className="p-2 flex justify-between items-center text-sm rounded">
+        <div className="ml-40 mr-60">
+          <div className="p-2 flex justify-between items-center text-sm rounded ml-8">
             <h2 className="font-bold  flex items-center bg-[#C2C2C2] text-[#000] border-4 border-black rounded-lg px-2 py-2 text-[27px]">
               Mes Commentaires
             </h2>
@@ -207,7 +207,7 @@ export default function Thread() {
               </div>
           </div>
           {/* Exemple de thread */}
-          <div className="mb-2 p-4">
+          <div className="mb-2 p-4 ml-8">
             <textarea
               className="w-full border border-gray-500 rounded p-2 text-black"
               rows={2}

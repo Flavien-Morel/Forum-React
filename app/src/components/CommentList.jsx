@@ -77,14 +77,19 @@ const renderNestedComments = (comments, parentId = null, depth = 1) => {
   return comments
     .filter(c => c.parentId === parentId)
     .map(comment => (
-        <div key={comment.id} className="flex flex-col" style={{ marginLeft: `${depth * 1.5}rem`}}>
+        <div
+          key={comment.id}
+          className={`flex flex-col ${comment.parentId ? 'ml-20' : ''}`}
+        >
           <div className="flex items-start w-full">
             {/* SVG uniquement pour les parents racines */}
-             {comment.parentId !== null && depth >= 0 &&(
-              <svg width="40" height="40" className="mr-3">
-                <path d="M10 0 V30 H30" stroke="black" strokeWidth="3" fill="none" />
-              </svg>
-            )}
+            <div className="w-[40px] mr-3">
+              {comment.parentId && (
+                <svg width="40" height="40">
+                  <path d="M10 0 V30 H30" stroke="black" strokeWidth="3" fill="none" />
+                </svg>
+              )}
+            </div>
             <div className="flex-1">
           <div className="thread border-4 border-black p-3 text-[#000000] relative mb-6">
             <div className="flex justify-between thread-meta text-[30px] mb-2 font-bold">
