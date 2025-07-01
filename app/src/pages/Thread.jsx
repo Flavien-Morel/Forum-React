@@ -26,7 +26,6 @@ export default function Thread() {
 
   //Filtre
   const [dateFilter, setDateFilter] = useState('desc');
-  const [categoryFilter, setCategoryFilter] = useState('');
 
   const [refreshKey, setRefreshKey] = useState(0);
 
@@ -205,23 +204,6 @@ export default function Thread() {
                       <option value="asc">Plus ancien</option>
                     </select>
                   </div>
-
-                  <div>
-                    <label htmlFor="filter-category" className="font-medium mb-1">
-                      Filtrer par catégorie :
-                    </label>
-                    <select
-                      id="filter-category"
-                      value={categoryFilter}
-                      onChange={(e) => setCategoryFilter(e.target.value)}
-                      className="border-black border-2 rounded-[15px] px-2 py-1 mx-2 bg-[#8A8A8A]"
-                    >
-                      <option value="">Toutes les catégories</option>
-                      <option value="Prison">Prison</option>
-                      <option value="Bedwars">Bedwars</option>
-                      <option value="Serveur">Serveur</option>
-                    </select>
-                </div>
               </div>
           </div>
           {/* Exemple de thread */}
