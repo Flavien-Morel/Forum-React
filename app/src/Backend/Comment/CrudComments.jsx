@@ -18,13 +18,15 @@ export const addComment = async (threadId, comment) => {
   try {
     await addDoc(collection(db, "threads", threadId, "comments"), {
       ...comment,
-      createdAt: new Date()
+      createdAt: new Date(),
+      parentId: comment.parentId || null
     });
   } catch (err) {
     console.error("❌ Erreur addComment :", err);
     throw err;
   }
 };
+
 
 // ✏️ Modifier un commentaire
 export const updateComment = async (threadId, commentId, newData) => {
