@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react"
 import { useParams } from "react-router-dom";
+import { getAuth } from "firebase/auth";
 import Navbar from "../components/Navbar";
 
 import { GetThreads } from "../Backend/Threads/CrudThreads";
+import { addComment } from "../Backend/Comment/CrudComments";
 import { FormatDate, updateDate } from "../components/Utils";
 import CommentsList from "../components/CommentList"
 
@@ -19,10 +21,14 @@ export default function Thread() {
   const { id } = useParams();
   const [thread, setThread] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [newContent, setNewContent] = useState("");
+  const user = getAuth().currentUser;
 
   //Filtre
   const [dateFilter, setDateFilter] = useState('desc');
   const [categoryFilter, setCategoryFilter] = useState('');
+
+  const [refreshKey, setRefreshKey] = useState(0);
 
   useEffect(() => {
     const fetchThread = async () => {
@@ -43,6 +49,26 @@ export default function Thread() {
 
     fetchThread();
   }, [id]);
+
+   const handleAddComment = async () => {
+      //if (user)
+          if (!newContent.trim()) return;
+          const comment = {
+            authorId: user.uid,
+            authorName: user.displayName || "Anonyme",
+            content: newContent,
+            likes: []
+          };
+  
+          try {
+            await addComment(id, comment);
+            setNewContent("");
+            setRefreshKey(prev => prev + 1);
+          } catch (err) {
+            alert("Erreur ajout commentaire ❌");
+          }
+    };
+  
 
   if (loading) return <div className="text-white p-4">Chargement du thread...</div>;
   if (!thread) return <div className="text-red-600 p-4">Thread introuvable ❌</div>;
@@ -199,7 +225,22 @@ export default function Thread() {
               </div>
           </div>
           {/* Exemple de thread */}
-          <CommentsList threadId={id} />
+          <div className="mb-2 p-4">
+            <textarea
+              className="w-full border border-gray-500 rounded p-2 text-black"
+              rows={2}
+              placeholder="Écris un commentaire..."
+              value={newContent}
+              onChange={e => setNewContent(e.target.value)}
+            />
+            <button
+              onClick={handleAddComment}
+              className="flex bg-[#C2C2C2] text-[#323232] text-center border-2 border-black rounded pl-2 pr-1 pt-[4px] text-[17px] font-semibold mt-2"
+            >
+              Publier <img src={IconFeather} alt="Répondre" className="w-[29px] h-[29px] translate-y-[-3px]" />
+            </button>
+          </div>
+          <CommentsList key={refreshKey} threadId={id} />
           {/*<Message
             title="Votre meilleur build médiéval ?"
             meta="BuilderPro31 • 14 juin 2025 "

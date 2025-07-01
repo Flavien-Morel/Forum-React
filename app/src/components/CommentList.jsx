@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { getComments, addComment } from "../Backend/Comment/CrudComments";
+import { getComments } from "../Backend/Comment/CrudComments";
 import { getAuth } from "firebase/auth";
 
 import { FormatDate, updateDate } from "./Utils.jsx"
@@ -8,9 +8,8 @@ import IconBook from "../assets/img/HomePage/Icon/book.png";
 import IconXp from "../assets/img/HomePage/Icon/xp.png";
 import IconFeather from "../assets/img/HomePage/Icon/feather.png";
 
-const CommentsList = ({ threadId }) => {
+const CommentsList = ({ key = 0, threadId }) => {
   const [comments, setComments] = useState([]);
-  const [newContent, setNewContent] = useState("");
   const [loading, setLoading] = useState(true);
   const user = getAuth().currentUser;
 
@@ -27,26 +26,7 @@ const CommentsList = ({ threadId }) => {
     };
 
     fetchComments();
-  }, [threadId]);
-
-  const handleAddComment = async () => {
-    if (!newContent.trim()) return;
-    const comment = {
-      authorId: user.uid,
-      authorName: user.displayName || "Anonyme",
-      content: newContent,
-      likes: []
-    };
-
-    try {
-      await addComment(threadId, comment);
-      setNewContent("");
-      const updated = await getComments(threadId);
-      setComments(updated);
-    } catch (err) {
-      alert("Erreur ajout commentaire ❌");
-    }
-  };
+  }, [threadId, key]);
 
   const handleDeleteComment = async (commentId) => {
     if (!window.confirm("Supprimer ce commentaire ?")) return;
@@ -62,23 +42,7 @@ const CommentsList = ({ threadId }) => {
   if (loading) return <p className="text-white">Chargement des commentaires...</p>;
 
   return (
-    <div className="text-[#1a1a1a] p-4">
-
-      <div className="mb-6">
-        <textarea
-          className="w-full border border-gray-500 rounded p-2 text-black"
-          rows={2}
-          placeholder="Écris un commentaire..."
-          value={newContent}
-          onChange={e => setNewContent(e.target.value)}
-        />
-        <button
-          onClick={handleAddComment}
-          className="flex bg-[#C2C2C2] text-[#323232] text-center border-2 border-black rounded pl-2 pr-1 pt-[4px] text-[17px] font-semibold mt-2"
-        >
-          Publier <img src={IconFeather} alt="Répondre" className="w-[29px] h-[29px] translate-y-[-3px]" />
-        </button>
-      </div>
+    <div className="text-[#1a1a1a] px-4">
 
       {comments.map(comment => (
         <div key={comment.id} className="thread border-4 border-black p-3 text-[#000000] relative mb-6">
