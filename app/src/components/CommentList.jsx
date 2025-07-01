@@ -115,15 +115,6 @@ const CommentsList = ({ key = 0, threadId, Filtre = "desc" }) => {
             </div>
           </div>
         </div>
-        //<div key={comment.id} className="mb-2 p-2 border border-gray-400 rounded">
-        //  <div className="text-sm font-semibold">{comment.authorName}</div>
-        //  <div className="text-md">{comment.content}</div>
-        //  {user && user.uid === comment.authorId && (
-        //    <button onClick={() => handleDeleteComment(comment.id)} className="text-red-600 text-sm">
-        //      Supprimer
-        //    </button>
-        //  )}
-        //</div>
       ))}
     </div>
   );

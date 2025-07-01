@@ -227,26 +227,6 @@ export default function Thread() {
             threadId={id} 
             Filtre={dateFilter} 
           />
-          {/*<Message
-            title="Votre meilleur build médiéval ?"
-            meta="BuilderPro31 • 14 juin 2025 "
-            excerpt="Montrez vos châteaux, villages ou forteresses médiévales. Screens, seeds, ressources pack... Tout est bon à partager !"
-          />
-          <Message
-            title="[Guide] Bien débuter en Redstone"
-            meta="Posté par RedstonerFR • 13 juin 2025 "
-            excerpt="Petit tuto pour ceux qui veulent comprendre les bases : portes logiques, systèmes simples, circuits d'automatisation..."
-          />
-          <Message
-            title="Serveur survie - Recherche joueurs"
-            meta="Posté par AlexCraft • 12 juin 2025 "
-            excerpt="On lance un petit serveur vanilla avec quelques plugins qualité de vie. Ambiance chill, 18+, whitelist !"
-          />
-          <Message
-            title="Comment vaincre le Warden ?"
-            meta="Posté par DarkExplorer • 11 juin 2025 "
-            excerpt="J’ai essayé 4 fois… impossible. Vous avez des astuces ? Armure, potions, stratégie ? Je prends tout !"
-          />*/}
         </div>
       </main>
 
@@ -254,60 +234,6 @@ export default function Thread() {
       <footer className="text-center py-5 bg-[#f0f0f0] text-[#888] w-full h-[5%]">
         Forum Minecraft &copy; 2025
       </footer>
-    </div>
-  );
-}
-
-// Composant Thread pour un sujet du forum
-function Message({ title, meta, excerpt }) {
-  return (
-    <div className="thread border-4 border-black p-3 text-[#000000] relative mb-6 ml-60 mr-60">
-      <div className="thread-meta text-[30px] mb-2 font-bold">
-        {meta}
-      </div>
-      <div className="thread-excerpt text-[25px] mb-2 drop-shadow">
-        {excerpt}
-      </div>
-      {/* Actions (exemple) */}
-      <div className="thread-actions flex items-center justify-between gap-4 px-2 py-1">
-        <div className="eyes-counter flex items-center bg-[#C2C2C2] border-2 border-black rounded px-2 py-1 text-[#89ED37] text-[17px] cursor-pointer"
-             style={{ textShadow: `
-                      1px 1px 0 #213D09,
-                      -1px 1px 0 #213D09,
-                      1px -1px 0 #213D09,
-                      -1px -1px 0 #213D09,
-                      0 1px 0 #213D09,
-                      1px 0 0 #213D09,
-                      0 -1px 0 #213D09,
-                      -1px 0 0 #213D09
-                    `}}>
-          <img src={IconXp} alt="Vue" className="w-[28px] h-[28px] mr-1" />
-          120
-        </div>
-        <div className="message-btn-container flex items-center">
-          <button className="message-btn flex items-center bg-[#C2C2C2] text-[#323232] border-2 border-black rounded px-2 py-1 text-[17px] font-semibold">
-            Message
-            <img src={IconBook} alt="Msg" className="w-[25px] h-[25px] mr-1 ml-1" />
-            <span className="text-[#89ED37] py-px rounded-full ml-1 text-[17px]"
-                  style={{ textShadow: `
-                      1px 1px 0 #213D09,
-                      -1px 1px 0 #213D09,
-                      1px -1px 0 #213D09,
-                      -1px -1px 0 #213D09,
-                      0 1px 0 #213D09,
-                      1px 0 0 #213D09,
-                      0 -1px 0 #213D09,
-                      -1px 0 0 #213D09
-                    `}}>
-              5
-            </span>
-          </button>
-          <button className="reply-btn flex items-center bg-[#C2C2C2] text-[#323232] border-2 border-black rounded pl-2 pr-1 py-[4px] text-[17px] font-semibold ml-3">
-            Répondre
-            <img src={IconFeather} alt="Répondre" className="w-[29px] h-[29px]" />
-          </button>
-        </div>
-      </div>
     </div>
   );
 }
