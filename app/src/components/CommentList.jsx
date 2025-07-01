@@ -20,6 +20,9 @@ const CommentsList = ({ threadId, Filtre = "desc" }) => {
   const [replyTo, setReplyTo] = useState(null);
   const [replyContent, setReplyContent] = useState("");
 
+  const [openReplies, setOpenReplies] = useState({});
+
+
   useEffect(() => {
     const fetchComments = async () => {
       try {
@@ -72,6 +75,14 @@ const CommentsList = ({ threadId, Filtre = "desc" }) => {
       console.error("Erreur lors de la réponse :", err);
     }
   };
+
+  const toggleReplies = (commentId) => {
+    setOpenReplies(prev => ({
+      ...prev,
+      [commentId]: !prev[commentId],
+    }));
+  };
+
 
 const renderNestedComments = (comments, parentId = null, depth = 1) => {
   return comments
@@ -160,7 +171,8 @@ const renderNestedComments = (comments, parentId = null, depth = 1) => {
                   120
                 </div>
                 <div className="message-btn-container flex items-center">
-                  <button className="message-btn flex items-center bg-[#C2C2C2] text-[#323232] border-2 border-black rounded px-2 py-1 text-[17px] font-semibold">
+                  <button  onClick={() => toggleReplies(comment.id)}
+                           className="message-btn flex items-center bg-[#C2C2C2] text-[#323232] border-2 border-black rounded px-2 py-1 text-[17px] font-semibold">
                     Message
                     <img src={IconBook} alt="Msg" className="w-[25px] h-[25px] mr-1 ml-1" />
                     <span className="text-[#89ED37] py-px rounded-full ml-1 text-[17px]"
@@ -205,7 +217,7 @@ const renderNestedComments = (comments, parentId = null, depth = 1) => {
             </div>
             </div>
             </div>
-            {renderNestedComments(comments, comment.id, depth + 1)}
+            {openReplies[comment.id] && renderNestedComments(comments, comment.id, depth + 1)}
           </div>
       ));
   };
