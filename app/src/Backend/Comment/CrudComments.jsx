@@ -26,16 +26,16 @@ export const addComment = async (threadId, comment) => {
   }
 };
 
-//// ✏️ Modifier un commentaire
-//export const updateComment = async (threadId, commentId, newData) => {
-//  try {
-//    await updateDoc(doc(db, "threads", threadId, "comments", commentId), newData);
-//  } catch (err) {
-//    console.error("❌ Erreur updateComment :", err);
-//    throw err;
-//  }
-//};
-//
+// ✏️ Modifier un commentaire
+export const updateComment = async (threadId, commentId, newData) => {
+  try {
+    await updateDoc(doc(db, "threads", threadId, "comments", commentId), newData);
+  } catch (err) {
+    console.error("❌ Erreur updateComment :", err);
+    throw err;
+  }
+};
+
 // ❌ Supprimer un commentaire
 export const deleteComment = async (threadId, commentId) => {
   try {

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { getComments, deleteComment } from "../Backend/Comment/CrudComments";
+import { getComments, deleteComment, updateComment } from "../Backend/Comment/CrudComments";
 import { getAuth } from "firebase/auth";
 
 import { FormatDate, updateDate } from "./Utils.jsx"
@@ -7,11 +7,16 @@ import { FormatDate, updateDate } from "./Utils.jsx"
 import IconBook from "../assets/img/HomePage/Icon/book.png";
 import IconXp from "../assets/img/HomePage/Icon/xp.png";
 import IconFeather from "../assets/img/HomePage/Icon/feather.png";
+import IconBarrier from "../assets/img/ThreadPage/Barrier.webp"
 
 const CommentsList = ({ key = 0, threadId, Filtre = "desc" }) => {
   const [comments, setComments] = useState([]);
   const [loading, setLoading] = useState(true);
   const user = getAuth().currentUser;
+
+  //Editing
+  const [editingCommentId, setEditingCommentId] = useState(null);
+  const [editForm, setEditForm] = useState({ content: "" });
 
   useEffect(() => {
     const fetchComments = async () => {
@@ -28,6 +33,7 @@ const CommentsList = ({ key = 0, threadId, Filtre = "desc" }) => {
     fetchComments();
   }, [threadId, key, Filtre]);
 
+  //Delete Comment
   const handleDeleteComment = async (commentId) => {
     if (!window.confirm("Supprimer ce commentaire ?")) return;
 
@@ -39,6 +45,17 @@ const CommentsList = ({ key = 0, threadId, Filtre = "desc" }) => {
     }
   };
 
+  //Update Comment
+  const handleUpdate = async (threadId, commentId) => {
+    await updateComment(threadId, commentId, editForm);
+    const updated = comments.map(t =>
+      t.id === commentId ? { ...t, ...editForm } : t
+    );
+    setComments(updated);
+    setEditingCommentId(null);
+  };
+  
+
   if (loading) return <p className="text-white">Chargement des commentaires...</p>;
 
   return (
@@ -46,6 +63,19 @@ const CommentsList = ({ key = 0, threadId, Filtre = "desc" }) => {
 
       {comments.map(comment => (
         <div key={comment.id} className="thread border-4 border-black p-3 text-[#000000] relative mb-6">
+          {editingCommentId === comment.id ? (
+                          <div onClick={(e) => {e.stopPropagation();}}>
+                            <textarea value={editForm.content} onChange={e => setEditForm({ ...editForm, content: e.target.value })} className="w-full p-2 mb-2 rounded text-black" placeholder="Contenu" />
+                            <div className="flex gap-2">
+                              <button className="flex bg-[#C2C2C2] text-[#323232] text-center border-2 border-black rounded pl-2 pr-1 pt-[4px] text-[17px] font-semibold" onClick={() => handleUpdate(threadId, comment.id)}>
+                                  Enregistrer<img src={IconFeather} alt="Répondre" className="w-[29px] h-[29px] translate-y-[-3px]" />
+                              </button>
+                              <button className="flex bg-[#C2C2C2] text-[#323232] text-center border-2 border-black rounded pl-2 pr-1 pt-[4px] text-[17px] font-semibold" onClick={() => setEditingThreadId(null)}>
+                                  Annuler<img src={IconBarrier} alt="Répondre" className="w-[29px] h-[29px] translate-y-[-2px]" />
+                              </button>
+                            </div>
+                          </div>
+                        ) : ( <>
           <div className="flex justify-between thread-meta text-[30px] mb-2 font-bold">
             {comment.authorName} • {FormatDate(comment.createdAt)}
             {user && user.uid === comment.authorId && (
@@ -61,8 +91,8 @@ const CommentsList = ({ key = 0, threadId, Filtre = "desc" }) => {
               
                 <button
                   onClick={(e) => {
-                    setEditingThreadId(thread.id);
-                    setEditForm({ title: thread.title, content: thread.content });
+                    setEditingCommentId(comment.id);
+                    setEditForm({ content: comment.content });
                   }}
                   className="bg-[#8A8A8A] text-[#323232] text-[15px] rounded-full px-2 py-1 border border-black hover:bg-[#777777] transition"
                 >
@@ -114,6 +144,7 @@ const CommentsList = ({ key = 0, threadId, Filtre = "desc" }) => {
               </button>
             </div>
           </div>
+        </>)}
         </div>
       ))}
     </div>
