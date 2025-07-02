@@ -1,10 +1,23 @@
-import { collection, addDoc, getDocs, doc, deleteDoc, updateDoc, query, orderBy } from "firebase/firestore";
+import { collection, collectionGroup, addDoc, getDocs, doc, deleteDoc, updateDoc, query, orderBy, where } from "firebase/firestore";
 import { db } from "../../Config/firebaseConfig";
 
 // 🔄 Lire les commentaires d'un thread
-export const getComments = async (threadId, Filtre = "desc") => {
+export const getComments = async (
+  threadId = "null", 
+  Filtre = "desc",
+  userId = "null"
+) => {
   try {
-    const q = query(collection(db, "threads", threadId, "comments"), orderBy("createdAt", Filtre));
+    const constraints = [];
+    let q;
+
+    constraints.push(orderBy("createdAt", Filtre));
+    if (userId !== "null") {
+      constraints.push(where("authorId", "==", userId));
+      q = query(collectionGroup(db, "comments"), ...constraints);
+    } else {
+      q = query(collection(db, "threads", threadId, "comments"), ...constraints);
+    }
     const snapshot = await getDocs(q);
     return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
   } catch (err) {

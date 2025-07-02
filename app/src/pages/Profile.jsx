@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import Navbar from "../components/Navbar";
 import ThreadList from '../components/ThreadList';
+import CommentsList from '../components/CommentList';
 
 import { logout, onAuthChange } from "../Backend/Auth/Auth";
 import { CreateThreads } from "../Backend/Threads/CrudThreads";
@@ -211,66 +212,62 @@ const handleSubmit = () => {
 
       {/* Mes commentaires */}
       <main
-        className="w-[99%] mx-auto px-2 ml-6 rounded-lg pt-20 pb-28 p-4 w-full"
+        className="w-[99%] mx-auto px-2 ml-6 rounded-lg pt-10 pb-16 p-4 w-full"
         style={{ imageRendering: "crisp-edges",
                  backgroundImage: `url(${BackroundThreads})`,
                   backgroundSize: "100% 100%"
          }}
       >
-        <div className="flex justify-between items-center text-sm rounded mb-6 ml-60 mr-60">
-            <h2 className="font-bold  flex items-center bg-[#C2C2C2] text-[#000] border-4 border-black rounded-lg px-1 py-1 text-[27px]">Mes commentaires</h2>
-            <div className="font-bold  flex items-center bg-[#C2C2C2] text-[#000] border-4 border-black rounded-lg px-1 py-1 text-[15px]">
-              <div>
-                  <label htmlFor="filter-date" className="font-medium mb-1">
-                    Filtrer par date :
-                  </label>
-                  <select
-                    id="filter-date"
-                    value={dateFilter}
-                    onChange={(e) => setDateFilter(e.target.value)}
-                    className="border-black border-2 rounded-[15px] px-2 py-1 mx-2 bg-[#8A8A8A]"
-                  >
-                    <option value="recent">Plus récent</option>
-                    <option value="ancien">Plus ancien</option>
-                  </select>
-                </div>
-
+        <div className="ml-40 mr-56">
+         <div className="p-2 flex justify-between items-center text-sm rounded ml-9 mb-7">
+            <h2 className="font-bold  flex items-center bg-[#C2C2C2] text-[#000] border-4 border-black rounded-lg px-2 py-2 text-[27px]">
+              Mes Commentaires
+            </h2>
+              <div className="font-bold  flex items-center bg-[#C2C2C2] text-[#000] border-4 border-black rounded-lg px-1 py-1 text-[15px]">
                 <div>
-                  <label htmlFor="filter-category" className="font-medium mb-1">
-                    Filtrer par catégorie :
-                  </label>
-                  <select
-                    id="filter-category"
-                    value={categoryFilter}
-                    onChange={(e) => setCategoryFilter(e.target.value)}
-                    className="border-black border-2 rounded-[15px] px-2 py-1 mx-2 bg-[#8A8A8A]"
-                  >
-                    <option value="">Toutes les catégories</option>
-                    <option value="Prison">Prison</option>
-                    <option value="Bedwars">Bedwars</option>
-                    <option value="Serveur">Serveur</option>
-                  </select>
+                    <label htmlFor="filter-date" className="font-medium mb-1">
+                      Filtrer par date :
+                    </label>
+                    <select
+                      id="filter-date"
+                      value={dateFilter}
+                      onChange={(e) => setDateFilter(e.target.value)}
+                      className="border-black border-2 rounded-[15px] px-2 py-1 mx-2 bg-[#8A8A8A]"
+                    >
+                      <option value="desc">Plus récent</option>
+                      <option value="asc">Plus ancien</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label htmlFor="filter-category" className="font-medium mb-1">
+                      Filtrer par catégorie :
+                    </label>
+                    <select
+                      id="filter-category"
+                      value={categoryFilter}
+                      onChange={(e) => setCategoryFilter(e.target.value)}
+                      className="border-black border-2 rounded-[15px] px-2 py-1 mx-2 bg-[#8A8A8A]"
+                    >
+                      <option value="">Toutes les catégories</option>
+                      <option value="Prison">Prison</option>
+                      <option value="Bedwars">Bedwars</option>
+                      <option value="Serveur">Serveur</option>
+                    </select>
+                </div>
               </div>
-            </div>
-            
+
+          </div>
+          <div className='mr-4'>
+            {user && (
+              <CommentsList 
+                key={refreshKey} 
+                Filtre={dateFilter} 
+                userId={user.uid}
+              />
+            )}
+          </div>
         </div>
-          {/* Exemple de thread */}
-          <Message
-            meta="BuilderPro31 • 14 juin 2025 "
-            excerpt="Montrez vos châteaux, villages ou forteresses médiévales. Screens, seeds, ressources pack... Tout est bon à partager !"
-          />
-          <Message
-            meta="Posté par RedstonerFR • 13 juin 2025 "
-            excerpt="Petit tuto pour ceux qui veulent comprendre les bases : portes logiques, systèmes simples, circuits d'automatisation..."
-          />
-          <Message
-            meta="Posté par AlexCraft • 12 juin 2025 "
-            excerpt="On lance un petit serveur vanilla avec quelques plugins qualité de vie. Ambiance chill, 18+, whitelist !"
-          />
-          <Message
-            meta="Posté par DarkExplorer • 11 juin 2025 "
-            excerpt="J’ai essayé 4 fois… impossible. Vous avez des astuces ? Armure, potions, stratégie ? Je prends tout !"
-          />
       </main>
 
       {/* Footer */}
