@@ -49,7 +49,7 @@ const CommentItem = ({
               <div className="flex flex-col">
                 <div className="text-[0.8em] text-gray-500 mt-1 leading-tight">
                   {isProfile && comment.parentId && (
-                    <span>En réponse à <NameTile commenThreadId={comment.threadId} commentParent={comment.parentId} /></span>
+                    <span>En réponse à <NameTile commenThreadId={comment.threadId} commentParent={comment.parentId} /> </span> 
                   )}
                   {isProfile && <span>Sur le post <NameTile threadId={comment.threadId} /></span>}
                 </div>
