@@ -226,6 +226,7 @@ const CommentsList = ({ threadId, Filtre = "desc", userId = "null"}) => {
                   </div>
                   <div className="message-btn-container flex items-center">
                     <button  onClick={() => toggleReplies(comment.id)}
+                             disabled={isProfile}
                              className="message-btn flex items-center bg-[#C2C2C2] text-[#323232] border-2 border-black rounded px-2 py-1 text-[17px] font-semibold">
                       Message
                       <img src={IconBook} alt="Msg" className="w-[25px] h-[25px] mr-1 ml-1" />
