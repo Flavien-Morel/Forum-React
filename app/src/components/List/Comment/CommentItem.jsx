@@ -1,13 +1,19 @@
+import React, { forwardRef } from "react";
+
+//Utils
 import { FormatDate } from "../../Utils.jsx";
 import { NameTile } from "./CommentActions.jsx";
+
+//img
 import IconBook from "../../../assets/img/HomePage/Icon/book.png";
 import IconXp from "../../../assets/img/HomePage/Icon/xp.png";
 import IconFeather from "../../../assets/img/HomePage/Icon/feather.png";
 
-const CommentItem = ({
+const CommentItem = forwardRef(({
   comment,
   isProfile,
   user,
+  navigate,
   threadId,
   editingCommentId,
   setEditingCommentId,
@@ -28,7 +34,8 @@ const CommentItem = ({
   Filtre,
   userId,
   openReplies,
-}) => {
+  depth,
+}, ref) => {
   const isOwner = user && user.uid === comment.authorId;
 
   return (
@@ -43,7 +50,11 @@ const CommentItem = ({
           )}
         </div>
         <div className="flex-1">
-          <div className={`thread border-4 border-black px-3 pb-3 ${isProfile ? "pt-1" : "pt-3"} text-black relative mb-6`}>
+          <div 
+            ref={ref}
+            className={`thread border-4 border-black px-3 pb-3 ${isProfile ? "pt-1" : "pt-3"} text-black relative mb-6`}
+            onClick={() => navigate(`/thread/${comment.threadId}#comment-${comment.id}`)}
+          >
             {/* Meta infos */}
             <div className="flex justify-between thread-meta mb-2 font-bold">
               <div className="flex flex-col">
@@ -128,6 +139,6 @@ const CommentItem = ({
       {openReplies[comment.id] && renderNestedComments(comments, comment.id, depth + 1)}
     </div>
   );
-};
+});
 
 export default CommentItem;
