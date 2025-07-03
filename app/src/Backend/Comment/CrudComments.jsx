@@ -67,35 +67,3 @@ export const deleteComment = async (threadId, commentId) => {
     throw err;
   }
 };
-
-{/*import { collection, collectionGroup, addDoc, getDocs, doc, deleteDoc, updateDoc, query, orderBy, where } from "firebase/firestore";
-import { db } from "../../Config/firebaseConfig";
-
-// 🔄 Lire les commentaires d'un thread
-export const getComments = async (
-
-) => {
-  try {
-    const constraints = [orderBy("createdAt", Filtre)];
-    let q;
-
-    if (commentThreadList) {
-      q = query(collection(db, "threads", commentThreadList, "comments"), ...constraints);
-    } else if (userId) {
-      constraints.push(where("authorId", "==", userId));
-      q = query(collectionGroup(db, "comments"), ...constraints);
-    } else if (threadId) {
-      q = query(collection(db, "threads", threadId, "comments"), ...constraints);
-    } else {
-      throw new Error("Aucun identifiant valide fourni pour récupérer les commentaires.");
-    }
-    console.log("Valeur-" + commentThreadList)
-    const snapshot = await getDocs(q);
-    console.log("Donnée-" + JSON.stringify(snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })), null, 2));
-
-    return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-  } catch (err) {
-    console.error("❌ Erreur getComments :", err);
-    throw err;
-  }
-};*/}
