@@ -1,0 +1,133 @@
+import { FormatDate } from "../../Utils.jsx";
+import { NameTile } from "./CommentActions.jsx";
+import IconBook from "../../../assets/img/HomePage/Icon/book.png";
+import IconXp from "../../../assets/img/HomePage/Icon/xp.png";
+import IconFeather from "../../../assets/img/HomePage/Icon/feather.png";
+
+const CommentItem = ({
+  comment,
+  isProfile,
+  user,
+  threadId,
+  editingCommentId,
+  setEditingCommentId,
+  editForm,
+  setEditForm,
+  handleDeleteComment,
+  handleUpdate,
+  handleReply,
+  setReplyTo,
+  replyTo,
+  replyContent,
+  setReplyContent,
+  countNestedReplies,
+  toggleReplies,
+  renderNestedComments,
+  comments,
+  setComments,
+  Filtre,
+  userId,
+  openReplies,
+}) => {
+  const isOwner = user && user.uid === comment.authorId;
+
+  return (
+    <div className={`flex flex-col ${comment.parentId && !isProfile ? "ml-20" : ""}`}>
+      <div className="flex items-start w-full">
+        <div className="w-[40px] mr-3">
+          {/* "⎿" uniquement pour les parents racines */}
+          {comment.parentId && !isProfile && (
+            <svg width="40" height="40">
+              <path d="M10 0 V30 H30" stroke="black" strokeWidth="3" fill="none" />
+            </svg>
+          )}
+        </div>
+        <div className="flex-1">
+          <div className={`thread border-4 border-black px-3 pb-3 ${isProfile ? "pt-1" : "pt-3"} text-black relative mb-6`}>
+            {/* Meta infos */}
+            <div className="flex justify-between thread-meta mb-2 font-bold">
+              <div className="flex flex-col">
+                <div className="text-[0.8em] text-gray-500 mt-1 leading-tight">
+                  {isProfile && comment.parentId && (
+                    <span>En réponse à <NameTile commenThreadId={comment.threadId} commentParent={comment.parentId} /></span>
+                  )}
+                  {isProfile && <span>Sur le post <NameTile threadId={comment.threadId} /></span>}
+                </div>
+                <span className="text-[30px] leading-none">
+                  {comment.authorName} • {FormatDate(comment.createdAt)}
+                </span>
+              </div>
+              {isOwner && (
+                <div className={`flex gap-2 mb-auto ${isProfile ? "pt-3" : "pt-1"} font-regular`}>
+                  <button onClick={() => handleDeleteComment(threadId, comment.id, comments, setComments)} className="btn-action">
+                    Supprimer
+                  </button>
+                  <button onClick={() => {
+                    setEditingCommentId(comment.id);
+                    setEditForm({ content: comment.content });
+                  }} className="btn-action">
+                    Modifier
+                  </button>
+                </div>
+              )}
+            </div>
+
+            {/* Contenu */}
+            {editingCommentId === comment.id ? (
+              <div className="mt-2">
+                <textarea
+                  value={editForm.content}
+                  onChange={(e) => setEditForm({ ...editForm, content: e.target.value })}
+                  className="w-full p-2 border rounded"
+                />
+                <div className="flex gap-2 mt-2">
+                  <button onClick={() => handleUpdate({ threadId, commentId: comment.id, editForm, comments, setComments, setEditingCommentId })} className="bg-green-600 text-white px-3 py-1 rounded">
+                    Enregistrer
+                  </button>
+                  <button onClick={() => setEditingCommentId(null)} className="bg-gray-400 text-white px-3 py-1 rounded">
+                    Annuler
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <div className="thread-excerpt text-[25px] mb-2 drop-shadow">{comment.content}</div>
+            )}
+
+            {/* Actions */}
+            <div className="thread-actions flex items-center justify-between gap-4 px-2 py-1">
+              <div className="eyes-counter flex items-center bg-[#C2C2C2] border-2 border-black rounded px-2 py-1 text-[#89ED37] text-[17px] cursor-pointer" style={{ textShadow: `1px 1px 0 #213D09, -1px 1px 0 #213D09, 1px -1px 0 #213D09, -1px -1px 0 #213D09, 0 1px 0 #213D09, 1px 0 0 #213D09, 0 -1px 0 #213D09, -1px 0 0 #213D09` }}>
+                <img src={IconXp} alt="Vue" className="w-[28px] h-[28px] mr-1" />
+                120
+              </div>
+              <div className="message-btn-container flex items-center">
+                <button onClick={() => toggleReplies(comment.id)} disabled={isProfile} className="flex items-center bg-[#C2C2C2] text-[#323232] border-2 border-black rounded px-2 py-1 text-[17px] font-semibold">
+                  Message
+                  <img src={IconBook} alt="Msg" className="w-[25px] h-[25px] mr-1 ml-1" />
+                  <span className="text-[#89ED37] py-px rounded-full ml-1 text-[17px]"
+                        style={{ textShadow: `1px 1px 0 #213D09, -1px 1px 0 #213D09, 1px -1px 0 #213D09, -1px -1px 0 #213D09, 0 1px 0 #213D09, 1px 0 0 #213D09, 0 -1px 0 #213D09, -1px 0 0 #213D09`}}
+                    >{countNestedReplies(comments, comment.id)}</span>
+                </button>
+                <button onClick={() => setReplyTo(comment.id)} className="reply-btn flex items-center bg-[#C2C2C2] text-[#323232] border-2 border-black rounded pl-2 pr-1 py-[4px] text-[17px] font-semibold ml-3">
+                  Répondre<img src={IconFeather} alt="Répondre" className="w-[29px] h-[29px]" />
+                </button>
+              </div>
+            </div>
+
+            {/* Réponse */}
+            {replyTo === comment.id && (
+              <div className="mt-2">
+                <textarea value={replyContent} onChange={(e) => setReplyContent(e.target.value)} className="w-full p-2 border rounded" placeholder="Votre réponse..." />
+                <button onClick={() => handleReply({ threadId, parentId: comment.id, replyContent, setReplyContent, setReplyTo, Filtre, userId, setComments })} className="mt-1 bg-blue-600 text-white px-3 py-1 rounded">
+                  Envoyer
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+      {openReplies[comment.id] && renderNestedComments(comments, comment.id, depth + 1)}
+    </div>
+  );
+};
+
+export default CommentItem;

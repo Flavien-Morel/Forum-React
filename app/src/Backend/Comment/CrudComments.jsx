@@ -23,7 +23,6 @@ export const getComments = async (
       throw new Error("Aucun identifiant valide fourni pour récupérer les commentaires.");
     }
     const snapshot = await getDocs(q);
-    console.log("Donnée-", snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })));
 
     return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
   } catch (err) {
