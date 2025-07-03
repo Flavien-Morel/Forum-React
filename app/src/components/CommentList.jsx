@@ -141,21 +141,26 @@ const CommentsList = ({ threadId, Filtre = "desc", userId = "null"}) => {
                 )}
               </div>
               <div className="flex-1">
-            <div className={`thread border-4 border-black px-3 pb-3 ${comment.parentId && !isProfile ? '' : 'pt-3'} text-[#000000] relative mb-6`}>
-              {isProfile &&(
-                <span>
-                    <p style={{ fontSize: "0.8em", color: "gray" }} className="text-[0.8em]">
-                    {comment.parentId && <NameTile commenThreadId={comment.threadId} commentParent={comment.parentId} /> &&(
-                        <>En réponse à : <NameTile commenThreadId={comment.threadId} commentParent={comment.parentId} /> </>
-                    )}
-                    {/*<>sur le post <NameTile threadId={comment.threadId} /></>*/}
-                    </p>
-                </span>
-              )}
-              <div className="flex justify-between thread-meta text-[30px] mb-2 font-bold">
-                {comment.authorName} • {FormatDate(comment.createdAt)}
+            <div className={`thread border-4 border-black px-3 pb-3 ${isProfile ? 'pt-1' : 'pt-3'} text-[#000000] relative mb-6`}>
+              <div className="flex justify-between thread-meta mb-2 font-bold">
+                 <div className="flex flex-col">
+                    <div className="text-[0.8em] text-gray-500 mt-1 leading-tight">
+                   {isProfile && comment.parentId && (
+                     <span>
+                       En réponse à <NameTile commenThreadId={comment.threadId} commentParent={comment.parentId} /> <> </>
+                     </span>
+                   )}
+                   {isProfile && (
+                      <span>Sur le post <NameTile threadId={comment.threadId} /></span>
+                   )}
+                   </div>
+                   
+                   <span className="text-[30px] leading-none">
+                     {comment.authorName} • {FormatDate(comment.createdAt)}
+                   </span>
+                 </div>
                     {user && user.uid === comment.authorId && (
-                      <div className="flex gap-2 mb-auto mt-1 font-regular">
+                      <div className={`flex gap-2 mb-auto ${isProfile ? 'pt-3' : 'pt-1'} font-regular`}>
                         <button
                           onClick={() => handleDeleteComment(comment.id)}
                           className="bg-[#8A8A8A] text-[#323232] text-[15px] rounded-full px-2 py-1 border border-black hover:bg-[#777777] transition"
