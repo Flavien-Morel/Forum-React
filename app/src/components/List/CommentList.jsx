@@ -1,20 +1,19 @@
 import React, { useState, useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import { getComments, deleteComment, updateComment, addComment } from "../Backend/Comment/CrudComments";
+import { getComments, deleteComment, updateComment, addComment } from "../../Backend/Comment/CrudComments.jsx";
 import { getAuth } from "firebase/auth";
 
-import { FormatDate, GetName, updateDate } from "./Utils.jsx"
+import { FormatDate, GetName, updateDate } from "../Utils.jsx"
 
-import IconBook from "../assets/img/HomePage/Icon/book.png";
-import IconXp from "../assets/img/HomePage/Icon/xp.png";
-import IconFeather from "../assets/img/HomePage/Icon/feather.png";
-import IconBarrier from "../assets/img/ThreadPage/Barrier.webp"
+import IconBook from "../../assets/img/HomePage/Icon/book.png";
+import IconXp from "../../assets/img/HomePage/Icon/xp.png";
+import IconFeather from "../../assets/img/HomePage/Icon/feather.png";
+import IconBarrier from "../../assets/img/ThreadPage/Barrier.webp"
 
 const CommentsList = ({ threadId, Filtre = "desc", userId = "null"}) => {
   //Variable Page comment
   const [comments, setComments] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [name, setName] = useState("");
   //Variable Comment parent
   const [replyTo, setReplyTo] = useState(null);
   const [replyContent, setReplyContent] = useState("");

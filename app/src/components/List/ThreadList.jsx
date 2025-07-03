@@ -1,16 +1,16 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from 'react-router-dom';
 
-import { GetThreads, deleteThread, updateThread } from "../Backend/Threads/CrudThreads";
-import BackroundInfo from "../assets/img/HomePage/BackroundInfo.webp";
+import { GetThreads, deleteThread, updateThread } from "../../Backend/Threads/CrudThreads.jsx";
+import BackroundInfo from "../../assets/img/HomePage/BackroundInfo.webp";
 import { getAuth } from "firebase/auth";
 
-import { FormatDate, updateDate } from "./Utils.jsx"
+import { FormatDate, updateDate } from "../Utils.jsx"
 
-import IconBook from "../assets/img/HomePage/Icon/book.png";
-import IconXp from "../assets/img/HomePage/Icon/xp.png";
-import IconFeather from "../assets/img/HomePage/Icon/feather.png";
-import IconBarrier from "../assets/img/ThreadPage/Barrier.webp"
+import IconBook from "../../assets/img/HomePage/Icon/book.png";
+import IconXp from "../../assets/img/HomePage/Icon/xp.png";
+import IconFeather from "../../assets/img/HomePage/Icon/feather.png";
+import IconBarrier from "../../assets/img/ThreadPage/Barrier.webp"
 
 const ThreadList = ({ key = 0, userId = "null", dateFilter = "desc", categoryFilter = "", threadsLimit = "null" }) => {
   const [threads, setThreads] = useState([]);

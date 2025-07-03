@@ -6,7 +6,7 @@ import Navbar from "../components/Navbar";
 import { GetThreads } from "../Backend/Threads/CrudThreads";
 import { addComment } from "../Backend/Comment/CrudComments";
 import { FormatDate, updateDate } from "../components/Utils";
-import CommentsList from "../components/CommentList"
+import CommentsList from "../components/List/CommentList"
 
 // Exemple d'import d'image (à adapter selon votre structure)
 import Backround from "../assets/img/Components/Backround.png";
