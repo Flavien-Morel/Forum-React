@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import Navbar from "../components/Navbar";
 import ThreadList from '../components/List/ThreadList';
-import CommentsList from '../components/List/CommentList';
+import CommentsList from '../components/List/Comment/CommentList';
 
 import { logout, onAuthChange } from "../Backend/Auth/Auth";
 import { CreateThreads } from "../Backend/Threads/CrudThreads";

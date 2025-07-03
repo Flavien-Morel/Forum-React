@@ -1,15 +1,15 @@
 import React, { useState, useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import { getComments } from "../../Backend/Comment/CrudComments.jsx";
+import { getComments } from "../../../Backend/Comment/CrudComments.jsx";
 import { getAuth } from "firebase/auth";
 
-import { FormatDate, updateDate } from "../Utils.jsx"
+import { FormatDate, updateDate } from "../../Utils.jsx"
 import { handleDeleteComment, handleUpdate, handleReply, NameTile } from "./CommentActions.jsx"
 
-import IconBook from "../../assets/img/HomePage/Icon/book.png";
-import IconXp from "../../assets/img/HomePage/Icon/xp.png";
-import IconFeather from "../../assets/img/HomePage/Icon/feather.png";
-import IconBarrier from "../../assets/img/ThreadPage/Barrier.webp"
+import IconBook from "../../../assets/img/HomePage/Icon/book.png";
+import IconXp from "../../../assets/img/HomePage/Icon/xp.png";
+import IconFeather from "../../../assets/img/HomePage/Icon/feather.png";
+import IconBarrier from "../../../assets/img/ThreadPage/Barrier.webp"
 
 const CommentsList = ({ threadId, Filtre = "desc", userId = "null"}) => {
   //Variable Page comment

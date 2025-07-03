@@ -1,9 +1,9 @@
-import { deleteComment } from "../../Backend/Comment/CrudComments.jsx";
-import { updateComment, addComment } from "../../Backend/Comment/CrudComments.jsx";
-import { getComments } from "../../Backend/Comment/CrudComments.jsx";
+import { deleteComment } from "../../../Backend/Comment/CrudComments.jsx";
+import { updateComment, addComment } from "../../../Backend/Comment/CrudComments.jsx";
+import { getComments } from "../../../Backend/Comment/CrudComments.jsx";
 import { getAuth } from "firebase/auth";
 import React, { useState, useEffect } from "react";
-import { GetName } from "../Utils.jsx";
+import { GetName } from "../../Utils.jsx";
 
 export const handleDeleteComment = async (threadId, commentId, comments, setComments) => {
   if (!window.confirm("Supprimer ce commentaire ?")) return;
