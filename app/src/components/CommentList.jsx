@@ -3,7 +3,7 @@ import { useLocation } from "react-router-dom";
 import { getComments, deleteComment, updateComment, addComment } from "../Backend/Comment/CrudComments";
 import { getAuth } from "firebase/auth";
 
-import { FormatDate, updateDate } from "./Utils.jsx"
+import { FormatDate, GetName, updateDate } from "./Utils.jsx"
 
 import IconBook from "../assets/img/HomePage/Icon/book.png";
 import IconXp from "../assets/img/HomePage/Icon/xp.png";
@@ -14,6 +14,7 @@ const CommentsList = ({ threadId, Filtre = "desc", userId = "null"}) => {
   //Variable Page comment
   const [comments, setComments] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [name, setName] = useState("");
   //Variable Comment parent
   const [replyTo, setReplyTo] = useState(null);
   const [replyContent, setReplyContent] = useState("");
@@ -27,13 +28,12 @@ const CommentsList = ({ threadId, Filtre = "desc", userId = "null"}) => {
   //Location Page
   const location = useLocation();
   const isProfile = location.pathname === "/profile";
-
+ 
   useEffect(() => {
     const fetchComments = async () => {
       try {
         const data = await getComments(threadId, Filtre, userId);
         setComments(data);
-        console.log(data)
       } catch (err) {
         console.error("Erreur chargement commentaires :", err);
       } finally {
@@ -42,6 +42,27 @@ const CommentsList = ({ threadId, Filtre = "desc", userId = "null"}) => {
     };
     fetchComments();
   }, [threadId, Filtre]);
+
+  const NameTile = ({ threadId = "null", commenThreadId = "null", commentParent = "null", commentId = "null"}) => {
+    const [name, setName] = useState("");
+    
+    useEffect(() => {
+      let isMounted = true;
+      const fetchName = async () => {
+        let title = "";
+        try {
+          title = await GetName(threadId, commenThreadId, commentParent, commentId);
+        } catch (e) {
+          title = "";
+        }
+        if (isMounted) setName(title);
+      };
+      fetchName();
+      return () => { isMounted = false; };
+    }, [threadId, commentId]);
+  
+    return <span>{name}</span>;
+  };
 
   const handleDeleteComment = async (commentId) => {
     if (!window.confirm("Supprimer ce commentaire ?")) return;
@@ -104,7 +125,6 @@ const CommentsList = ({ threadId, Filtre = "desc", userId = "null"}) => {
     const filteredComments = isProfile
       ? comments
       : comments.filter(c => c.parentId === parentId);
-    
     return filteredComments
       .map(comment => (
           <div
@@ -121,7 +141,17 @@ const CommentsList = ({ threadId, Filtre = "desc", userId = "null"}) => {
                 )}
               </div>
               <div className="flex-1">
-            <div className="thread border-4 border-black p-3 text-[#000000] relative mb-6">
+            <div className={`thread border-4 border-black px-3 pb-3 ${comment.parentId && !isProfile ? '' : 'pt-3'} text-[#000000] relative mb-6`}>
+              {isProfile &&(
+                <span>
+                    <p style={{ fontSize: "0.8em", color: "gray" }} className="text-[0.8em]">
+                    {comment.parentId && <NameTile commenThreadId={comment.threadId} commentParent={comment.parentId} /> &&(
+                        <>En réponse à : <NameTile commenThreadId={comment.threadId} commentParent={comment.parentId} /> </>
+                    )}
+                    {/*<>sur le post <NameTile threadId={comment.threadId} /></>*/}
+                    </p>
+                </span>
+              )}
               <div className="flex justify-between thread-meta text-[30px] mb-2 font-bold">
                 {comment.authorName} • {FormatDate(comment.createdAt)}
                     {user && user.uid === comment.authorId && (
