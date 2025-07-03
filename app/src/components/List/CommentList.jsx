@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import { getComments, deleteComment, updateComment, addComment } from "../../Backend/Comment/CrudComments.jsx";
+import { getComments } from "../../Backend/Comment/CrudComments.jsx";
 import { getAuth } from "firebase/auth";
 
-import { FormatDate, GetName, updateDate } from "../Utils.jsx"
+import { FormatDate, updateDate } from "../Utils.jsx"
+import { handleDeleteComment, handleUpdate, handleReply, NameTile } from "./CommentActions.jsx"
 
 import IconBook from "../../assets/img/HomePage/Icon/book.png";
 import IconXp from "../../assets/img/HomePage/Icon/xp.png";
@@ -41,66 +42,6 @@ const CommentsList = ({ threadId, Filtre = "desc", userId = "null"}) => {
     };
     fetchComments();
   }, [threadId, Filtre]);
-
-  const NameTile = ({ threadId = "null", commenThreadId = "null", commentParent = "null", commentId = "null"}) => {
-    const [name, setName] = useState("");
-    
-    useEffect(() => {
-      let isMounted = true;
-      const fetchName = async () => {
-        let title = "";
-        try {
-          title = await GetName(threadId, commenThreadId, commentParent, commentId);
-        } catch (e) {
-          title = "";
-        }
-        if (isMounted) setName(title);
-      };
-      fetchName();
-      return () => { isMounted = false; };
-    }, [threadId, commentId]);
-  
-    return <span>{name}</span>;
-  };
-
-  const handleDeleteComment = async (commentId) => {
-    if (!window.confirm("Supprimer ce commentaire ?")) return;
-    try {
-      await deleteComment(threadId, commentId);
-      setComments(comments.filter(c => c.id !== commentId));
-    } catch (err) {
-      alert("Erreur suppression ❌");
-    }
-  };
-
-  const handleUpdate = async (commentId) => {
-    try {
-      await updateComment(threadId, commentId, editForm);
-      const updated = comments.map(c => c.id === commentId ? { ...c, ...editForm } : c);
-      setComments(updated);
-      setEditingCommentId(null);
-    } catch (err) {
-      alert("Erreur modification ❌");
-    }
-  };
-
-  const handleReply = async (parentId) => {
-    try {
-      await addComment(threadId, {
-        content: replyContent,
-        authorId: user.uid,
-        authorName: user.displayName || "Anonyme",
-        parentId,
-        createdAt: new Date(),
-      });
-      setReplyContent("");
-      setReplyTo(null);
-      const data = await getComments(threadId, Filtre, userId);
-      setComments(data);
-    } catch (err) {
-      console.error("Erreur lors de la réponse :", err);
-    }
-  };
 
   const toggleReplies = (commentId) => {
       setOpenReplies(prev => ({
@@ -161,7 +102,7 @@ const CommentsList = ({ threadId, Filtre = "desc", userId = "null"}) => {
                     {user && user.uid === comment.authorId && (
                       <div className={`flex gap-2 mb-auto ${isProfile ? 'pt-3' : 'pt-1'} font-regular`}>
                         <button
-                          onClick={() => handleDeleteComment(comment.id)}
+                          onClick={() => handleDeleteComment(threadId, comment.id, comments, setComments)}
                           className="bg-[#8A8A8A] text-[#323232] text-[15px] rounded-full px-2 py-1 border border-black hover:bg-[#777777] transition"
                         >
                           Supprimer
@@ -189,7 +130,14 @@ const CommentsList = ({ threadId, Filtre = "desc", userId = "null"}) => {
                     />
                     <div className="flex gap-2 mt-2">
                       <button
-                        onClick={() => handleUpdate(comment.id)}
+                        onClick={() => handleUpdate({
+                            threadId,
+                            commentId: comment.id,
+                            editForm,
+                            comments,
+                            setComments,
+                            setEditingCommentId
+                          })}
                         className="bg-green-600 text-white px-3 py-1 rounded"
                       >
                         Enregistrer
@@ -261,7 +209,16 @@ const CommentsList = ({ threadId, Filtre = "desc", userId = "null"}) => {
                       placeholder="Votre réponse..."
                     />
                     <button
-                      onClick={() => handleReply(comment.id)}
+                      onClick={() => handleReply({
+                        threadId,
+                        parentId: comment.id,
+                        replyContent,
+                        setReplyContent,
+                        setReplyTo,
+                        Filtre,
+                        userId,
+                        setComments
+                      })}
                       className="mt-1 bg-blue-600 text-white px-3 py-1 rounded"
                     >
                       Envoyer
