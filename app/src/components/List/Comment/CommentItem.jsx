@@ -8,6 +8,7 @@ import { NameTile } from "./CommentActions.jsx";
 import IconBook from "../../../assets/img/HomePage/Icon/book.png";
 import IconXp from "../../../assets/img/HomePage/Icon/xp.png";
 import IconFeather from "../../../assets/img/HomePage/Icon/feather.png";
+import IconBarrier from "../../../assets/img/ThreadPage/Barrier.webp"
 
 const CommentItem = forwardRef(({
   comment,
@@ -113,12 +114,12 @@ const CommentItem = forwardRef(({
                   onChange={(e) => setEditForm({ ...editForm, content: e.target.value })}
                   className="w-full p-2 border rounded"
                 />
-                <div className="flex gap-2 mt-2">
-                  <button onClick={() => handleUpdate({ threadId, commentId: comment.id, editForm, comments, setComments, setEditingCommentId })} className="bg-green-600 text-white px-3 py-1 rounded">
-                    Enregistrer
+                <div className="flex gap-2 my-2 ml-1">
+                  <button onClick={() => handleUpdate({ threadId, commentId: comment.id, editForm, comments, setComments, setEditingCommentId })} className="flex bg-[#C2C2C2] text-[#323232] pl-2 pr-1 pt-[4px] rounded text-center border-2 border-black text-[17px] font-semibold">
+                    Enregistrer <img src={IconFeather} alt="Répondre" className="w-[29px] h-[29px] translate-y-[-3px]" />
                   </button>
-                  <button onClick={() => setEditingCommentId(null)} className="bg-gray-400 text-white px-3 py-1 rounded">
-                    Annuler
+                  <button onClick={() => setEditingCommentId(null)} className="flex bg-[#C2C2C2] text-[#323232] pl-2 pr-1 pt-[4px] rounded text-center border-2 border-black text-[17px] font-semibold">
+                    Annuler<img src={IconBarrier} alt="Répondre" className="w-[29px] h-[29px] translate-y-[-2px]" />
                   </button>
                 </div>
               </div>
@@ -173,7 +174,7 @@ const CommentItem = forwardRef(({
                                           toggleReplies(comment.id);
                                         }
                                         }} 
-                        className="mt-1 bg-blue-600 text-white px-3 py-1 rounded">
+                        className="mt-2 ml-1 bg-[#C2C2C2] text-[#323232] text-center border-2 border-black px-3 py-1 rounded font-semibold">
                   Envoyer
                 </button>
               </div>
