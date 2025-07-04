@@ -164,7 +164,12 @@ const CommentItem = forwardRef(({
             {replyTo === comment.id && (
               <div className="mt-2">
                 <textarea value={replyContent} onChange={(e) => setReplyContent(e.target.value)} className="w-full p-2 border rounded" placeholder="Votre réponse..." />
-                <button onClick={() => handleReply({ threadId, parentId: comment.id, replyContent, setReplyContent, setReplyTo, Filtre, userId, setComments })} className="mt-1 bg-blue-600 text-white px-3 py-1 rounded">
+                <button onClick={() => {handleReply({ threadId, parentId: comment.id, replyContent, setReplyContent, setReplyTo, Filtre, userId, setComments })
+                                        if (!openReplies[comment.id]) {
+                                          toggleReplies(comment.id);
+                                        }
+                                        }} 
+                        className="mt-1 bg-blue-600 text-white px-3 py-1 rounded">
                   Envoyer
                 </button>
               </div>
