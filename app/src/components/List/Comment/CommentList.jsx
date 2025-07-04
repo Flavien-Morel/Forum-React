@@ -29,10 +29,10 @@ const CommentsList = ({ threadId, Filtre = "desc", userId = "null"}) => {
   const hash = location.hash;
  const [searchParams] = useSearchParams();
 const action = searchParams.get("action");
-console.log("ACTION =", action);
 
 
- 
+
+
   useEffect(() => {
     const fetchComments = async () => {
       try {
@@ -54,10 +54,8 @@ console.log("ACTION =", action);
 
   // 🧠 Nouveau useEffect pour scroller une fois le DOM prêt
   useEffect(() => {
-    console.log("✅ Nouvelle URL détectée :", location.pathname + location.search);
-    if (!loading && hash && action) {
+    if (!loading && hash) {
       const commentId = hash.replace("#comment-", "");
-
       const commentMap = {};
       comments.forEach(c => {
         commentMap[c.id] = c;
