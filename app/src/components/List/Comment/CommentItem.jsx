@@ -70,13 +70,31 @@ const CommentItem = forwardRef(({
               </div>
               {isOwner && (
                 <div className={`flex gap-2 mb-auto ${isProfile ? "pt-3" : "pt-1"} font-regular`}>
-                  <button onClick={() => handleDeleteComment(threadId, comment.id, comments, setComments)} className="btn-action">
+                  <button onClick={
+                            !isProfile
+                              ? () => handleDeleteComment(threadId, comment.id, comments, setComments)
+                              : () => {
+                                        const url = `/thread/${comment.threadId}?action=delete#comment-${comment.id}`;
+                                        window.location.href = url;
+                                      }
+                          } 
+                          className="btn-action"
+                    >
                     Supprimer
                   </button>
-                  <button onClick={() => {
-                    setEditingCommentId(comment.id);
-                    setEditForm({ content: comment.content });
-                  }} className="btn-action">
+                  <button onClick={
+                            !isProfile
+                              ? () => {
+                                        setEditingCommentId(comment.id);
+                                        setEditForm({ content: comment.content });
+                                      }
+                              : () => {
+                                        const url = `/thread/${comment.threadId}?action=edit#comment-${comment.id}`;
+                                        window.location.href = url;
+                                      }
+                          } 
+                          className="btn-action"
+                  >
                     Modifier
                   </button>
                 </div>
@@ -111,14 +129,32 @@ const CommentItem = forwardRef(({
                 120
               </div>
               <div className="message-btn-container flex items-center">
-                <button onClick={() => toggleReplies(comment.id)} disabled={isProfile} className="flex items-center bg-[#C2C2C2] text-[#323232] border-2 border-black rounded px-2 py-1 text-[17px] font-semibold">
+                <button onClick={
+                           !isProfile
+                             ? () => { toggleReplies(comment.id) }
+                             : () => {
+                                       const url = `/thread/${comment.threadId}?action=toggle#comment-${comment.id}`;
+                                       window.location.href = url;
+                                     }
+                         } 
+                        className="flex items-center bg-[#C2C2C2] text-[#323232] border-2 border-black rounded px-2 py-1 text-[17px] font-semibold"
+                >
                   Message
                   <img src={IconBook} alt="Msg" className="w-[25px] h-[25px] mr-1 ml-1" />
                   <span className="text-[#89ED37] py-px rounded-full ml-1 text-[17px]"
                         style={{ textShadow: `1px 1px 0 #213D09, -1px 1px 0 #213D09, 1px -1px 0 #213D09, -1px -1px 0 #213D09, 0 1px 0 #213D09, 1px 0 0 #213D09, 0 -1px 0 #213D09, -1px 0 0 #213D09`}}
                     >{countNestedReplies(comments, comment.id)}</span>
                 </button>
-                <button onClick={() => setReplyTo(comment.id)} className="reply-btn flex items-center bg-[#C2C2C2] text-[#323232] border-2 border-black rounded pl-2 pr-1 py-[4px] text-[17px] font-semibold ml-3">
+                <button  
+                        onClick={
+                            !isProfile
+                              ? () => { setReplyTo(comment.id) }
+                              : () => {
+                                        const url = `/thread/${comment.threadId}?action=reply#comment-${comment.id}`;
+                                        window.location.href = url;
+                                      }
+                          } 
+                        className="reply-btn flex items-center bg-[#C2C2C2] text-[#323232] border-2 border-black rounded pl-2 pr-1 py-[4px] text-[17px] font-semibold ml-3">
                   Répondre<img src={IconFeather} alt="Répondre" className="w-[29px] h-[29px]" />
                 </button>
               </div>

@@ -72,3 +72,27 @@ export const NameTile = ({ threadId = "null", commenThreadId = "null", commentPa
 
   return <span>{name}</span>;
 };
+
+export const ActionLink = (
+  action, commentId, comments, 
+  setReplyTo,
+  setEditingCommentId, setEditForm,
+  handleDeleteComment, threadId, setComments,
+  toggleReplies
+) => {
+  if (action === "reply") {
+    setReplyTo(commentId);
+  } else if (action === "edit") {
+    const comment = comments.find(c => c.id === commentId);
+    if (comment) {
+      setEditingCommentId(comment.id);
+      setEditForm({ content: comment.content });
+    }
+  } else if (action === "delete") {
+    setTimeout(() => {
+      handleDeleteComment(threadId, commentId, comments, setComments)
+    }, 200);
+  } else if (action === "toggle") {
+    toggleReplies(commentId)
+  }
+}

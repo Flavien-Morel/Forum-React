@@ -1,9 +1,9 @@
 import { useState, useEffect, useRef } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { getComments } from "../../../Backend/Comment/CrudComments.jsx";
 import { getAuth } from "firebase/auth";
 
-import { handleDeleteComment, handleUpdate, handleReply, NameTile } from "./CommentActions.jsx"
+import { handleDeleteComment, handleUpdate, handleReply, ActionLink } from "./CommentActions.jsx"
 import CommentItem from "./CommentItem.jsx";
 
 const CommentsList = ({ threadId, Filtre = "desc", userId = "null"}) => {
@@ -25,7 +25,13 @@ const CommentsList = ({ threadId, Filtre = "desc", userId = "null"}) => {
   //Location Page
   const location = useLocation();
   const isProfile = location.pathname === "/profile";
+  //Info Page
   const hash = location.hash;
+ const [searchParams] = useSearchParams();
+const action = searchParams.get("action");
+console.log("ACTION =", action);
+
+
  
   useEffect(() => {
     const fetchComments = async () => {
@@ -48,9 +54,10 @@ const CommentsList = ({ threadId, Filtre = "desc", userId = "null"}) => {
 
   // 🧠 Nouveau useEffect pour scroller une fois le DOM prêt
   useEffect(() => {
-    if (!loading && hash) {
+    console.log("✅ Nouvelle URL détectée :", location.pathname + location.search);
+    if (!loading && hash && action) {
       const commentId = hash.replace("#comment-", "");
-      console.log(hash)
+
       const commentMap = {};
       comments.forEach(c => {
         commentMap[c.id] = c;
@@ -63,16 +70,17 @@ const CommentsList = ({ threadId, Filtre = "desc", userId = "null"}) => {
         if (targetRef) {
           targetRef.scrollIntoView({ behavior: "smooth", block: "center" });
 
-          // ✅ Ajoute les classes pour le glow blanc
           targetRef.classList.add("scale-105", "transition", "duration-1000");
           setTimeout(() => {
             targetRef.classList.remove("scale-105");
           }, 1200);
 
+          ActionLink(action, commentId, comments, setReplyTo, setEditingCommentId, setEditForm, handleDeleteComment, threadId, setComments, toggleReplies)
         }
       }, 200);
+      navigate(location.pathname + location.hash, { replace: true });
     }
-  }, [loading, hash]);
+  }, [loading, hash, location.search]); 
 
   const openParentReplies = (commentId, commentMap) => {
     const toOpen = {};
@@ -85,8 +93,6 @@ const CommentsList = ({ threadId, Filtre = "desc", userId = "null"}) => {
 
     setOpenReplies((prev) => ({ ...prev, ...toOpen }));
   };
-
-
 
   const toggleReplies = (commentId) => {
       setOpenReplies(prev => ({
