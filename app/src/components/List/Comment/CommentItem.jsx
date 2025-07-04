@@ -53,7 +53,11 @@ const CommentItem = forwardRef(({
           <div 
             ref={ref}
             className={`thread border-4 border-black px-3 pb-3 ${isProfile ? "pt-1" : "pt-3"} text-black relative mb-6`}
-            onClick={() => navigate(`/thread/${comment.threadId}#comment-${comment.id}`)}
+            onClick={ 
+                isProfile
+                 ? () => navigate(`/thread/${comment.threadId}#comment-${comment.id}`)
+                 : () => ""
+                    }
           >
             {/* Meta infos */}
             <div className="flex justify-between thread-meta mb-2 font-bold">
