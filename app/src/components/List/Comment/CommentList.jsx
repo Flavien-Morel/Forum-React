@@ -6,7 +6,10 @@ import { getAuth } from "firebase/auth";
 import { handleDeleteComment, handleUpdate, handleReply, ActionLink } from "./CommentActions.jsx"
 import CommentItem from "./CommentItem.jsx";
 
-const CommentsList = ({ threadId, Filtre = "desc", userId = "null"}) => {
+//img
+import BackroundThreads from "../../../assets/img/ThreadPage/BackroundThread.png";
+
+const CommentsList = ({ threadId, Filtre = "desc", userId = "null",}) => {
   //Variable Page comment
   const [comments, setComments] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -109,14 +112,14 @@ const action = searchParams.get("action");
 
     return count;
   };
-  
-  const renderNestedComments = (comments, parentId = null, depth = 1) => {
-    const filteredComments = isProfile
-      ? comments
-      : comments.filter(c => c.parentId === parentId);
-    return filteredComments.map(comment => (
+
+const renderComment = (comment) => {
+  const depth = typeof comment.depth === "number" ? comment.depth : 0;
+  const marginLeft = `${depth === 0 ? 0 : depth * 4}rem`; // Exemple : 2.5rem par niveau
+
+  return (
+    <div key={comment.id} style={{ marginLeft }}>
       <CommentItem
-        key={comment.id}
         ref={(el) => {
           if (el) commentRefs.current[comment.id] = el;
         }}
@@ -139,7 +142,7 @@ const action = searchParams.get("action");
           setReplyContent,
           countNestedReplies,
           toggleReplies,
-          renderNestedComments,
+          renderComment,
           comments,
           setComments,
           Filtre,
@@ -148,18 +151,70 @@ const action = searchParams.get("action");
           depth,
         }}
       />
-    ));
+    </div>
+  );
+};
+
+  const buildVisibleCommentsList = () => {
+    const result = [];
+
+    const addWithChildren = (comment, depth = 1) => {
+      result.push({ ...comment, depth });
+
+      if (openReplies[comment.id]) {
+        const children = comments.filter(c => c.parentId === comment.id);
+        children.forEach(child => addWithChildren(child, depth + 1));
+      }
+    };
+
+    const parents = comments.filter(c => c.parentId === null);
+
+    parents.forEach(parent => {
+      addWithChildren(parent); 
+    });
+
+    return result;
   };
 
+  const visibleComments = buildVisibleCommentsList();
+
+  const groupSize = 10;
+  const groupedComments = [];
+  for (let i = 0; i < visibleComments.length; i += groupSize) {
+    groupedComments.push(visibleComments.slice(i, i + groupSize));
+  }
+
+  const getPaddingClass = (count) => {
+    console.log(count)
+    if (count < 5) return "pt-2 pb-6";
+    if (count <= 10) return "pt-24 pb-36";
+    return "p-6";
+  };
 
 
   if (loading) return <div className="text-white">Chargement des commentaires...</div>;
 
   return (
-    <div className="text-black">
-      {renderNestedComments(comments)}
-    </div>
-  );
+  <div>
+    {groupedComments.map((group, index) => (
+      <div
+        key={index}
+        className={`bg-center bg-cover bg-no-repeat rounded-lg center ${getPaddingClass(group.length)}`}
+        style={{
+          imageRendering: "crisp-edges",
+          backgroundImage: `url(${BackroundThreads})`,
+          backgroundSize: "100% 100%",
+        }}
+      >
+        <div className="ml-28 mr-60 py-[2em]">
+          {group.map((comment) => renderComment(comment, comment.depth))}
+        </div>
+      </div>
+    ))}
+  </div>
+);
+
+
 };
 
 export default CommentsList;

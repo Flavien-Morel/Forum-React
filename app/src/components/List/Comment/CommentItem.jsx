@@ -40,7 +40,7 @@ const CommentItem = forwardRef(({
   const isOwner = user && user.uid === comment.authorId;
 
   return (
-    <div className={`flex flex-col ${comment.parentId && !isProfile ? "ml-20" : ""}`}>
+    <div className={`flex flex-col`}>
       <div className="flex items-start w-full">
         <div className="w-[40px] mr-3">
           {/* "⎿" uniquement pour les parents racines */}
@@ -182,7 +182,6 @@ const CommentItem = forwardRef(({
           </div>
         </div>
       </div>
-      {openReplies[comment.id] && renderNestedComments(comments, comment.id, depth + 1)}
     </div>
   );
 });

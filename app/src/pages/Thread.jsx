@@ -86,7 +86,7 @@ export default function Thread() {
 
       {/* Hero */}
       <section
-        className="flex items-center justify-center min-h-[220px] bg-cover bg-center bg-no-repeat border-4 border-black rounded-lg mx-[3vw] my-20 p-3 max-w-[94vw] w-full"
+        className="flex items-center justify-center min-h-[220px] bg-cover bg-center bg-no-repeat border-4 border-black rounded-lg mx-[3vw] mt-20 mb-10 p-3 max-w-[94vw] w-full"
         style={{ imageRendering: "crisp-edges",
                  backgroundImage: `url('${Exemplebg}')`
          }}
@@ -177,57 +177,59 @@ export default function Thread() {
       </section>
 
       {/* Main */}
-      <main
-        className="w-[99%] mx-auto px-2 ml-6 bg-center bg-cover bg-no-repeat rounded-lg pt-10 pb-16"
-        style={{ imageRendering: "crisp-edges",
-                 backgroundImage: `url(${BackroundThreads})`,
-                  backgroundSize: "100% 100%"
-         }}
-      >
-        <div className="ml-40 mr-60">
-          <div className="p-2 flex justify-between items-center text-sm rounded ml-8">
-            <h2 className="font-bold  flex items-center bg-[#C2C2C2] text-[#000] border-4 border-black rounded-lg px-2 py-2 text-[27px]">
-              Mes Commentaires
-            </h2>
-              <div className="font-bold  flex items-center bg-[#C2C2C2] text-[#000] border-4 border-black rounded-lg px-1 py-1 text-[15px]">
-                <div>
-                    <label htmlFor="filter-date" className="font-medium mb-1">
-                      Filtrer par date :
-                    </label>
-                    <select
-                      id="filter-date"
-                      value={dateFilter}
-                      onChange={(e) => setDateFilter(e.target.value)}
-                      className="border-black border-2 rounded-[15px] px-2 py-1 mx-2 bg-[#8A8A8A]"
-                    >
-                      <option value="desc">Plus récent</option>
-                      <option value="asc">Plus ancien</option>
-                    </select>
-                  </div>
-              </div>
-          </div>
-          {/* Exemple de thread */}
-          <div className="mb-2 p-4 ml-8">
-            <textarea
-              className="w-full border border-gray-500 rounded p-2 text-black"
-              rows={2}
-              placeholder="Écris un commentaire..."
-              value={newContent}
-              onChange={e => setNewContent(e.target.value)}
-            />
-            <button
-              onClick={handleAddComment}
-              className="flex bg-[#C2C2C2] text-[#323232] text-center border-2 border-black rounded pl-2 pr-1 pt-[4px] text-[17px] font-semibold mt-2"
+      <main className="w-[99%] mx-auto px-2 ml-6">
+        <div className="bg-center bg-cover bg-no-repeat rounded-lg"
+             style={{ imageRendering: "crisp-edges",
+                      backgroundImage: `url(${BackroundThreads})`,
+                      backgroundSize: "100% 100%"
+                    }}
             >
-              Publier <img src={IconFeather} alt="Répondre" className="w-[29px] h-[29px] translate-y-[-3px]" />
-            </button>
+          <div className="ml-40 mr-60 py-5">
+            <div className="p-2 flex justify-between items-center text-sm rounded ml-8">
+              <h2 className="font-bold  flex items-center bg-[#C2C2C2] text-[#000] border-4 border-black rounded-lg px-2 py-2 text-[27px]">
+                Mes Commentaires
+              </h2>
+                <div className="font-bold  flex items-center bg-[#C2C2C2] text-[#000] border-4 border-black rounded-lg px-1 py-1 text-[15px]">
+                  <div>
+                      <label htmlFor="filter-date" className="font-medium mb-1">
+                        Filtrer par date :
+                      </label>
+                      <select
+                        id="filter-date"
+                        value={dateFilter}
+                        onChange={(e) => setDateFilter(e.target.value)}
+                        className="border-black border-2 rounded-[15px] px-2 py-1 mx-2 bg-[#8A8A8A]"
+                      >
+                        <option value="desc">Plus récent</option>
+                        <option value="asc">Plus ancien</option>
+                      </select>
+                    </div>
+                </div>
+            </div>
+            {/* Exemple de thread */}
+            <div className="mb-2 p-4 ml-8">
+              <textarea
+                className="w-full border border-gray-500 rounded p-2 text-black"
+                rows={2}
+                placeholder="Écris un commentaire..."
+                value={newContent}
+                onChange={e => setNewContent(e.target.value)}
+              />
+              <button
+                onClick={handleAddComment}
+                className="flex bg-[#C2C2C2] text-[#323232] text-center border-2 border-black rounded pl-2 pr-1 pt-[4px] text-[17px] font-semibold mt-2"
+              >
+                Publier <img src={IconFeather} alt="Répondre" className="w-[29px] h-[29px] translate-y-[-3px]" />
+              </button>
+            </div>
+            
           </div>
-          <CommentsList 
-            key={refreshKey} 
-            threadId={id} 
-            Filtre={dateFilter} 
-          />
         </div>
+        <CommentsList 
+              key={refreshKey} 
+              threadId={id} 
+              Filtre={dateFilter} 
+            />
       </main>
 
       {/* Footer */}
