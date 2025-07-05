@@ -1,10 +1,8 @@
 import { useEffect, useState } from "react"
 import { useParams } from "react-router-dom";
-import { getAuth } from "firebase/auth";
 import Navbar from "../components/Navbar";
 
 import { GetThreads } from "../Backend/Threads/CrudThreads";
-import { addComment } from "../Backend/Comment/CrudComments";
 import { FormatDate, updateDate } from "../components/Utils";
 import CommentsList from "../components/List/Comment/CommentList"
 
@@ -21,13 +19,10 @@ export default function Thread() {
   const { id } = useParams();
   const [thread, setThread] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [newContent, setNewContent] = useState("");
-  const user = getAuth().currentUser;
 
   //Filtre
   const [dateFilter, setDateFilter] = useState('desc');
 
-  const [refreshKey, setRefreshKey] = useState(0);
 
   useEffect(() => {
     const fetchThread = async () => {
@@ -48,27 +43,7 @@ export default function Thread() {
 
     fetchThread();
   }, [id]);
-
-   const handleAddComment = async () => {
-      //if (user)
-          if (!newContent.trim()) return;
-          const comment = {
-            authorId: user.uid,
-            authorName: user.displayName || "Anonyme",
-            content: newContent,
-            likes: []
-          };
   
-          try {
-            await addComment(id, comment);
-            setNewContent("");
-            setRefreshKey(prev => prev + 1);
-          } catch (err) {
-            alert("Erreur ajout commentaire ❌");
-          }
-    };
-  
-
   if (loading) return <div className="text-white p-4">Chargement du thread...</div>;
   if (!thread) return <div className="text-red-600 p-4">Thread introuvable ❌</div>;
 
@@ -178,58 +153,14 @@ export default function Thread() {
 
       {/* Main */}
       <main className="w-[99%] mx-auto px-2 ml-6">
-        <div className="bg-center bg-cover bg-no-repeat rounded-lg"
-             style={{ imageRendering: "crisp-edges",
-                      backgroundImage: `url(${BackroundThreads})`,
-                      backgroundSize: "100% 100%"
-                    }}
-            >
-          <div className="ml-40 mr-60 py-5">
-            <div className="p-2 flex justify-between items-center text-sm rounded ml-8">
-              <h2 className="font-bold  flex items-center bg-[#C2C2C2] text-[#000] border-4 border-black rounded-lg px-2 py-2 text-[27px]">
-                Mes Commentaires
-              </h2>
-                <div className="font-bold  flex items-center bg-[#C2C2C2] text-[#000] border-4 border-black rounded-lg px-1 py-1 text-[15px]">
-                  <div>
-                      <label htmlFor="filter-date" className="font-medium mb-1">
-                        Filtrer par date :
-                      </label>
-                      <select
-                        id="filter-date"
-                        value={dateFilter}
-                        onChange={(e) => setDateFilter(e.target.value)}
-                        className="border-black border-2 rounded-[15px] px-2 py-1 mx-2 bg-[#8A8A8A]"
-                      >
-                        <option value="desc">Plus récent</option>
-                        <option value="asc">Plus ancien</option>
-                      </select>
-                    </div>
-                </div>
-            </div>
-            {/* Exemple de thread */}
-            <div className="mb-2 p-4 ml-8">
-              <textarea
-                className="w-full border border-gray-500 rounded p-2 text-black"
-                rows={2}
-                placeholder="Écris un commentaire..."
-                value={newContent}
-                onChange={e => setNewContent(e.target.value)}
-              />
-              <button
-                onClick={handleAddComment}
-                className="flex bg-[#C2C2C2] text-[#323232] text-center border-2 border-black rounded pl-2 pr-1 pt-[4px] text-[17px] font-semibold mt-2"
-              >
-                Publier <img src={IconFeather} alt="Répondre" className="w-[29px] h-[29px] translate-y-[-3px]" />
-              </button>
-            </div>
-            
-          </div>
-        </div>
         <CommentsList 
-              key={refreshKey} 
-              threadId={id} 
-              Filtre={dateFilter} 
-            />
+          threadId={id} 
+          dateFilter={dateFilter} 
+          setDateFilter={setDateFilter}
+          categoryFilter={null}
+          setCategoryFilter={null}
+        />
+
       </main>
 
       {/* Footer */}

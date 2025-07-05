@@ -8,8 +8,9 @@ import CommentItem from "./CommentItem.jsx";
 
 //img
 import BackroundThreads from "../../../assets/img/ThreadPage/BackroundThread.png";
+import CommentHead from "./CommentHead.jsx";
 
-const CommentsList = ({ threadId, Filtre = "desc", userId = "null",}) => {
+const CommentsList = ({ threadId, userId = "null", dateFilter = "desc", setDateFilter, categoryFilter = "null", setCategoryFilter}) => {
   //Variable Page comment
   const [comments, setComments] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -30,16 +31,16 @@ const CommentsList = ({ threadId, Filtre = "desc", userId = "null",}) => {
   const isProfile = location.pathname === "/profile";
   //Info Page
   const hash = location.hash;
- const [searchParams] = useSearchParams();
-const action = searchParams.get("action");
-
+  const [searchParams] = useSearchParams();
+  const action = searchParams.get("action");
+ 
 
 
 
   useEffect(() => {
     const fetchComments = async () => {
       try {
-        const data = await getComments(threadId, Filtre, userId);
+        const data = await getComments(threadId, dateFilter, userId);
         setComments(data);
         const commentMap = {};
         data.forEach(c => {
@@ -53,7 +54,7 @@ const action = searchParams.get("action");
       }
     };
     fetchComments();
-  }, [threadId, Filtre]);
+  }, [threadId, dateFilter]);
 
   // 🧠 Nouveau useEffect pour scroller une fois le DOM prêt
   useEffect(() => {
@@ -145,7 +146,7 @@ const renderComment = (comment) => {
           renderComment,
           comments,
           setComments,
-          Filtre,
+          dateFilter,
           userId,
           openReplies,
           depth,
@@ -193,7 +194,7 @@ const renderComment = (comment) => {
 
   if (loading) return <div className="text-white">Chargement des commentaires...</div>;
 
-  return (
+return (
   <div>
     {groupedComments.map((group, index) => (
       <div
@@ -205,7 +206,20 @@ const renderComment = (comment) => {
           backgroundSize: "100% 100%",
         }}
       >
-        <div className="ml-28 mr-60 py-[2em]">
+        {/* Affiche CommentHead uniquement sur le premier groupe */}
+        {index === 0 && (
+        <CommentHead 
+          isProfile={isProfile}
+          dateFilter={dateFilter}
+          setDateFilter={setDateFilter}
+          categoryFilter={categoryFilter}
+          setCategoryFilter={setCategoryFilter}
+          threadId={threadId}
+        />
+
+        )}
+
+        <div className="ml-24 mr-64">
           {group.map((comment) => renderComment(comment, comment.depth))}
         </div>
       </div>

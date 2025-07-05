@@ -158,44 +158,7 @@ const handleSubmit = () => {
          backgroundImage: `url('${BackroundPost}')`
          }}
     >
-        <div className="p-2 flex justify-between items-center text-sm rounded">
-          <h2 className="font-bold  flex items-center bg-[#C2C2C2] text-[#000] border-4 border-black rounded-lg px-1 py-1 text-[27px]">
-            Mes posts
-          </h2>
-            <div className="font-bold  flex items-center bg-[#C2C2C2] text-[#000] border-4 border-black rounded-lg px-1 py-1 text-[15px]">
-              <div>
-                  <label htmlFor="filter-date" className="font-medium mb-1">
-                    Filtrer par date :
-                  </label>
-                  <select
-                    id="filter-date"
-                    value={dateFilter}
-                    onChange={(e) => setDateFilter(e.target.value)}
-                    className="border-black border-2 rounded-[15px] px-2 py-1 mx-2 bg-[#8A8A8A]"
-                  >
-                    <option value="desc">Plus récent</option>
-                    <option value="asc">Plus ancien</option>
-                  </select>
-                </div>
-                
-                <div>
-                  <label htmlFor="filter-category" className="font-medium mb-1">
-                    Filtrer par catégorie :
-                  </label>
-                  <select
-                    id="filter-category"
-                    value={categoryFilter}
-                    onChange={(e) => setCategoryFilter(e.target.value)}
-                    className="border-black border-2 rounded-[15px] px-2 py-1 mx-2 bg-[#8A8A8A]"
-                  >
-                    <option value="">Toutes les catégories</option>
-                    <option value="Prison">Prison</option>
-                    <option value="Bedwars">Bedwars</option>
-                    <option value="Serveur">Serveur</option>
-                  </select>
-              </div>
-            </div>
-        </div>
+
 
         {user && (
           <ThreadList 
@@ -211,63 +174,16 @@ const handleSubmit = () => {
       </section>
 
       {/* Mes commentaires */}
-      <main
-        className="w-[99%] mx-auto px-2 ml-6 rounded-lg pt-10 pb-16 p-4 w-full"
-        style={{ imageRendering: "crisp-edges",
-                 backgroundImage: `url(${BackroundThreads})`,
-                  backgroundSize: "100% 100%"
-         }}
-      >
-        <div className="ml-40 mr-56">
-         <div className="p-2 flex justify-between items-center text-sm rounded ml-9 mb-7">
-            <h2 className="font-bold  flex items-center bg-[#C2C2C2] text-[#000] border-4 border-black rounded-lg px-2 py-2 text-[27px]">
-              Mes Commentaires
-            </h2>
-              <div className="font-bold  flex items-center bg-[#C2C2C2] text-[#000] border-4 border-black rounded-lg px-1 py-1 text-[15px]">
-                <div>
-                    <label htmlFor="filter-date" className="font-medium mb-1">
-                      Filtrer par date :
-                    </label>
-                    <select
-                      id="filter-date"
-                      value={dateFilter}
-                      onChange={(e) => setDateFilter(e.target.value)}
-                      className="border-black border-2 rounded-[15px] px-2 py-1 mx-2 bg-[#8A8A8A]"
-                    >
-                      <option value="desc">Plus récent</option>
-                      <option value="asc">Plus ancien</option>
-                    </select>
-                  </div>
-
-                  <div>
-                    <label htmlFor="filter-category" className="font-medium mb-1">
-                      Filtrer par catégorie :
-                    </label>
-                    <select
-                      id="filter-category"
-                      value={categoryFilter}
-                      onChange={(e) => setCategoryFilter(e.target.value)}
-                      className="border-black border-2 rounded-[15px] px-2 py-1 mx-2 bg-[#8A8A8A]"
-                    >
-                      <option value="">Toutes les catégories</option>
-                      <option value="Prison">Prison</option>
-                      <option value="Bedwars">Bedwars</option>
-                      <option value="Serveur">Serveur</option>
-                    </select>
-                </div>
-              </div>
-
-          </div>
-          <div className='mr-4'>
+      <main className="w-[99%] mx-auto px-2 ml-6">
             {user && (
               <CommentsList 
-                key={refreshKey} 
-                Filtre={dateFilter} 
-                userId={user.uid}
+                userId={user.uid} 
+                dateFilter={dateFilter} 
+                setDateFilter={setDateFilter}
+                categoryFilter={categoryFilter}
+                setCategoryFilter={setCategoryFilter}
               />
             )}
-          </div>
-        </div>
       </main>
 
       {/* Footer */}
