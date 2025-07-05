@@ -185,10 +185,9 @@ const renderComment = (comment) => {
   }
 
   const getPaddingClass = (count) => {
-    console.log(count)
     if (count < 5) return "pt-2 pb-6";
     if (count <= 10) return "pt-24 pb-36";
-    return "p-6";
+    return "pt-24 pb-36";
   };
 
 
