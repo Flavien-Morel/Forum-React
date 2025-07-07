@@ -1,10 +1,13 @@
 import { useState, useEffect, useRef } from "react";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
-import { getComments } from "../../../Backend/Comment/CrudComments.jsx";
 import { getAuth } from "firebase/auth";
 
+import { getComments } from "../../../Backend/Comment/CrudComments.jsx";
+import { getPaddingComment } from "../../Utils.jsx";
 import { handleDeleteComment, handleUpdate, handleReply, ActionLink } from "./CommentActions.jsx"
 import CommentItem from "./CommentItem.jsx";
+import ChildrenSidebar from "./CommentPanelSlide.jsx";
+import usePanelSlide from "./PanelSlideaction.jsx";
 
 //img
 import BackroundThreads from "../../../assets/img/ThreadPage/BackroundThread.png";
@@ -33,20 +36,23 @@ const CommentsList = ({ threadId, userId = "null", dateFilter = "desc", setDateF
   const hash = location.hash;
   const [searchParams] = useSearchParams();
   const action = searchParams.get("action");
- 
 
-
+  const {
+    sidebarCommentId,
+    setSidebarCommentId,
+    closePanelSlide,
+    setClosePanelSlide,
+    sidebarParentRef,
+    reopenSidebarFromChild,
+    forceCloseSidebar,
+    buildVisibleCommentsList,
+  } = usePanelSlide({ comments, openReplies });
 
   useEffect(() => {
     const fetchComments = async () => {
       try {
         const data = await getComments(threadId, dateFilter, userId);
         setComments(data);
-        const commentMap = {};
-        data.forEach(c => {
-          commentMap[c.id] = c;
-        });
-
       } catch (err) {
         console.error("Erreur chargement commentaires :", err);
       } finally {
@@ -71,18 +77,16 @@ const CommentsList = ({ threadId, userId = "null", dateFilter = "desc", setDateF
         const targetRef = commentRefs.current[commentId];
         if (targetRef) {
           targetRef.scrollIntoView({ behavior: "smooth", block: "center" });
-
           targetRef.classList.add("scale-105", "transition", "duration-1000");
-          setTimeout(() => {
-            targetRef.classList.remove("scale-105");
-          }, 1200);
+          setTimeout(() => targetRef.classList.remove("scale-105"), 1200);
 
-          ActionLink(action, commentId, comments, setReplyTo, setEditingCommentId, setEditForm, handleDeleteComment, threadId, setComments, toggleReplies)
+          ActionLink(action, commentId, comments, setReplyTo, setEditingCommentId, setEditForm, handleDeleteComment, threadId, setComments, toggleReplies);
         }
       }, 200);
+
       navigate(location.pathname + location.hash, { replace: true });
     }
-  }, [loading, hash, location.search]); 
+  }, [loading, hash, location.search]);
 
   const openParentReplies = (commentId, commentMap) => {
     const toOpen = {};
@@ -97,16 +101,16 @@ const CommentsList = ({ threadId, userId = "null", dateFilter = "desc", setDateF
   };
 
   const toggleReplies = (commentId) => {
-      setOpenReplies(prev => ({
-        ...prev,
-        [commentId]: !prev[commentId],
-      }));
-    };
-  
+    setOpenReplies(prev => ({
+      ...prev,
+      [commentId]: !prev[commentId],
+    }));
+  };
+
   const countNestedReplies = (comments, parentId) => {
     const directChildren = comments.filter(c => c.parentId === parentId);
     let count = directChildren.length;
-  
+
     for (const child of directChildren) {
       count += countNestedReplies(comments, child.id);
     }
@@ -114,67 +118,49 @@ const CommentsList = ({ threadId, userId = "null", dateFilter = "desc", setDateF
     return count;
   };
 
-const renderComment = (comment) => {
-  const depth = typeof comment.depth === "number" ? comment.depth : 0;
-  const marginLeft = `${depth === 0 ? 0 : depth * 4}rem`; // Exemple : 2.5rem par niveau
+  const renderComment = (comment) => {
+    let depth = typeof comment.depth === "number" ? comment.depth : 0;
+    depth = depth % 5 + 1;
+    const marginLeft = `${depth === 0 ? 0 : depth * 4}rem`;
 
-  return (
-    <div key={comment.id} style={{ marginLeft }}>
-      <CommentItem
-        ref={(el) => {
-          if (el) commentRefs.current[comment.id] = el;
-        }}
-        {...{
-          comment,
-          isProfile,
-          user,
-          navigate,
-          threadId,
-          editingCommentId,
-          setEditingCommentId,
-          editForm,
-          setEditForm,
-          handleDeleteComment,
-          handleUpdate,
-          handleReply,
-          setReplyTo,
-          replyTo,
-          replyContent,
-          setReplyContent,
-          countNestedReplies,
-          toggleReplies,
-          renderComment,
-          comments,
-          setComments,
-          dateFilter,
-          userId,
-          openReplies,
-          depth,
-        }}
-      />
-    </div>
-  );
-};
-
-  const buildVisibleCommentsList = () => {
-    const result = [];
-
-    const addWithChildren = (comment, depth = 1) => {
-      result.push({ ...comment, depth });
-
-      if (openReplies[comment.id]) {
-        const children = comments.filter(c => c.parentId === comment.id);
-        children.forEach(child => addWithChildren(child, depth + 1));
-      }
-    };
-
-    const parents = comments.filter(c => c.parentId === null);
-
-    parents.forEach(parent => {
-      addWithChildren(parent); 
-    });
-
-    return result;
+    return (
+      <div key={comment.id} style={{ marginLeft }}>
+        <CommentItem
+          ref={(el) => {
+            if (el) commentRefs.current[comment.id] = el;
+          }}
+          {...{
+            comment,
+            isProfile,
+            user,
+            navigate,
+            threadId,
+            editingCommentId,
+            setEditingCommentId,
+            editForm,
+            setEditForm,
+            handleDeleteComment,
+            handleUpdate,
+            handleReply,
+            setReplyTo,
+            replyTo,
+            replyContent,
+            setReplyContent,
+            countNestedReplies,
+            toggleReplies,
+            renderComment,
+            comments,
+            setComments,
+            dateFilter,
+            userId,
+            openReplies,
+            depth,
+            showSvg: comment.showSvg ?? comment.parentId !== null,
+            setSidebarCommentId,
+          }}
+        />
+      </div>
+    );
   };
 
   const visibleComments = buildVisibleCommentsList();
@@ -185,49 +171,54 @@ const renderComment = (comment) => {
     groupedComments.push(visibleComments.slice(i, i + groupSize));
   }
 
-  const getPaddingClass = (count) => {
-    if (count < 5) return "pt-2 pb-6";
-    if (count <= 10) return "pt-24 pb-36";
-    return "pt-24 pb-36";
-  };
-
-
   if (loading) return <div className="text-white">Chargement des commentaires...</div>;
 
-return (
-  <div>
-    {groupedComments.map((group, index) => (
-      <div
-        key={index}
-        className={`bg-center bg-cover bg-no-repeat rounded-lg center ${getPaddingClass(group.length)}`}
-        style={{
-          imageRendering: "crisp-edges",
-          backgroundImage: `url(${BackroundThreads})`,
-          backgroundSize: "100% 100%",
-        }}
-      >
-        {/* Affiche CommentHead uniquement sur le premier groupe */}
-        {index === 0 && (
-        <CommentHead 
-          isProfile={isProfile}
-          dateFilter={dateFilter}
-          setDateFilter={setDateFilter}
-          categoryFilter={categoryFilter}
-          setCategoryFilter={setCategoryFilter}
-          threadId={threadId}
-        />
+  return (
+    <div className="flex items-start gap-4 relative">
+      <div className="flex-1">
+        {groupedComments.map((group, index) => (
+          <div
+            key={index}
+            className={`bg-center bg-cover bg-no-repeat rounded-lg center ${getPaddingComment(group.length)}`}
+            style={{
+              imageRendering: "crisp-edges",
+              backgroundImage: `url(${BackroundThreads})`,
+              backgroundSize: "100% 100%",
+            }}
+          >
+            {index === 0 && (
+              <CommentHead
+                isProfile={isProfile}
+                dateFilter={dateFilter}
+                setDateFilter={setDateFilter}
+                categoryFilter={categoryFilter}
+                setCategoryFilter={setCategoryFilter}
+                threadId={threadId}
+              />
+            )}
 
-        )}
-
-        <div className="ml-24 mr-64">
-          {group.map((comment) => renderComment(comment, comment.depth))}
-        </div>
+            <div className="ml-24 mr-64">
+              {group.map((comment) => renderComment(comment, comment.depth))}
+            </div>
+          </div>
+        ))}
       </div>
-    ))}
-  </div>
-);
 
-
+      {sidebarCommentId && (
+        <ChildrenSidebar
+          commentId={sidebarCommentId}
+          comments={comments}
+          renderComment={(c) => renderComment({ ...c, depth: 5 })}
+          onClose={forceCloseSidebar}
+          onReopenSidebar={reopenSidebarFromChild}
+          toggleReplies={toggleReplies}
+          openReplies={openReplies}
+          setOpenReplies={setOpenReplies}
+          sidebarParentRef={sidebarParentRef}
+        />
+      )}
+    </div>
+  );
 };
 
 export default CommentsList;

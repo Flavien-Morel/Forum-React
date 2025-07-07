@@ -36,6 +36,7 @@ const CommentItem = forwardRef(({
   userId,
   openReplies,
   depth,
+  showSvg = false,
 }, ref) => {
   const isOwner = user && user.uid === comment.authorId;
 
@@ -44,7 +45,7 @@ const CommentItem = forwardRef(({
       <div className="flex items-start w-full">
         <div className="w-[40px] mr-3">
           {/* "⎿" uniquement pour les parents racines */}
-          {comment.parentId && !isProfile && (
+          {showSvg && depth <= 5 && !isProfile && (
             <svg width="40" height="40">
               <path d="M10 0 V30 H30" stroke="black" strokeWidth="3" fill="none" />
             </svg>
@@ -136,7 +137,12 @@ const CommentItem = forwardRef(({
               <div className="message-btn-container flex items-center">
                 <button onClick={
                            !isProfile
-                             ? () => { toggleReplies(comment.id) }
+                             ? () => { toggleReplies(comment.id);
+
+                                       if (depth === 4 && comment.parentId) {
+                                         setSidebarCommentId(comment.parentId);
+                                         setClosePanelSlide(false); // 💥 on ouvre tout de suite
+                                       }}
                              : () => {
                                        const url = `/thread/${comment.threadId}?action=toggle#comment-${comment.id}`;
                                        window.location.href = url;

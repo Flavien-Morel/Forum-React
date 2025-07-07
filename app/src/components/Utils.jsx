@@ -18,6 +18,7 @@ export const updateDate = (date) => {
     return "Modifier le " + FormatDate(date)
 };
 
+//Utils Comment
 export const GetName = async (
   threadId = "null", 
   commentsThreadListId = "nul", 
@@ -48,4 +49,10 @@ export const GetName = async (
     }
   }
   return "error";
+};
+
+export const getPaddingComment = (count) => {
+  if (count < 5) return "pt-2 pb-6";
+  if (count <= 10) return "pt-24 pb-36";
+  return "pt-24 pb-36";
 };
