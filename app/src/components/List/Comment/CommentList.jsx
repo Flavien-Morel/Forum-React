@@ -163,7 +163,8 @@ const CommentsList = ({ threadId, userId = "null", dateFilter = "desc", setDateF
     );
   };
 
-  const visibleComments = buildVisibleCommentsList();
+  const visibleComments = isProfile ? comments : buildVisibleCommentsList();
+
 
   const groupSize = 10;
   const groupedComments = [];
@@ -197,7 +198,7 @@ const CommentsList = ({ threadId, userId = "null", dateFilter = "desc", setDateF
               />
             )}
 
-            <div className="ml-24 mr-64">
+            <div className="ml-24 max-w-[1530px]">
               {group.map((comment) => renderComment(comment, comment.depth))}
             </div>
           </div>

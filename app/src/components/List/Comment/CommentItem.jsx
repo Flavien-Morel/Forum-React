@@ -42,7 +42,7 @@ const CommentItem = forwardRef(({
 
   return (
     <div className={`flex flex-col`}>
-      <div className="flex items-start w-full">
+      <div className="flex items-start">
         <div className="w-[40px] mr-3">
           {/* "⎿" uniquement pour les parents racines */}
           {showSvg && depth <= 5 && !isProfile && (
