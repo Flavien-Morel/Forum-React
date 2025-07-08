@@ -36,7 +36,7 @@ const ChildrenSidebar = ({
   //recup comment view user
   const visibleChildren = buildVisibleCommentsList(comments, openReplies, nextSidebarToOpen, commentId)
 
-  // 🧠 open kids comment Panel Slide
+  // 🧠 open kids comment PanelSlide
   useEffect(() => {
     if (nextSidebarToOpen.current) {
       onReopenSidebar(nextSidebarToOpen.current);

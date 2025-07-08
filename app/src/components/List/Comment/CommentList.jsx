@@ -40,11 +40,10 @@ const CommentsList = ({ threadId, userId = "null", dateFilter = "desc", setDateF
   const {
     sidebarCommentId,
     setSidebarCommentId,
-    closePanelSlide,
     setClosePanelSlide,
     sidebarParentRef,
     reopenSidebarFromChild,
-    forceCloseSidebar,
+    CloseSidebar,
     buildVisibleCommentsList,
   } = usePanelSlide({ comments, openReplies });
 
@@ -83,7 +82,7 @@ const CommentsList = ({ threadId, userId = "null", dateFilter = "desc", setDateF
 
           ActionLink(action, commentId, comments, setReplyTo, setEditingCommentId, setEditForm, handleDeleteComment, threadId, setComments, toggleReplies);
         }
-      }, 200);
+      }, 300);
 
       navigate(location.pathname + location.hash, { replace: true });
     }
@@ -198,7 +197,7 @@ const CommentsList = ({ threadId, userId = "null", dateFilter = "desc", setDateF
           commentId={sidebarCommentId}
           comments={comments}
           renderComment={(c) => renderComment({ ...c, depth: 5 })}
-          onClose={forceCloseSidebar}
+          onClose={CloseSidebar}
           onReopenSidebar={reopenSidebarFromChild}
           openReplies={openReplies}
         />
