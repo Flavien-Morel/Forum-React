@@ -125,7 +125,7 @@ const CommentItem = forwardRef(({
                 </div>
               </div>
             ) : (
-              <div className="thread-excerpt text-[25px] mb-2 drop-shadow">{comment.content}</div>
+              <div className="thread-excerpt text-[25px] mb-2 drop-shadow break-words whitespace-pre-wrap">{comment.content}</div>
             )}
 
             {/* Actions */}
