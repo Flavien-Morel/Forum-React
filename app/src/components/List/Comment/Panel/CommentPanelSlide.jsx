@@ -1,31 +1,25 @@
 // CommentPanelSlide.jsx
 import { useState, useEffect, useRef } from "react";
 
-import { getPaddingComment } from "../../Utils";
+import { getPaddingComment } from "../../../Utils";
+import { buildVisibleCommentsList, cutComment } from "../UtilsComment";
 
-import BackroundThreads from "../../../assets/img/ThreadPage/BackroundThread.png";
+import BackroundThreads from "../../../../assets/img/ThreadPage/BackroundThread.png";
 
 
 const ChildrenSidebar = ({
   commentId,
   comments,
+  renderComment,
   onClose,
   onReopenSidebar,
-  renderComment,
-  toggleReplies,
   openReplies,
-  setOpenReplies,
-  sidebarParentRef,
 }) => {
-  const [page, setPage] = useState(0);
-  const pageSize = 5;
+
   const containerRef = useRef(null);
   const nextSidebarToOpen = useRef(null);
 
-  useEffect(() => {
-    setPage(0);
-  }, [commentId]);
-
+  //Detecte Close
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (containerRef.current && !containerRef.current.contains(event.target)) {
@@ -39,45 +33,18 @@ const ChildrenSidebar = ({
     };
   }, [onClose]);
 
-  const buildVisibleChildrenList = () => {
-    const result = [];
+  //recup comment view user
+  const visibleChildren = buildVisibleCommentsList(comments, openReplies, nextSidebarToOpen, commentId)
 
-    const addWithChildren = (comment, depth = 1) => {
-      result.push({ ...comment, depth });
-
-      if (depth === 5 && comment.parentId != null) {
-        nextSidebarToOpen.current = comment.parentId;
-        return;
-      }
-
-      if (openReplies[comment.id]) {
-        const children = comments.filter(c => c.parentId === comment.id);
-        children.forEach(child => addWithChildren(child, depth + 1));
-      }
-    };
-
-    const directChildren = comments.filter(c => c.parentId === commentId);
-    directChildren.forEach(c => addWithChildren(c));
-
-    return result;
-  };
-
-  const visibleChildren = buildVisibleChildrenList();
-
-  // 🧠 Nouveau effet déclenché dès que le rendu est prêt
+  // 🧠 open kids comment Panel Slide
   useEffect(() => {
     if (nextSidebarToOpen.current) {
       onReopenSidebar(nextSidebarToOpen.current);
       nextSidebarToOpen.current = null;
     }
-  }, [visibleChildren]); // 👈 visibleChildren vient d'être calculé
+  }, [visibleChildren]); 
 
-
-  const groupSize = 10;
-  const groupedChildren = [];
-  for (let i = 0; i < visibleChildren.length; i += groupSize) {
-    groupedChildren.push(visibleChildren.slice(i, i + groupSize));
-  }
+  const groupedChildren = cutComment(visibleChildren)
 
   return (
     <div

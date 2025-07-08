@@ -4,10 +4,11 @@ import { getAuth } from "firebase/auth";
 
 import { getComments } from "../../../Backend/Comment/CrudComments.jsx";
 import { getPaddingComment } from "../../Utils.jsx";
-import { handleDeleteComment, handleUpdate, handleReply, ActionLink } from "./CommentActions.jsx"
+import { handleDeleteComment, ActionLink } from "./CommentActions.jsx"
 import CommentItem from "./CommentItem.jsx";
-import ChildrenSidebar from "./CommentPanelSlide.jsx";
-import usePanelSlide from "./PanelSlideaction.jsx";
+import ChildrenSidebar from "./Panel/CommentPanelSlide.jsx";
+import usePanelSlide from "./Panel/PanelSlideaction.jsx";
+import { cutComment } from "./UtilsComment.jsx";
 
 //img
 import BackroundThreads from "../../../assets/img/ThreadPage/BackroundThread.png";
@@ -20,7 +21,6 @@ const CommentsList = ({ threadId, userId = "null", dateFilter = "desc", setDateF
   const commentRefs = useRef({});
   //Variable Comment parent
   const [replyTo, setReplyTo] = useState(null);
-  const [replyContent, setReplyContent] = useState("");
   //Info user
   const user = getAuth().currentUser;
   const navigate = useNavigate();
@@ -48,6 +48,7 @@ const CommentsList = ({ threadId, userId = "null", dateFilter = "desc", setDateF
     buildVisibleCommentsList,
   } = usePanelSlide({ comments, openReplies });
 
+  //recup && update comment
   useEffect(() => {
     const fetchComments = async () => {
       try {
@@ -62,7 +63,7 @@ const CommentsList = ({ threadId, userId = "null", dateFilter = "desc", setDateF
     fetchComments();
   }, [threadId, dateFilter]);
 
-  // 🧠 Nouveau useEffect pour scroller une fois le DOM prêt
+  // 🧠 useEffect scroller link action
   useEffect(() => {
     if (!loading && hash) {
       const commentId = hash.replace("#comment-", "");
@@ -88,6 +89,7 @@ const CommentsList = ({ threadId, userId = "null", dateFilter = "desc", setDateF
     }
   }, [loading, hash, location.search]);
 
+  //open up to the desired given comment
   const openParentReplies = (commentId, commentMap) => {
     const toOpen = {};
     let current = commentMap[commentId];
@@ -100,6 +102,7 @@ const CommentsList = ({ threadId, userId = "null", dateFilter = "desc", setDateF
     setOpenReplies((prev) => ({ ...prev, ...toOpen }));
   };
 
+  //open close comment
   const toggleReplies = (commentId) => {
     setOpenReplies(prev => ({
       ...prev,
@@ -107,17 +110,7 @@ const CommentsList = ({ threadId, userId = "null", dateFilter = "desc", setDateF
     }));
   };
 
-  const countNestedReplies = (comments, parentId) => {
-    const directChildren = comments.filter(c => c.parentId === parentId);
-    let count = directChildren.length;
-
-    for (const child of directChildren) {
-      count += countNestedReplies(comments, child.id);
-    }
-
-    return count;
-  };
-
+  //render foreground comment
   const renderComment = (comment) => {
     let depth = typeof comment.depth === "number" ? comment.depth : 0;
     depth = depth % 5 + 1;
@@ -140,15 +133,9 @@ const CommentsList = ({ threadId, userId = "null", dateFilter = "desc", setDateF
             editForm,
             setEditForm,
             handleDeleteComment,
-            handleUpdate,
-            handleReply,
             setReplyTo,
             replyTo,
-            replyContent,
-            setReplyContent,
-            countNestedReplies,
             toggleReplies,
-            renderComment,
             comments,
             setComments,
             dateFilter,
@@ -157,23 +144,22 @@ const CommentsList = ({ threadId, userId = "null", dateFilter = "desc", setDateF
             depth,
             showSvg: comment.showSvg ?? comment.parentId !== null,
             setSidebarCommentId,
+            setClosePanelSlide,
           }}
         />
       </div>
     );
   };
 
-  const visibleComments = isProfile ? comments : buildVisibleCommentsList();
+  //recup comment view user
+  const visibleComments = isProfile ? comments : buildVisibleCommentsList(comments, openReplies, sidebarParentRef);
 
-
-  const groupSize = 10;
-  const groupedComments = [];
-  for (let i = 0; i < visibleComments.length; i += groupSize) {
-    groupedComments.push(visibleComments.slice(i, i + groupSize));
-  }
+  //recup comment in 10
+  const groupedComments = cutComment(visibleComments)
 
   if (loading) return <div className="text-white">Chargement des commentaires...</div>;
 
+  //return first
   return (
     <div className="flex items-start gap-4 relative">
       <div className="flex-1">
@@ -187,6 +173,7 @@ const CommentsList = ({ threadId, userId = "null", dateFilter = "desc", setDateF
               backgroundSize: "100% 100%",
             }}
           >
+            {/* Comment Head */}
             {index === 0 && (
               <CommentHead
                 isProfile={isProfile}
@@ -197,7 +184,7 @@ const CommentsList = ({ threadId, userId = "null", dateFilter = "desc", setDateF
                 threadId={threadId}
               />
             )}
-
+            {/* Comment first */}
             <div className="ml-24 max-w-[1530px]">
               {group.map((comment) => renderComment(comment, comment.depth))}
             </div>
@@ -205,6 +192,7 @@ const CommentsList = ({ threadId, userId = "null", dateFilter = "desc", setDateF
         ))}
       </div>
 
+        {/* Comment Panel slide */}
       {sidebarCommentId && (
         <ChildrenSidebar
           commentId={sidebarCommentId}
@@ -212,10 +200,7 @@ const CommentsList = ({ threadId, userId = "null", dateFilter = "desc", setDateF
           renderComment={(c) => renderComment({ ...c, depth: 5 })}
           onClose={forceCloseSidebar}
           onReopenSidebar={reopenSidebarFromChild}
-          toggleReplies={toggleReplies}
           openReplies={openReplies}
-          setOpenReplies={setOpenReplies}
-          sidebarParentRef={sidebarParentRef}
         />
       )}
     </div>

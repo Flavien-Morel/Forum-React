@@ -1,8 +1,8 @@
-import React, { forwardRef } from "react";
+import { forwardRef, useState } from "react";
 
 //Utils
 import { FormatDate } from "../../Utils.jsx";
-import { NameTile } from "./CommentActions.jsx";
+import { NameTile, handleUpdate, handleReply, } from "./CommentActions.jsx";
 
 //img
 import IconBook from "../../../assets/img/HomePage/Icon/book.png";
@@ -21,15 +21,9 @@ const CommentItem = forwardRef(({
   editForm,
   setEditForm,
   handleDeleteComment,
-  handleUpdate,
-  handleReply,
   setReplyTo,
   replyTo,
-  replyContent,
-  setReplyContent,
-  countNestedReplies,
   toggleReplies,
-  renderNestedComments,
   comments,
   setComments,
   Filtre,
@@ -37,14 +31,30 @@ const CommentItem = forwardRef(({
   openReplies,
   depth,
   showSvg = false,
+  setSidebarCommentId,
+  setClosePanelSlide,
 }, ref) => {
+  const [replyContent, setReplyContent] = useState("");
+
   const isOwner = user && user.uid === comment.authorId;
+
+  //Number comment kids
+  const countNestedReplies = (comments, parentId) => {
+    const directChildren = comments.filter(c => c.parentId === parentId);
+    let count = directChildren.length;
+
+    for (const child of directChildren) {
+      count += countNestedReplies(comments, child.id);
+    }
+
+    return count;
+  };
 
   return (
     <div className={`flex flex-col`}>
       <div className="flex items-start">
         <div className="w-[40px] mr-3">
-          {/* "⎿" uniquement pour les parents racines */}
+          {/* "⎿" */}
           {showSvg && depth <= 5 && !isProfile && (
             <svg width="40" height="40">
               <path d="M10 0 V30 H30" stroke="black" strokeWidth="3" fill="none" />
@@ -107,7 +117,7 @@ const CommentItem = forwardRef(({
               )}
             </div>
 
-            {/* Contenu */}
+            {/* Content */}
             {editingCommentId === comment.id ? (
               <div className="mt-2">
                 <textarea
@@ -171,7 +181,7 @@ const CommentItem = forwardRef(({
               </div>
             </div>
 
-            {/* Réponse */}
+            {/* Request */}
             {replyTo === comment.id && (
               <div className="mt-2">
                 <textarea value={replyContent} onChange={(e) => setReplyContent(e.target.value)} className="w-full p-2 border rounded" placeholder="Votre réponse..." />

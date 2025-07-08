@@ -1,51 +1,32 @@
 import { useState, useEffect, useRef } from "react";
 
+import { buildVisibleCommentsList } from "../UtilsComment";
+
+//management Panel Slide Comment
 const usePanelSlide = ({ comments, openReplies }) => {
   const [sidebarCommentId, setSidebarCommentId] = useState(null);
   const [closePanelSlide, setClosePanelSlide] = useState(true);
   const sidebarParentRef = useRef(null);
   const justClosedRef = useRef(false);
 
-  const buildVisibleCommentsList = () => {
-    const result = [];
-
-    const addWithChildren = (comment, depth = 0) => {
-      result.push({ ...comment, depth });
-
-      if (depth === 4 && comment.parentId != null) {
-        sidebarParentRef.current = comment.parentId;
-        return;
-      }
-
-      if (openReplies[comment.id]) {
-        const children = comments.filter(c => c.parentId === comment.id);
-        children.forEach(child => addWithChildren(child, depth + 1));
-      }
-    };
-
-    const parents = comments.filter(c => c.parentId === null);
-    parents.forEach(parent => addWithChildren(parent));
-
-    return result;
-  };
-
-  const forceCloseSidebar = () => {
+  //Close sidebar
+  const CloseSidebar = () => {
     justClosedRef.current = true;
     setClosePanelSlide(true);
     setSidebarCommentId(null);
   };
 
+  //open kids Panle Slide
   const reopenSidebarFromChild = (newParentId) => {
-    forceCloseSidebar();
+    CloseSidebar();
     setTimeout(() => {
       setSidebarCommentId(newParentId);
       setClosePanelSlide(false);
     }, 50);
   };
 
-  useEffect(() => {
-    const visibleComments = buildVisibleCommentsList();
 
+  useEffect(() => {
     if (
       sidebarParentRef.current &&
       closePanelSlide &&
@@ -59,6 +40,7 @@ const usePanelSlide = ({ comments, openReplies }) => {
     }
   }, [comments, openReplies]);
 
+  //Management Close
   useEffect(() => {
     if (justClosedRef.current) {
       const timeout = setTimeout(() => {
@@ -68,9 +50,10 @@ const usePanelSlide = ({ comments, openReplies }) => {
     }
   }, [closePanelSlide]);
 
+  //clean sidebar meta
   useEffect(() => {
     if (closePanelSlide) {
-      forceCloseSidebar();
+      CloseSidebar();
       sidebarParentRef.current = null;
     }
   }, [closePanelSlide]);
@@ -82,7 +65,7 @@ const usePanelSlide = ({ comments, openReplies }) => {
     setClosePanelSlide,
     sidebarParentRef,
     reopenSidebarFromChild,
-    forceCloseSidebar,
+    CloseSidebar,
     buildVisibleCommentsList,
   };
 };

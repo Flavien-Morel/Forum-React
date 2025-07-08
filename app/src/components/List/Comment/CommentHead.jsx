@@ -11,7 +11,7 @@ export default function CommentHead({
   setDateFilter,
   categoryFilter,
   setCategoryFilter,
-  threadId, // 🔥 Ajoute ceci
+  threadId,
 }) {
     const [newContent, setNewContent] = useState("");
     const user = getAuth().currentUser;
