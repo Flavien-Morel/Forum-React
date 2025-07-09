@@ -140,7 +140,7 @@ const CommentItem = forwardRef(({
 
             {/* Actions */}
             <div className="thread-actions flex items-center justify-between gap-4 px-2 py-1">
-              <LikePanel threadId={threadId} commentId={comment.id} userId={user.uid}/>
+              <LikePanel threadId={isProfile ? comment.threadId : threadId} commentId={comment.id} userId={user.uid}/>
               <div className="message-btn-container flex items-center">
                 <button onClick={
                            !isProfile

@@ -6,7 +6,7 @@ export const updatelike = async (params) => {
 
   let commentRef;
 
-  if (commentId != null) {
+  if (threadId !== null && commentId != null) {
     commentRef = doc(db, "threads", threadId, "comments", commentId);
   } else {
     commentRef = doc(db, "threads", threadId);
@@ -37,6 +37,8 @@ export const getLikeCount = ( params ) => {
      const { threadId, commentId = null, setLikeCount } = params;
 
   let commentRef;
+
+  console.log("Valeur", threadId, commentId)
 
   if (commentId != null) {
     commentRef = doc(db, "threads", threadId, "comments", commentId);

@@ -8,7 +8,7 @@ const LikePanel = ({ threadId, commentId = null, userId, }) => {
   const [likeCount, setLikeCount] = useState(0);
 
   useEffect(() => {
-    if (!threadId && !commentId ) return;
+    if (!threadId && !commentId || !userId) return;
 
     const params = {
       threadId: threadId,

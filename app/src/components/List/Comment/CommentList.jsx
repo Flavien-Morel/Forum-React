@@ -37,8 +37,6 @@ const CommentsList = ({ threadId, userId = "null", dateFilter = "desc", setDateF
   const [searchParams] = useSearchParams();
   const action = searchParams.get("action");
 
-  const [key, setKey] = useState(0);
-
   const {
     sidebarCommentId,
     setSidebarCommentId,
