@@ -1,14 +1,14 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from 'react-router-dom';
+import { getAuth } from "firebase/auth";
 
 import { GetThreads, deleteThread, updateThread } from "../../Backend/Threads/CrudThreads.jsx";
 import BackroundInfo from "../../assets/img/HomePage/BackroundInfo.webp";
-import { getAuth } from "firebase/auth";
+import LikePanel from "../Like.jsx";
 
 import { FormatDate, updateDate } from "../Utils.jsx"
 
 import IconBook from "../../assets/img/HomePage/Icon/book.png";
-import IconXp from "../../assets/img/HomePage/Icon/xp.png";
 import IconFeather from "../../assets/img/HomePage/Icon/feather.png";
 import IconBarrier from "../../assets/img/ThreadPage/Barrier.webp"
 
@@ -148,19 +148,7 @@ const ThreadList = ({ key = 0, userId = "null", dateFilter = "desc", categoryFil
                               -2px 0 0 #A09172
                             `}}>{thread.content}</div>
                   <div className="thread-actions flex items-center justify-between gap-4 px-2 py-1">
-                    <div className="eyes-counter flex items-center bg-[#C2C2C2] border-2 border-black rounded px-2 py-1 text-[#89ED37] text-[17px] cursor-pointer"
-                         style={{ textShadow: `
-                              1px 1px 0 #213D09,
-                              -1px 1px 0 #213D09,
-                              1px -1px 0 #213D09,
-                              -1px -1px 0 #213D09,
-                              0 1px 0 #213D09,
-                              1px 0 0 #213D09,
-                              0 -1px 0 #213D09,
-                              -1px 0 0 #213D09
-                            `}}>
-                      <img src={IconXp} alt="Vue" className="w-[28px] h-[28px] mr-1" /> 120
-                    </div>
+                    <LikePanel threadId={thread.id} userId={user.uid}/>
                     <div className="message-btn-container flex items-center">
                       <button className="message-btn flex items-center bg-[#C2C2C2] text-[#323232] border-2 border-black rounded px-2 py-1 text-[17px] font-semibold">
                         Message <img src={IconBook} alt="Msg" className="w-[25px] h-[25px] mr-1 ml-1" />

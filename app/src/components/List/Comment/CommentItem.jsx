@@ -3,10 +3,10 @@ import { forwardRef, useState } from "react";
 //Utils
 import { FormatDate } from "../../Utils.jsx";
 import { NameTile, handleUpdate, handleReply, } from "./CommentActions.jsx";
+import LikePanel from "../../Like.jsx"
 
 //img
 import IconBook from "../../../assets/img/HomePage/Icon/book.png";
-import IconXp from "../../../assets/img/HomePage/Icon/xp.png";
 import IconFeather from "../../../assets/img/HomePage/Icon/feather.png";
 import IconBarrier from "../../../assets/img/ThreadPage/Barrier.webp"
 
@@ -140,10 +140,7 @@ const CommentItem = forwardRef(({
 
             {/* Actions */}
             <div className="thread-actions flex items-center justify-between gap-4 px-2 py-1">
-              <div className="eyes-counter flex items-center bg-[#C2C2C2] border-2 border-black rounded px-2 py-1 text-[#89ED37] text-[17px] cursor-pointer" style={{ textShadow: `1px 1px 0 #213D09, -1px 1px 0 #213D09, 1px -1px 0 #213D09, -1px -1px 0 #213D09, 0 1px 0 #213D09, 1px 0 0 #213D09, 0 -1px 0 #213D09, -1px 0 0 #213D09` }}>
-                <img src={IconXp} alt="Vue" className="w-[28px] h-[28px] mr-1" />
-                120
-              </div>
+              <LikePanel threadId={threadId} commentId={comment.id} userId={user.uid}/>
               <div className="message-btn-container flex items-center">
                 <button onClick={
                            !isProfile

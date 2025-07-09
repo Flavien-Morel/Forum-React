@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react"
 import { useParams } from "react-router-dom";
+import { getAuth } from "firebase/auth";
 import Navbar from "../components/Navbar";
 
 import { GetThreads } from "../Backend/Threads/CrudThreads";
 import { FormatDate, updateDate } from "../components/Utils";
 import CommentsList from "../components/List/Comment/CommentList"
+import LikePanel from "../components/Like";
 
 // Exemple d'import d'image (à adapter selon votre structure)
 import Backround from "../assets/img/Components/Backround.png";
@@ -12,13 +14,13 @@ import BackroundThreads from "../assets/img/ThreadPage/BackroundThread.png";
 import Exemplebg from "../assets/img/HomePage/BackroundInfo.webp";
 
 import IconBook from "../assets/img/HomePage/Icon/book.png";
-import IconXp from "../assets/img/HomePage/Icon/xp.png";
 import IconFeather from "../assets/img/HomePage/Icon/feather.png";
 
 export default function Thread() {
   const { id } = useParams();
   const [thread, setThread] = useState(null);
   const [loading, setLoading] = useState(true);
+  const user = getAuth().currentUser;
 
   //Filtre
   const [dateFilter, setDateFilter] = useState('desc');
@@ -109,20 +111,7 @@ export default function Thread() {
           </div>
           {/* Actions (exemple) */}
           <div className="thread-actions flex items-center justify-between gap-4 px-2 py-1">
-            <div className="eyes-counter flex items-center bg-[#C2C2C2] border-2 border-black rounded px-2 py-1 text-[#89ED37] text-[17px] cursor-pointer"
-                 style={{ textShadow: `
-                          1px 1px 0 #213D09,
-                          -1px 1px 0 #213D09,
-                          1px -1px 0 #213D09,
-                          -1px -1px 0 #213D09,
-                          0 1px 0 #213D09,
-                          1px 0 0 #213D09,
-                          0 -1px 0 #213D09,
-                          -1px 0 0 #213D09
-                        `}}>
-              <img src={IconXp} alt="Vue" className="w-[28px] h-[28px] mr-1" />
-              120
-            </div>
+            <LikePanel threadId={thread.id} userId={user.uid}/>
             <div className="message-btn-container flex items-center">
               <button className="message-btn flex items-center bg-[#C2C2C2] text-[#323232] border-2 border-black rounded px-2 py-1 text-[17px] font-semibold">
                 Message
