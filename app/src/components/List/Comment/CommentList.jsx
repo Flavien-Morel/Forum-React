@@ -37,6 +37,8 @@ const CommentsList = ({ threadId, userId = "null", dateFilter = "desc", setDateF
   const [searchParams] = useSearchParams();
   const action = searchParams.get("action");
 
+  const [key, setKey] = useState(0);
+
   const {
     sidebarCommentId,
     setSidebarCommentId,
@@ -60,7 +62,7 @@ const CommentsList = ({ threadId, userId = "null", dateFilter = "desc", setDateF
       }
     };
     fetchComments();
-  }, [threadId, dateFilter]);
+  }, [threadId, dateFilter, comments]);
 
   // 🧠 useEffect scroller link action
   useEffect(() => {
@@ -189,6 +191,25 @@ const CommentsList = ({ threadId, userId = "null", dateFilter = "desc", setDateF
             </div>
           </div>
         ))}
+        {groupedComments.length == 0 && (
+          <div
+            className={`bg-center bg-cover bg-no-repeat rounded-lg center`}
+            style={{
+              imageRendering: "crisp-edges",
+              backgroundImage: `url(${BackroundThreads})`,
+              backgroundSize: "100% 100%",
+            }}
+          >
+            <CommentHead
+              isProfile={isProfile}
+              dateFilter={dateFilter}
+              setDateFilter={setDateFilter}
+              categoryFilter={categoryFilter}
+              setCategoryFilter={setCategoryFilter}
+              threadId={threadId}
+            />
+          </div>
+        )}
       </div>
 
         {/* Comment Panel slide */}
