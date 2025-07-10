@@ -29,7 +29,7 @@ export default function Thread() {
   useEffect(() => {
     const fetchThread = async () => {
       try {
-        const data = await GetThreads(null, null, null, id);
+        const data = await GetThreads(null, null, null, null, id);
 
         if (data.length >= 0) {
           setThread(data[0]);

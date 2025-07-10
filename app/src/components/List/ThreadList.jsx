@@ -13,7 +13,7 @@ import IconBook from "../../assets/img/HomePage/Icon/book.png";
 import IconFeather from "../../assets/img/HomePage/Icon/feather.png";
 import IconBarrier from "../../assets/img/ThreadPage/Barrier.webp"
 
-const ThreadList = ({ key = 0, userId = "null", dateFilter = "desc", categoryFilter = "", threadsLimit = "null" }) => {
+const ThreadList = ({ key = 0, userId = "null", dateFilter = "desc", categoryFilter = "null", threadsLimit = "null" }) => {
   const [threads, setThreads] = useState([]);
   const [commentCounts, setCommentCounts] = useState({});
   const [loading, setLoading] = useState(true);
@@ -26,7 +26,7 @@ const ThreadList = ({ key = 0, userId = "null", dateFilter = "desc", categoryFil
   useEffect(() => {
     const fetchThreads = async () => {
       try {
-        const data = await GetThreads(userId, dateFilter, threadsLimit);
+        const data = await GetThreads(userId, dateFilter, categoryFilter, threadsLimit);
         setThreads(data);
         const fetchCommentsCounts = async (threadsData) => {
         const counts = {};
@@ -49,7 +49,7 @@ const ThreadList = ({ key = 0, userId = "null", dateFilter = "desc", categoryFil
     };
 
     fetchThreads();
-  }, [dateFilter, key]);
+  }, [dateFilter, categoryFilter, key]);
 
   const handleDelete = async (threadId) => {
     if (!window.confirm("Confirmer la suppression du thread ?")) return;

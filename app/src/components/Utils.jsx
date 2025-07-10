@@ -40,7 +40,7 @@ export const GetName = async (
     return commentMap[commentParents].authorName
   }
   if (threadId !== "null") {
-    const name = await GetThreads(null, null, null, threadId);
+    const name = await GetThreads(null, null, null, null, threadId);
     if (Array.isArray(name) && name.length > 0 && name[0]?.title) {
       return name[0].title;
     } else {

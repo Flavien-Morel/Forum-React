@@ -91,7 +91,7 @@ const handleSubmit = () => {
                   onChange={(e) => setCategory(e.target.value)}
                   className="bg-[#8A8A8A] text-[#323232] rounded-full px-4 py-3 border border-black"
                 >
-                  <option value="">Catégorie</option>
+                  <option value={null}>Catégorie</option>
                   <option value="Survie">Survie</option>
                   <option value="Créatif">Créatif</option>
                   <option value="Aventure">Aventure</option>
@@ -172,7 +172,6 @@ const handleSubmit = () => {
             key={refreshKey}
             userId={user.uid}
             dateFilter={dateFilter} 
-            categoryFilter={categoryFilter} 
           />
         )}
 

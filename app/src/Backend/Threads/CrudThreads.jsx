@@ -64,6 +64,7 @@ export const deleteThread = async (threadId) => {
 export const GetThreads = async (
   userId = "null",
   Filtre = "desc",
+  category,
   threadsLimit = null,
   threadId = null 
 ) => {
@@ -82,6 +83,10 @@ export const GetThreads = async (
 
     // ✅ 2. Sinon → récupérer plusieurs threads
     const constraints = [];
+
+    if (category !== "null") {
+      constraints.push(where("category", "==", category))
+    }
 
     if (userId !== "null") {
       constraints.push(where("authorId", "==", userId));
