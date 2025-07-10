@@ -85,13 +85,20 @@ const handleSubmit = () => {
                   onChange={(e) => setTitle(e.target.value)}
                   className="bg-[#8A8A8A] text-[#323232] rounded-full px-4 py-2 border border-black"
                 />
-                <input
-                  type="text"
-                  placeholder="Catégorie"
+                <select
                   value={category}
+                  placeholder="Catégorie"
                   onChange={(e) => setCategory(e.target.value)}
-                  className="bg-[#8A8A8A] text-[#323232] rounded-full px-4 py-2 border border-black"
-                />
+                  className="bg-[#8A8A8A] text-[#323232] rounded-full px-4 py-3 border border-black"
+                >
+                  <option value="">Catégorie</option>
+                  <option value="Survie">Survie</option>
+                  <option value="Créatif">Créatif</option>
+                  <option value="Aventure">Aventure</option>
+                  <option value="Hardcore">Hardcore</option>
+                  <option value="Minijeux">Minijeux</option>
+                  <option value="Serveur">Serveur</option>
+                </select>
               </div>
             </div>
 
