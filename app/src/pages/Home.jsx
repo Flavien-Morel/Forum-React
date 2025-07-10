@@ -17,6 +17,7 @@ import IconBotelxp from "../assets/img/HomePage/Icon/botel-xp.png";
 export default function Home() {
   const [categoryFilter, setCategoryFilter] = useState("null")
   const [dateFilter, setDateFilter] = useState("desc")
+  const [search, setSearch] = useState("")
 
   return (
     <div
@@ -63,43 +64,57 @@ export default function Home() {
         <h2 className="w-[36%] mx-auto text-center bg-[#C6C6C6] text-[#3F3F3F] rounded-lg text-[33px] tracking-wide border-4 border-[#3F3F3F] font-pixelify mb-5">
           Derniers sujets du forum
         </h2>
-          <div className="font-bold flex items-center bg-[#C2C2C2] text-[#000] border-4 border-black rounded-lg px-1 py-1 text-[15px]">
-            <div>
-              <label htmlFor="filter-date" className="font-medium mb-1">
-                Filtrer par date :
+          <div className="font-bold flex justify-between items-center bg-[#C2C2C2] text-[#000] border-4 border-black rounded-lg px-1 py-1 text-[15px]">
+            <div className="flex">
+              <label className="font-medium mb-1">
+                  Recherche :
+                <textarea
+                  className="w-full bg-[#8A8A8A] text-[#323232] rounded-2xl px-4 py-2 border border-black resize-none"
+                  placeholder="Recherche"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                />
               </label>
-              <select
-                value={dateFilter}
-                onChange={(e) => setDateFilter(e.target.value)}
-                className="border-black border-2 rounded-[15px] px-2 py-1 mx-2 bg-[#8A8A8A]"
-              >
-                <option value="desc">Plus récent</option>
-                <option value="asc">Plus ancien</option>
-              </select>
             </div>
-            <div>
-              <label htmlFor="filter-category" className="font-medium mb-1">
-                Filtrer par catégorie :
-              </label>
-              <select
-                value={categoryFilter}
-                onChange={(e) => setCategoryFilter(e.target.value)}
-                className="border-black border-2 rounded-[15px] px-2 py-1 mx-2 bg-[#8A8A8A]"
-              >
-                <option value="null">Catégorie</option>
-                <option value="Survie">Survie</option>
-                <option value="Créatif">Créatif</option>
-                <option value="Aventure">Aventure</option>
-                <option value="Hardcore">Hardcore</option>
-                <option value="Minijeux">Minijeux</option>
-                <option value="Serveur">Serveur</option>
-              </select>
+            <div className="flex items-center">
+              <div>
+                <label htmlFor="filter-date" className="font-medium mb-1">
+                  Filtrer par date :
+                </label>
+                <select
+                  value={dateFilter}
+                  onChange={(e) => setDateFilter(e.target.value)}
+                  className="border-black border-2 rounded-[15px] px-2 py-1 mx-2 bg-[#8A8A8A]"
+                >
+                  <option value="desc">Plus récent</option>
+                  <option value="asc">Plus ancien</option>
+                </select>
+              </div>
+              <div>
+                <label htmlFor="filter-category" className="font-medium mb-1">
+                  Filtrer par catégorie :
+                </label>
+                <select
+                  value={categoryFilter}
+                  onChange={(e) => setCategoryFilter(e.target.value)}
+                  className="border-black border-2 rounded-[15px] px-2 py-1 mx-2 bg-[#8A8A8A]"
+                >
+                  <option value="null">Catégorie</option>
+                  <option value="Survie">Survie</option>
+                  <option value="Créatif">Créatif</option>
+                  <option value="Aventure">Aventure</option>
+                  <option value="Hardcore">Hardcore</option>
+                  <option value="Minijeux">Minijeux</option>
+                  <option value="Serveur">Serveur</option>
+                </select>
+              </div>
             </div>
           </div>
           {/* Exemple de thread */}
           <ThreadList 
             dateFilter={dateFilter}
             categoryFilter={categoryFilter}
+            search={search}
             threadsLimit={5} // Récupère seulement 10 threads
           />
       </main>

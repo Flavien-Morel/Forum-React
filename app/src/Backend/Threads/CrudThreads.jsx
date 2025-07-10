@@ -65,6 +65,7 @@ export const GetThreads = async (
   userId = "null",
   Filtre = "desc",
   category,
+  search,
   threadsLimit = null,
   threadId = null 
 ) => {
@@ -86,6 +87,10 @@ export const GetThreads = async (
 
     if (category !== "null") {
       constraints.push(where("category", "==", category))
+    }
+
+    if (search !== "") {
+      constraints.push(where("title", "==", search))
     }
 
     if (userId !== "null") {
