@@ -5,6 +5,7 @@ import { getAuth } from "firebase/auth";
 import { GetThreads, deleteThread, updateThread } from "../../Backend/Threads/CrudThreads.jsx";
 import BackroundInfo from "../../assets/img/HomePage/BackroundInfo.webp";
 import LikePanel from "../Like.jsx";
+import { getComments } from "../../Backend/Comment/CrudComments.jsx";
 
 import { FormatDate, updateDate } from "../Utils.jsx"
 
@@ -14,6 +15,7 @@ import IconBarrier from "../../assets/img/ThreadPage/Barrier.webp"
 
 const ThreadList = ({ key = 0, userId = "null", dateFilter = "desc", categoryFilter = "", threadsLimit = "null" }) => {
   const [threads, setThreads] = useState([]);
+  const [commentCounts, setCommentCounts] = useState({});
   const [loading, setLoading] = useState(true);
   const user = getAuth().currentUser;
   const navigate = useNavigate();
@@ -26,6 +28,19 @@ const ThreadList = ({ key = 0, userId = "null", dateFilter = "desc", categoryFil
       try {
         const data = await GetThreads(userId, dateFilter, threadsLimit);
         setThreads(data);
+        const fetchCommentsCounts = async (threadsData) => {
+        const counts = {};
+
+        for (const thread of threadsData) {
+          const comments = await getComments(thread.id);
+          counts[thread.id] = comments.length;
+        }
+      
+        setCommentCounts(counts);
+      };
+
+      fetchCommentsCounts(data);
+
       } catch (err) {
         alert("Erreur lors du chargement des threads");
       } finally {
@@ -54,6 +69,13 @@ const ThreadList = ({ key = 0, userId = "null", dateFilter = "desc", categoryFil
     setThreads(updated);
     setEditingThreadId(null);
   };
+
+  const countComments = async (threadId) => {
+    const comments = await getComments(threadId);
+    console.log(comments.length)
+    return comments.length;
+  };
+
 
   if (loading) return <div className="text-white p-4">Chargement...</div>;
 
@@ -163,7 +185,7 @@ const ThreadList = ({ key = 0, userId = "null", dateFilter = "desc", categoryFil
                               0 -1px 0 #213D09,
                               -1px 0 0 #213D09
                             `}}>
-                            5</span>
+                            {commentCounts[thread.id] ?? 0}</span>
                       </button>
                       <button className="reply-btn flex items-center bg-[#C2C2C2] text-[#323232] border-2 border-black rounded pl-2 pr-1 py-[4px] text-[17px] font-semibold ml-3">
                         Répondre <img src={IconFeather} alt="Répondre" className="w-[29px] h-[29px]" />
