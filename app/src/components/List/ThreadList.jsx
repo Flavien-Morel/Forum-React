@@ -13,7 +13,7 @@ import IconBook from "../../assets/img/HomePage/Icon/book.png";
 import IconFeather from "../../assets/img/HomePage/Icon/feather.png";
 import IconBarrier from "../../assets/img/ThreadPage/Barrier.webp"
 
-const ThreadList = ({ key = 0, userId = "null", dateFilter = "desc", categoryFilter = "null", search ="null", threadsLimit = "null" }) => {
+const ThreadList = ({ key = 0, userId = "null", dateFilter = "desc", categoryFilter = "null", search ="", threadsLimit = "null" }) => {
   const [threads, setThreads] = useState([]);
   const [commentCounts, setCommentCounts] = useState({});
   const [loading, setLoading] = useState(true);
