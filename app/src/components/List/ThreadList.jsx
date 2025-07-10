@@ -70,13 +70,6 @@ const ThreadList = ({ key = 0, userId = "null", dateFilter = "desc", categoryFil
     setEditingThreadId(null);
   };
 
-  const countComments = async (threadId) => {
-    const comments = await getComments(threadId);
-    console.log(comments.length)
-    return comments.length;
-  };
-
-
   if (loading) return <div className="text-white p-4">Chargement...</div>;
 
   return (
