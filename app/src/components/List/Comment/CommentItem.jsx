@@ -32,6 +32,7 @@ const CommentItem = forwardRef(({
   depth,
   showSvg = false,
   setSidebarCommentId,
+  sidebarCommentId,
   setClosePanelSlide,
 }, ref) => {
   const [replyContent, setReplyContent] = useState("");
@@ -146,10 +147,18 @@ const CommentItem = forwardRef(({
                            !isProfile
                              ? () => { toggleReplies(comment.id);
 
-                                       if (depth === 4 && comment.parentId) {
-                                         setSidebarCommentId(comment.parentId);
-                                         setClosePanelSlide(false); // 💥 on ouvre tout de suite
-                                       }}
+                                       if (comment.depth === 4 && comment.parentId) {
+                                        if (sidebarCommentId === comment.parentId) {
+                                          // Ferme le panneau si c’est déjà ouvert sur ce commentaire
+                                          setClosePanelSlide(true);
+                                          setSidebarCommentId(null);
+                                        } else {
+                                          // Sinon, on ouvre normalement
+                                          setSidebarCommentId(comment.parentId);
+                                          setClosePanelSlide(false);
+                                        }
+                                       }
+                                    }
                              : () => {
                                        const url = `/thread/${comment.threadId}?action=toggle#comment-${comment.id}`;
                                        window.location.href = url;

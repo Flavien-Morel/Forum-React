@@ -38,8 +38,6 @@ export const getLikeCount = ( params ) => {
 
   let commentRef;
 
-  console.log("Valeur", threadId, commentId)
-
   if (commentId != null) {
     commentRef = doc(db, "threads", threadId, "comments", commentId);
   } else {

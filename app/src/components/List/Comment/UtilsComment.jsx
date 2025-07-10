@@ -14,7 +14,7 @@ export const buildVisibleCommentsList = (
     result.push({ ...comment, depth });
 
     if (depth === 4 && comment.parentId != null) {
-      sidebarParentRef.current = comment.parentId;
+      //sidebarParentRef.current = comment.parentId;
       return;
     }
 
@@ -22,7 +22,7 @@ export const buildVisibleCommentsList = (
       const children = comments.filter(c => c.parentId === comment.id);
       children.forEach(child => addWithChildren(child, depth + 1));
     }
-  };
+  };                  
 
   const parents = comments.filter(c => c.parentId === commentId);
   parents.forEach(parent => addWithChildren(parent));

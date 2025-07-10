@@ -38,7 +38,7 @@ const usePanelSlide = ({ comments, openReplies }) => {
         setClosePanelSlide(false);
       }, 50);
     }
-  }, [comments, openReplies]);
+  }, [openReplies]);
 
   //Management Close
   useEffect(() => {

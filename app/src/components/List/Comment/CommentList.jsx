@@ -143,6 +143,7 @@ const CommentsList = ({ threadId, userId = "null", dateFilter = "desc", setDateF
             depth,
             showSvg: comment.showSvg ?? comment.parentId !== null,
             setSidebarCommentId,
+            sidebarCommentId,
             setClosePanelSlide,
           }}
         />
