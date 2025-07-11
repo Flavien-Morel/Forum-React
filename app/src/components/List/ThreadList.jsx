@@ -13,7 +13,7 @@ import IconBook from "../../assets/img/HomePage/Icon/book.png";
 import IconFeather from "../../assets/img/HomePage/Icon/feather.png";
 import IconBarrier from "../../assets/img/ThreadPage/Barrier.webp"
 
-const ThreadList = ({ key = 0, userId = "null", dateFilter = "desc", categoryFilter = "", threadsLimit = "null" }) => {
+const ThreadList = ({ key = 0, userId = "null", dateFilter = "desc", categoryFilter = "null", search ="", threadsLimit = "null" }) => {
   const [threads, setThreads] = useState([]);
   const [commentCounts, setCommentCounts] = useState({});
   const [loading, setLoading] = useState(true);
@@ -26,7 +26,7 @@ const ThreadList = ({ key = 0, userId = "null", dateFilter = "desc", categoryFil
   useEffect(() => {
     const fetchThreads = async () => {
       try {
-        const data = await GetThreads(userId, dateFilter, threadsLimit);
+        const data = await GetThreads(userId, dateFilter, categoryFilter, search, threadsLimit);
         setThreads(data);
         const fetchCommentsCounts = async (threadsData) => {
         const counts = {};
@@ -49,7 +49,7 @@ const ThreadList = ({ key = 0, userId = "null", dateFilter = "desc", categoryFil
     };
 
     fetchThreads();
-  }, [dateFilter, key]);
+  }, [dateFilter, categoryFilter, search, key]);
 
   const handleDelete = async (threadId) => {
     if (!window.confirm("Confirmer la suppression du thread ?")) return;
@@ -80,7 +80,7 @@ const ThreadList = ({ key = 0, userId = "null", dateFilter = "desc", categoryFil
         const isAuthor = user?.uid === thread.authorId && location.pathname === '/profile';
 
         return (
-          <div key={thread.id} className="thread-backround border-4 border-black bg-cover bg-center rounded-lg shadow-lg px-4 pt-6 mb-3" style={{ backgroundImage: `url('${BackroundInfo}')`, imageRendering: "crisp-edges" }}
+          <div key={thread.id} className="thread-backround border-4 border-black bg-cover bg-center rounded-lg shadow-lg px-4 pt-6 mb-3" style={{ backgroundImage: `url('${BackroundInfo}')`, imageRendering: "pixelated" }}
                onClick={() => navigate(`/thread/${thread.id}`)}
           >
             <div className="thread border-4 border-black p-3 rounded-lg font-bold bg-[#A09172aa] text-[#cfcfcf] relative mb-6">

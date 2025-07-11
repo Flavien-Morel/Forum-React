@@ -33,25 +33,33 @@ export const updatelike = async (params) => {
   }
 };
 
-export const getLikeCount = ( params ) => {
-     const { threadId, commentId = null, setLikeCount } = params;
+export const getLikeCount = (params) => {
+  const { threadId, commentId = null, setLikeCount } = params;
+
+  // 🔐 SECURITÉ : threadId est obligatoire
+  if (!threadId) {
+    console.error("getLikeCount: threadId est manquant");
+    return () => {}; // retourne une fonction vide (évite crash dans useEffect cleanup)
+  }
 
   let commentRef;
 
-  if (commentId != null) {
+  if (commentId !== null) {
     commentRef = doc(db, "threads", threadId, "comments", commentId);
   } else {
     commentRef = doc(db, "threads", threadId);
   }
- 
-     const unsubscribe = onSnapshot(commentRef, (docSnap) => {
-       if (docSnap.exists()) {
-         const data = docSnap.data();
-         const likes = data.likes || [];
- 
-         setLikeCount(likes.length);
-       }
-     });
- 
-     return () => unsubscribe();
+
+  const unsubscribe = onSnapshot(commentRef, (docSnap) => {
+    if (docSnap.exists()) {
+      const data = docSnap.data();
+      const likes = data.likes || [];
+
+      setLikeCount(likes.length);
+    } else {
+      setLikeCount(0);
+    }
+  });
+
+  return () => unsubscribe(); // <- pour cleanup dans useEffect
 };

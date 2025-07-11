@@ -30,7 +30,7 @@ export default function Home() {
       {/* Hero */}
       <section
         className="flex items-center justify-center min-h-[220px] bg-cover bg-center bg-no-repeat border-4 border-black rounded-2xl mx-[10vw] my-20 p-3 max-w-[90vw] w-full"
-        style={{ imageRendering: "crisp-edges",
+        style={{ imageRendering: "pixelated",
                  backgroundImage: `url('${BackroundHeader}')`
          }}
       >
@@ -53,7 +53,7 @@ export default function Home() {
       {/* Main */}
       <main
         className="w-[75%] mx-auto p-5 mb-10 bg-cover bg-center rounded-lg border-4 border-[#333]"
-        style={{ imageRendering: "crisp-edges",
+        style={{ imageRendering: "pixelated",
                  backgroundImage: `url('${BackroundPost}')`
          }}
       >
