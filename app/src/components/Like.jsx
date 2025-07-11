@@ -4,20 +4,25 @@ import { getLikeCount, updatelike } from "../Backend/Likes/CrudLikes"
 
 import IconXp from "../assets/img/HomePage/Icon/xp.png";
 
-const LikePanel = ({ threadId, commentId = null, userId, }) => {
+const LikePanel = ({ threadId, commentId = undefined, userId, }) => {
   const [likeCount, setLikeCount] = useState(0);
-
+  
   useEffect(() => {
-    if (!threadId && !commentId || !userId) return;
-
-    const params = {
-      threadId: threadId,
-      commentId: commentId,
-      setLikeCount: setLikeCount,
+    if ((!threadId && !commentId) || !userId) return;
+  
+    const unsubscribe = getLikeCount({
+      threadId,
+      commentId,
+      setLikeCount
+    });
+  
+    return () => {
+      if (typeof unsubscribe === 'function') {
+        unsubscribe(); // nettoie l'écouteur si défini
+      }
     };
-    getLikeCount(params)
-
   }, [threadId, commentId, userId]);
+
 
   const toggleLike = async () => {
     if (!userId) return;
