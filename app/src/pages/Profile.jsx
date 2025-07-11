@@ -1,12 +1,15 @@
 import React, { useEffect, useState, Suspense } from 'react';
+
+//Component
 import Navbar from "../components/Navbar";
 const ThreadList = React.lazy(() => import('../components/List/ThreadList'));
 const CommentsList = React.lazy(() => import('../components/List/Comment/CommentList'));
 
+//Backend
 import { logout, onAuthChange } from "../Backend/Auth/Auth";
 import { CreateThreads } from "../Backend/Threads/CrudThreads";
 
-// Exemple d'import d'image (à adapter selon votre structure)
+// img
 import Backround from "../assets/img/Components/Backround.webp";
 import BackroundProfile from "../assets/img/ProfilePage/Top_Craft.webp";
 import BackroundPostEdit from "../assets/img/ProfilePage/smithing_table_side.webp";
@@ -25,6 +28,7 @@ export default function Profile() {
 
 const [refreshKey, setRefreshKey] = useState(0);
 
+//Send
 const handleSubmit = () => {
   if (!title || !content || !user || !category) {
     alert("Remplis tous les champs");
@@ -46,6 +50,7 @@ const handleSubmit = () => {
     return () => unsubscribe();
   }, []);
   
+  //Render
   return (
     <div
       className="min-h-screen text-[#121212] bg-cover flex gap-[2%] flex-wrap content-start"
@@ -58,7 +63,7 @@ const handleSubmit = () => {
       {/* Navbar */}
       <Navbar />
 
-      {/* Post + Profile */}
+      {/* Profile */}
       <section className="grid grid-cols-1 md:grid-cols-2 gap-10 p-4 w-full">
         <div className="p-4 rounded-lg bg-cover bg-center bg-no-repeat border-4 border-black"
              style={{ imageRendering: "pixelated",
@@ -68,10 +73,6 @@ const handleSubmit = () => {
             <h2 className="font-bold  flex items-center bg-[#C2C2C2] text-[#323232] border-4 border-black rounded-lg pl-1 mb-3 text-[25px] w-[21%]">Crée un post</h2>
 
             <div className="flex gap-4 mb-4">
-              <div className="w-20 h-20 rounded-xl text-[#323232] border border-black bg-[#8A8A8A] flex items-center justify-center text-2xl">
-                +
-              </div>
-
               <div className="flex flex-col flex-1 gap-2">
                 <input
                   type="text"
@@ -123,7 +124,7 @@ const handleSubmit = () => {
             <div className="flex gap-4 w-full">
             <img src={user ? user.photoURL : "..."} className="w-20 h-20 mb-6 rounded-xl border border-black bg-[#8A8A8A] text-[#323232] flex items-center justify-center text-2xl"/>
 
-            {/* Pseudo */}
+            {/* Username */}
             <div className="text-left ml-16 w-[84%]">
               <div className="bg-[#C2C2C2] text-[#323232] px-4 py-2 rounded-xl border border-black mb-2">
                 Pseudo : {user ? user.displayName : "Chargement..."}
@@ -139,7 +140,7 @@ const handleSubmit = () => {
             </div>
             
 
-            {/* Déconnexion */}
+            {/* logout */}
             <button className="bg-[#C2C2C2] text-[#323232] px-6 py-2 rounded-xl border border-black hover:bg-gray-200 transition mt-auto mr-auto"
                     onClick={async () => {
                       try {

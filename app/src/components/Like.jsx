@@ -3,6 +3,7 @@ import { getLikeCount, updatelike } from "../Backend/Likes/CrudLikes"
 
 import IconXp from "../assets/img/HomePage/Icon/xp.webp";
 
+//Like
 const LikePanel = ({ threadId, commentId = undefined, userId = null, }) => {
   const [likeCount, setLikeCount] = useState(0);
   

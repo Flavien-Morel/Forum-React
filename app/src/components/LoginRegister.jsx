@@ -1,7 +1,7 @@
-// src/components/Auth.jsx
 import { useEffect, useState } from "react";
 import { login, onAuthChange } from "../Backend/Auth/Auth";
 
+//login
 export default function LoginRegister() {
   const [user, setUser] = useState(null);
 
@@ -10,6 +10,7 @@ export default function LoginRegister() {
     return () => unsubscribe();
   }, []);
 
+  //Render
   return (
     <div>
       {user ? (

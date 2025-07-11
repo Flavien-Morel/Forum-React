@@ -79,7 +79,7 @@ export default function CommentHead({
             </div>
           </div>
 
-          {/* Zone de commentaire */}
+          {/* Zone Comment */}
           {!isProfile ? (
           <div className="p-4 ml-8">
             <textarea

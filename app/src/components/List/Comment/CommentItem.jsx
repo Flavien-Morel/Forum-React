@@ -141,7 +141,7 @@ const CommentItem = forwardRef(({
 
             {/* Actions */}
             <div className="thread-actions flex items-center justify-between gap-4 px-2 py-1">
-              <LikePanel threadId={isProfile ? comment.threadId : threadId} commentId={comment.id} userId={user.uid}/>
+              <LikePanel threadId={isProfile ? comment.threadId : threadId} commentId={comment.id} userId={userId}/>
               <div className="message-btn-container flex items-center">
                 <button onClick={
                            !isProfile
@@ -149,11 +149,9 @@ const CommentItem = forwardRef(({
 
                                        if (comment.depth === 4 && comment.parentId) {
                                         if (sidebarCommentId === comment.parentId) {
-                                          // Ferme le panneau si c’est déjà ouvert sur ce commentaire
                                           setClosePanelSlide(true);
                                           setSidebarCommentId(null);
                                         } else {
-                                          // Sinon, on ouvre normalement
                                           setSidebarCommentId(comment.parentId);
                                           setClosePanelSlide(false);
                                         }

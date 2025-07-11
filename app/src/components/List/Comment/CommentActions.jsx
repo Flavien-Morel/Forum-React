@@ -15,10 +15,7 @@ export const handleDeleteComment = async (threadId, commentId, comments, setComm
   }
 };
 
-/**
- * Met à jour un commentaire existant
- */
-
+//Update Comment
 export const handleUpdate = async ({ threadId, commentId, editForm, comments, setComments, setEditingCommentId }) => {
   try {
     await updateComment(threadId, commentId, editForm);
@@ -30,16 +27,18 @@ export const handleUpdate = async ({ threadId, commentId, editForm, comments, se
   }
 };
 
-/**
- * Ajoute une réponse à un commentaire
- */
+//Request Comment 
 export const handleReply = async ({ threadId, parentId, replyContent, setReplyContent, setReplyTo, Filtre, userId, setComments }) => {
   const user = getAuth().currentUser;
+  if (!user) {
+    alert("Veulliez vous connecter");
+    return
+  }
   try {
     await addComment(threadId, {
       content: replyContent,
       authorId: user.uid,
-      authorName: user.displayName || "Anonyme",
+      authorName: user.displayName,
       parentId,
       createdAt: new Date(),
     });

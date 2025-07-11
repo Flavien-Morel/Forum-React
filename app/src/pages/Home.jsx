@@ -10,8 +10,6 @@ import BackroundInfo from "../assets/img/HomePage/BackroundInfo.webp";
 import Creeper from "../assets/img/HomePage/Creeper.webp";
 
 import IconBook from "../assets/img/HomePage/Icon/book.webp";
-import IconXp from "../assets/img/HomePage/Icon/xp.webp";
-import IconFeather from "../assets/img/HomePage/Icon/feather.webp";
 import IconBotelxp from "../assets/img/HomePage/Icon/botel-xp.webp";
 
 export default function Home() {
@@ -29,9 +27,9 @@ export default function Home() {
       }}
     >
       {/* Navbar */}
-      <Navbar user={null}/>
+      <Navbar />
 
-      {/* Hero */}
+      {/* Pages Welcome */}
       <section
         className="flex items-center justify-center min-h-[220px] bg-cover bg-center bg-no-repeat border-4 border-black rounded-2xl mx-[10vw] my-20 p-3 max-w-[90vw] w-full"
         style={{ imageRendering: "pixelated",
@@ -110,13 +108,13 @@ export default function Home() {
               </div>
             </div>
           </div>
-          {/* Exemple de thread */}
+          {/* Thread */}
           <Suspense fallback={<div>Chargement...</div>}>
             <ThreadList 
               dateFilter={dateFilter}
               categoryFilter={categoryFilter}
               search={search}
-              threadsLimit={5} // Récupère seulement 10 threads
+              threadsLimit={5}
             />
           </Suspense>
       </main>

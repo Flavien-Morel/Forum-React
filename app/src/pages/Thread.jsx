@@ -65,7 +65,7 @@ export default function Thread() {
       }}
     >
       {/* Navbar */}
-      <Navbar user={null}/>
+      <Navbar />
 
       {/* Hero */}
       <section

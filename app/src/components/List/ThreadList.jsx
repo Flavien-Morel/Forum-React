@@ -51,6 +51,7 @@ const ThreadList = ({ key = 0, userId = "null", dateFilter = "desc", categoryFil
     fetchThreads();
   }, [dateFilter, categoryFilter, search, key]);
 
+  //Delete Threads
   const handleDelete = async (threadId) => {
     if (!window.confirm("Confirmer la suppression du thread ?")) return;
     try {
@@ -61,6 +62,7 @@ const ThreadList = ({ key = 0, userId = "null", dateFilter = "desc", categoryFil
     }
   };
 
+  //Update Threads
   const handleUpdate = async (threadId) => {
     await updateThread(threadId, editForm);
     const updated = threads.map(t =>
@@ -72,6 +74,7 @@ const ThreadList = ({ key = 0, userId = "null", dateFilter = "desc", categoryFil
 
   if (loading) return <div className="text-white p-4">Chargement...</div>;
 
+  //Render
   return (
     <div className="space-y-4 p-4">
       {threads.map(thread => {

@@ -25,7 +25,6 @@ export const getComments = async (
         //if (!threads || threads.length === 0) return [];
 
         const threadIds = threads.map(t => t.id).filter(Boolean);
-        console.log(threadIds)
         const chunks = [];
         for (let i = 0; i < threadIds.length; i += 10) {
           chunks.push(threadIds.slice(i, i + 10));

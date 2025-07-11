@@ -51,6 +51,7 @@ export const GetName = async (
   return "error";
 };
 
+//Padding Comment
 export const getPaddingComment = (count) => {
   if (count < 5) return "pt-2 pb-6";
   if (count <= 10) return "pt-24 pb-36";
