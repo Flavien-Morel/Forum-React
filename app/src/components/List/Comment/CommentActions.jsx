@@ -45,7 +45,7 @@ export const handleReply = async ({ threadId, parentId, replyContent, setReplyCo
     });
     setReplyContent("");
     setReplyTo(null);
-    const data = await getComments(threadId, Filtre, userId);
+    const data = await getComments(threadId, Filtre, null, userId);
     setComments(data);
   } catch (err) {
     console.error("Erreur lors de la réponse :", err);

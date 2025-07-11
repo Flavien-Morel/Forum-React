@@ -22,7 +22,7 @@ export default function Profile() {
   
   //Filtre
   const [dateFilter, setDateFilter] = useState('desc');
-  const [categoryFilter, setCategoryFilter] = useState('');
+  const [categoryFilter, setCategoryFilter] = useState("null");
 
   const [title, setTitle] = useState("");
   const [category, setCategory] = useState("");

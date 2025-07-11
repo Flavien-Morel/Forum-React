@@ -51,7 +51,7 @@ const CommentsList = ({ threadId, userId = "null", dateFilter = "desc", setDateF
   useEffect(() => {
     const fetchComments = async () => {
       try {
-        const data = await getComments(threadId, dateFilter, userId);
+        const data = await getComments(threadId, dateFilter, categoryFilter, userId);
         setComments(data);
       } catch (err) {
         console.error("Erreur chargement commentaires :", err);

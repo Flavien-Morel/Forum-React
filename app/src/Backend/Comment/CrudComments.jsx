@@ -1,10 +1,13 @@
+import { useState } from "react"
 import { collection, collectionGroup, addDoc, getDocs, doc, deleteDoc, updateDoc, query, orderBy, where } from "firebase/firestore";
 import { db } from "../../Config/firebaseConfig";
+import { GetThreads } from "../Threads/CrudThreads";
 
 // 🔄 Lire les commentaires
 export const getComments = async (
   threadId = null, 
   Filtre = "desc",
+  category = "null",
   userId = null,
   commentThreadList = null
 ) => {
@@ -12,24 +15,63 @@ export const getComments = async (
     const constraints = [orderBy("createdAt", Filtre)];
     let q;
 
-    if (commentThreadList) {
-      q = query(collection(db, "threads", commentThreadList, "comments"), ...constraints);
-    } else if (userId && userId !== "null") {
-      constraints.push(where("authorId", "==", userId));
-      q = query(collectionGroup(db, "comments"), ...constraints);
-    } else if (threadId) {
-      q = query(collection(db, "threads", threadId, "comments"), ...constraints);
-    } else {
-      throw new Error("Aucun identifiant valide fourni pour récupérer les commentaires.");
-    }
-    const snapshot = await getDocs(q);
+    //console.log("Params getComments:", { threadId, userId, category, commentThreadList });
 
+    if (userId && userId !== "null") {
+      constraints.push(where("authorId", "==", userId));
+
+      if (category !== "null") {
+        const threads = await GetThreads("null", "desc", category);
+        //if (!threads || threads.length === 0) return [];
+
+        const threadIds = threads.map(t => t.id).filter(Boolean);
+        console.log(threadIds)
+        const chunks = [];
+        for (let i = 0; i < threadIds.length; i += 10) {
+          chunks.push(threadIds.slice(i, i + 10));
+        }
+
+        const commentResults = await Promise.all(chunks.map(async (chunk) => {
+          const q = query(
+            collectionGroup(db, "comments"),
+            where("threadId", "in", chunk),
+            where("authorId", "==", userId),
+            orderBy("createdAt", Filtre)
+          );
+          const snapshot = await getDocs(q);
+          return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+        }));
+
+        return commentResults.flat();
+      } else {
+        q = query(collectionGroup(db, "comments"), ...constraints);
+      }
+    }
+
+    else if (threadId) {
+      q = query(collection(db, "threads", threadId, "comments"), ...constraints);
+    }
+
+    else if (commentThreadList) {
+      q = query(collection(db, "threads", commentThreadList, "comments"), ...constraints);
+    }
+
+    else {
+      throw new Error("Aucun identifiant fourni pour récupérer les commentaires.");
+    }
+
+    if (!q) return [];
+
+    const snapshot = await getDocs(q);
     return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+
   } catch (err) {
     console.error("❌ Erreur getComments :", err);
     throw err;
   }
 };
+
+
 
 // ✅ Ajouter un commentaire
 export const addComment = async (threadId, comment) => {

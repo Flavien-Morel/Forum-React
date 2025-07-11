@@ -66,9 +66,12 @@ export default function CommentHead({
                     onChange={(e) => setCategoryFilter(e.target.value)}
                     className="border-black border-2 rounded-[15px] px-2 py-1 mx-2 bg-[#8A8A8A]"
                   >
-                    <option value="">Toutes les catégories</option>
-                    <option value="Prison">Prison</option>
-                    <option value="Bedwars">Bedwars</option>
+                    <option value="null">Toutes les catégories</option>
+                    <option value="Survie">Survie</option>
+                    <option value="Créatif">Créatif</option>
+                    <option value="Aventure">Aventure</option>
+                    <option value="Hardcore">Hardcore</option>
+                    <option value="Minijeux">Minijeux</option>
                     <option value="Serveur">Serveur</option>
                   </select>
                 </div>

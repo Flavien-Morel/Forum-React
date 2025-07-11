@@ -27,7 +27,7 @@ export const GetName = async (
   if (commentsThreadListId !== "null") {
     let commentMap = {};
 
-    const commentThreadList = await getComments(undefined, "desc", undefined, commentsThreadListId);
+    const commentThreadList = await getComments(undefined, "desc", null, undefined, commentsThreadListId);
     const buildCommentMap = (commentThreadList) => {
       const map = {};
       commentThreadList.forEach(comment => {

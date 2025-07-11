@@ -65,7 +65,7 @@ export const GetThreads = async (
   userId = "null",
   Filtre = "desc",
   category,
-  search,
+  search = "",
   threadsLimit = null,
   threadId = null 
 ) => {
@@ -86,6 +86,7 @@ export const GetThreads = async (
     const constraints = [];
 
     if (category !== "null") {
+      console.log(category)
       constraints.push(where("category", "==", category))
     }
 
@@ -106,6 +107,10 @@ export const GetThreads = async (
     }
 
     const snapshot = await getDocs(q);
+
+    console.log(snapshot.docs.map(doc => ({
+      id: doc.id,
+      ...doc.data()})))
 
     return snapshot.docs.map(doc => ({
       id: doc.id,
