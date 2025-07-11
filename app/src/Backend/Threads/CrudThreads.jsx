@@ -90,10 +90,6 @@ export const GetThreads = async (
       constraints.push(where("category", "==", category))
     }
 
-    if (search !== "") {
-      constraints.push(where("title", "==", search))
-    }
-
     if (userId !== "null") {
       constraints.push(where("authorId", "==", userId));
     }
@@ -102,20 +98,26 @@ export const GetThreads = async (
 
     let q = query(collection(db, "threads"), ...constraints);
 
-    if (threadsLimit && typeof threadsLimit === "number" && threadsLimit > 0) {
+    if (threadsLimit && typeof threadsLimit === "number" && threadsLimit > 0 && search == "") {
       q = query(q, limit(threadsLimit));
     }
 
     const snapshot = await getDocs(q);
 
-    console.log(snapshot.docs.map(doc => ({
-      id: doc.id,
-      ...doc.data()})))
-
-    return snapshot.docs.map(doc => ({
+    const result = snapshot.docs.map(doc => ({
       id: doc.id,
       ...doc.data()
     }));
+
+    if (search !== "") {
+      const searchLower = search.toLowerCase();
+      const filtres = result.filter(item =>
+        item.title.toLowerCase().includes(searchLower)
+      );
+      return filtres;
+    } else {
+      return result
+    }
 
   } catch (err) {
     console.error("❌ Erreur de lecture Firestore :", err);
