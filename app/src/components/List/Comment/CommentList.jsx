@@ -168,7 +168,7 @@ const CommentsList = ({ threadId, userId = "null", dateFilter = "desc", setDateF
             key={index}
             className={`bg-center bg-cover bg-no-repeat rounded-lg center ${getPaddingComment(group.length)}`}
             style={{
-              imageRendering: "crisp-edges",
+              imageRendering: "pixelated",
               backgroundImage: `url(${BackroundThreads})`,
               backgroundSize: "100% 100%",
             }}
@@ -194,7 +194,7 @@ const CommentsList = ({ threadId, userId = "null", dateFilter = "desc", setDateF
           <div
             className={`bg-center bg-cover bg-no-repeat rounded-lg center`}
             style={{
-              imageRendering: "crisp-edges",
+              imageRendering: "pixelated",
               backgroundImage: `url(${BackroundThreads})`,
               backgroundSize: "100% 100%",
             }}

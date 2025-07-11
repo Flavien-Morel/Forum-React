@@ -56,6 +56,7 @@ export default function Thread() {
         fontFamily: "'Pixelify SemiBold', Arial, sans-serif",
         backgroundImage: `url('${Backround}')`,
         backgroundSize: "128px 128px",
+        imageRendering: "pixelated",
       }}
     >
       {/* Navbar */}

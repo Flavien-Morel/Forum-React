@@ -66,7 +66,7 @@ const handleSubmit = () => {
       {/* Post + Profile */}
       <section className="grid grid-cols-1 md:grid-cols-2 gap-10 p-4 w-full">
         <div className="p-4 rounded-lg bg-cover bg-center bg-no-repeat border-4 border-black"
-             style={{ imageRendering: "crisp-edges",
+             style={{ imageRendering: "pixelated",
              backgroundImage: `url('${BackroundPostEdit}')`
              }}
         >
@@ -118,7 +118,7 @@ const handleSubmit = () => {
         </div>
 
         <div className="p-4 rounded-lg bg-cover bg-center bg-no-repeat border-4 border-black flex flex-col h-full"
-             style={{ imageRendering: "crisp-edges",
+             style={{ imageRendering: "pixelated",
              backgroundImage: `url('${BackroundProfile}')`
              }}
         >
@@ -161,7 +161,7 @@ const handleSubmit = () => {
 
       {/* Mes posts */}
     <section className="p-4 m-4 w-full rounded-lg bg-cover bg-no-repeat border-4 border-black"
-         style={{ imageRendering: "crisp-edges",
+         style={{ imageRendering: "pixelated",
          backgroundImage: `url('${BackroundPost}')`
          }}
     >
