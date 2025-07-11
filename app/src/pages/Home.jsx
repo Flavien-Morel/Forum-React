@@ -1,18 +1,18 @@
-import React, { useState } from "react";
+import React, { useState, Suspense } from "react";
 import Navbar from "../components/Navbar";
-import ThreadList from "../components/List/ThreadList";
+const ThreadList = React.lazy(() => import('../components/List/ThreadList'));
 
 // Exemple d'import d'image (à adapter selon votre structure)
-import Backround from "../assets/img/Components/Backround.png";
-import BackroundHeader from "../assets/img/HomePage/BackroundHeader.png";
-import BackroundPost from "../assets/img/HomePage/BackroundPost.png";
+import Backround from "../assets/img/Components/Backround.webp";
+import BackroundHeader from "../assets/img/HomePage/BackroundHeader.webp";
+import BackroundPost from "../assets/img/HomePage/BackroundPost.webp";
 import BackroundInfo from "../assets/img/HomePage/BackroundInfo.webp";
-import Creeper from "../assets/img/HomePage/Creeper.png";
+import Creeper from "../assets/img/HomePage/Creeper.webp";
 
-import IconBook from "../assets/img/HomePage/Icon/book.png";
-import IconXp from "../assets/img/HomePage/Icon/xp.png";
-import IconFeather from "../assets/img/HomePage/Icon/feather.png";
-import IconBotelxp from "../assets/img/HomePage/Icon/botel-xp.png";
+import IconBook from "../assets/img/HomePage/Icon/book.webp";
+import IconXp from "../assets/img/HomePage/Icon/xp.webp";
+import IconFeather from "../assets/img/HomePage/Icon/feather.webp";
+import IconBotelxp from "../assets/img/HomePage/Icon/botel-xp.webp";
 
 export default function Home() {
   const [categoryFilter, setCategoryFilter] = useState("null")
@@ -111,12 +111,14 @@ export default function Home() {
             </div>
           </div>
           {/* Exemple de thread */}
-          <ThreadList 
-            dateFilter={dateFilter}
-            categoryFilter={categoryFilter}
-            search={search}
-            threadsLimit={5} // Récupère seulement 10 threads
-          />
+          <Suspense fallback={<div>Chargement...</div>}>
+            <ThreadList 
+              dateFilter={dateFilter}
+              categoryFilter={categoryFilter}
+              search={search}
+              threadsLimit={5} // Récupère seulement 10 threads
+            />
+          </Suspense>
       </main>
 
       {/*Info Utiles */}
@@ -182,101 +184,6 @@ export default function Home() {
       <footer className="text-center py-5 bg-[#f0f0f0] text-[#888] w-full h-[5%]">
         Forum Minecraft &copy; 2025
       </footer>
-    </div>
-  );
-}
-
-// Composant Thread pour un sujet du forum
-function Thread({ title, meta, excerpt }) {
-  return (
-    <div
-    className="thread-backround border-4 border-black bg-cover bg-center rounded-lg shadow-lg px-4 pt-6 mb-3"
-    style={{ imageRendering: "crisp-edges",
-             backgroundImage: `url('${BackroundInfo}')`
-    }}>
-
-      <div className="thread border-4 border-black p-3 rounded-lg font-bold bg-[#A09172aa] text-[#cfcfcf] relative mb-6">
-        <div className="thread-title text-[30px] font-bold text-[#D0FA98] mb-1"
-             style={{ textShadow: `
-                        1px 1px 0 #302101,
-                        -1px 1px 0 #302101,
-                        1px -1px 0 #302101,
-                        -1px -1px 0 #302101,
-                        0 1px 0 #302101,
-                        1px 0 0 #302101,
-                        0 -1px 0 #302101,
-                        -1px 0 0 #302101
-                      `
-              }}>
-          {title}
-        </div>
-        <div className="thread-meta text-[22px] text-[#66B152] mb-2"
-             style={{ textShadow: `
-                        1px 1px 0 #392604,
-                        -1px 1px 0 #392604,
-                        1px -1px 0 #392604,
-                        -1px -1px 0 #392604,
-                        0 1px 0 #392604,
-                        1px 0 0 #392604,
-                        0 -1px 0 #392604,
-                        -1px 0 0 #392604
-                      `}}>
-          {meta}
-        </div>
-        <div className="thread-excerpt text-[25px] text-[#675C43] mb-2 drop-shadow"
-             style={{ textShadow: `
-                        2px 2px 0 #A09172,
-                        -2px 2px 0 #A09172,
-                        2px -2px 0 #A09172,
-                        -2px -2px 0 #A09172,
-                        0 2px 0 #A09172,
-                        2px 0 0 #A09172,
-                        0 -2px 0 #A09172,
-                        -2px 0 0 #A09172
-                      `}}>
-          {excerpt}
-        </div>
-        {/* Actions (exemple) */}
-        <div className="thread-actions flex items-center justify-between gap-4 px-2 py-1">
-          <div className="eyes-counter flex items-center bg-[#C2C2C2] border-2 border-black rounded px-2 py-1 text-[#89ED37] text-[17px] cursor-pointer"
-               style={{ textShadow: `
-                        1px 1px 0 #213D09,
-                        -1px 1px 0 #213D09,
-                        1px -1px 0 #213D09,
-                        -1px -1px 0 #213D09,
-                        0 1px 0 #213D09,
-                        1px 0 0 #213D09,
-                        0 -1px 0 #213D09,
-                        -1px 0 0 #213D09
-                      `}}>
-            <img src={IconXp} alt="Vue" className="w-[28px] h-[28px] mr-1" />
-            120
-          </div>
-          <div className="message-btn-container flex items-center">
-            <button className="message-btn flex items-center bg-[#C2C2C2] text-[#323232] border-2 border-black rounded px-2 py-1 text-[17px] font-semibold">
-              Message
-              <img src={IconBook} alt="Msg" className="w-[25px] h-[25px] mr-1 ml-1" />
-              <span className="text-[#89ED37] py-px rounded-full ml-1 text-[17px]"
-                    style={{ textShadow: `
-                        1px 1px 0 #213D09,
-                        -1px 1px 0 #213D09,
-                        1px -1px 0 #213D09,
-                        -1px -1px 0 #213D09,
-                        0 1px 0 #213D09,
-                        1px 0 0 #213D09,
-                        0 -1px 0 #213D09,
-                        -1px 0 0 #213D09
-                      `}}>
-                5
-              </span>
-            </button>
-            <button className="reply-btn flex items-center bg-[#C2C2C2] text-[#323232] border-2 border-black rounded pl-2 pr-1 py-[4px] text-[17px] font-semibold ml-3">
-              Répondre
-              <img src={IconFeather} alt="Répondre" className="w-[29px] h-[29px]" />
-            </button>
-          </div>
-        </div>
-      </div>
     </div>
   );
 }

@@ -1,7 +1,7 @@
 import React from "react";
 
-import logo from "../assets/img/Components/Logo.png";
-import Banner from "../assets/img/Components/Green NavBar.png";
+import logo from "../assets/img/Components/Logo.webp";
+import Banner from "../assets/img/Components/Green NavBar.webp";
 import LoginRegister from "./LoginRegister";
 
 const Navbar = () =>{

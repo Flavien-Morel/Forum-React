@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { getLikeCount, updatelike } from "../Backend/Likes/CrudLikes"
 
-import IconXp from "../assets/img/HomePage/Icon/xp.png";
+import IconXp from "../assets/img/HomePage/Icon/xp.webp";
 
 const LikePanel = ({ threadId, commentId = undefined, userId, }) => {
   const [likeCount, setLikeCount] = useState(0);

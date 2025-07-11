@@ -6,8 +6,8 @@ import { NameTile, handleUpdate, handleReply, } from "./CommentActions.jsx";
 import LikePanel from "../../Like.jsx"
 
 //img
-import IconBook from "../../../assets/img/HomePage/Icon/book.png";
-import IconFeather from "../../../assets/img/HomePage/Icon/feather.png";
+import IconBook from "../../../assets/img/HomePage/Icon/book.webp";
+import IconFeather from "../../../assets/img/HomePage/Icon/feather.webp";
 import IconBarrier from "../../../assets/img/ThreadPage/Barrier.webp"
 
 const CommentItem = forwardRef(({

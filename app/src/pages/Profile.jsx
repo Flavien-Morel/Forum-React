@@ -1,21 +1,16 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, Suspense } from 'react';
 import Navbar from "../components/Navbar";
-import ThreadList from '../components/List/ThreadList';
-import CommentsList from '../components/List/Comment/CommentList';
+const ThreadList = React.lazy(() => import('../components/List/ThreadList'));
+const CommentsList = React.lazy(() => import('../components/List/Comment/CommentList'));
 
 import { logout, onAuthChange } from "../Backend/Auth/Auth";
 import { CreateThreads } from "../Backend/Threads/CrudThreads";
 
 // Exemple d'import d'image (à adapter selon votre structure)
-import Backround from "../assets/img/Components/Backround.png";
-import BackroundProfile from "../assets/img/ProfilePage/Top_Craft.png";
-import BackroundPostEdit from "../assets/img/ProfilePage/smithing_table_side.png";
-import BackroundPost from "../assets/img/HomePage/BackroundPost.png";
-import BackroundThreads from "../assets/img/ThreadPage/BackroundThread.png";
-
-import IconBook from "../assets/img/HomePage/Icon/book.png";
-import IconXp from "../assets/img/HomePage/Icon/xp.png";
-import IconFeather from "../assets/img/HomePage/Icon/feather.png";
+import Backround from "../assets/img/Components/Backround.webp";
+import BackroundProfile from "../assets/img/ProfilePage/Top_Craft.webp";
+import BackroundPostEdit from "../assets/img/ProfilePage/smithing_table_side.webp";
+import BackroundPost from "../assets/img/HomePage/BackroundPost.webp";
 
 export default function Profile() {
   const [user, setUser] = useState(null);
@@ -37,7 +32,7 @@ const handleSubmit = () => {
   }
   CreateThreads(title, user.uid, user.displayName, "https://", category, content)
     .then(() => {
-      setRefreshKey(prev => prev + 1); // Incrémente la clé pour forcer le rafraîchissement
+      setRefreshKey(prev => prev + 1);
       setTitle("");
       setContent("");
       setCategory("");
@@ -61,7 +56,7 @@ const handleSubmit = () => {
       }}
     >
       {/* Navbar */}
-      <Navbar user={null} />
+      <Navbar />
 
       {/* Post + Profile */}
       <section className="grid grid-cols-1 md:grid-cols-2 gap-10 p-4 w-full">
@@ -159,7 +154,7 @@ const handleSubmit = () => {
         </div>
       </section>
 
-      {/* Mes posts */}
+      {/* Threads */}
     <section className="p-4 m-4 w-full rounded-lg bg-cover bg-no-repeat border-4 border-black"
          style={{ imageRendering: "pixelated",
          backgroundImage: `url('${BackroundPost}')`
@@ -168,27 +163,31 @@ const handleSubmit = () => {
 
 
         {user && (
-          <ThreadList 
-            key={refreshKey}
-            userId={user.uid}
-            dateFilter={dateFilter} 
-          />
+          <Suspense fallback={<div>Chargement...</div>}>
+            <ThreadList 
+              key={refreshKey}
+              userId={user.uid}
+              dateFilter={dateFilter} 
+            />
+          </Suspense>
         )}
 
 
 
       </section>
 
-      {/* Mes commentaires */}
+      {/* Comment */}
       <main className="w-[99%] mx-auto px-2 ml-6">
             {user && (
-              <CommentsList 
-                userId={user.uid} 
-                dateFilter={dateFilter} 
-                setDateFilter={setDateFilter}
-                categoryFilter={categoryFilter}
-                setCategoryFilter={setCategoryFilter}
-              />
+              <Suspense fallback={<div>Chargement...</div>}>
+                <CommentsList 
+                  userId={user.uid} 
+                  dateFilter={dateFilter} 
+                  setDateFilter={setDateFilter}
+                  categoryFilter={categoryFilter}
+                  setCategoryFilter={setCategoryFilter}
+                />
+              </Suspense>
             )}
       </main>
 
@@ -197,60 +196,6 @@ const handleSubmit = () => {
         <p>Supprimer définitivement mon compte</p>
         <p className="mt-1">2025 Traveloung - Tous droits réservés</p>
       </footer>
-    </div>
-  );
-}
-
-// Composant Thread pour un sujet du forum
-function Message({meta, excerpt }) {
-  return (
-    <div className="thread border-4 border-black p-3 text-[#000000] relative mb-6 ml-60 mr-60">
-      <div className="thread-meta text-[30px] mb-2 font-bold">
-        {meta}
-      </div>
-      <div className="thread-excerpt text-[25px] mb-2 drop-shadow">
-        {excerpt}
-      </div>
-      {/* Actions (exemple) */}
-      <div className="thread-actions flex items-center justify-between gap-4 px-2 py-1">
-        <div className="eyes-counter flex items-center bg-[#C2C2C2] border-2 border-black rounded px-2 py-1 text-[#89ED37] text-[17px] cursor-pointer"
-             style={{ textShadow: `
-                      1px 1px 0 #213D09,
-                      -1px 1px 0 #213D09,
-                      1px -1px 0 #213D09,
-                      -1px -1px 0 #213D09,
-                      0 1px 0 #213D09,
-                      1px 0 0 #213D09,
-                      0 -1px 0 #213D09,
-                      -1px 0 0 #213D09
-                    `}}>
-          <img src={IconXp} alt="Vue" className="w-[28px] h-[28px] mr-1" />
-          120
-        </div>
-        <div className="message-btn-container flex items-center">
-          <button className="message-btn flex items-center bg-[#C2C2C2] text-[#323232] border-2 border-black rounded px-2 py-1 text-[17px] font-semibold">
-            Message
-            <img src={IconBook} alt="Msg" className="w-[25px] h-[25px] mr-1 ml-1" />
-            <span className="text-[#89ED37] py-px rounded-full ml-1 text-[17px]"
-                  style={{ textShadow: `
-                      1px 1px 0 #213D09,
-                      -1px 1px 0 #213D09,
-                      1px -1px 0 #213D09,
-                      -1px -1px 0 #213D09,
-                      0 1px 0 #213D09,
-                      1px 0 0 #213D09,
-                      0 -1px 0 #213D09,
-                      -1px 0 0 #213D09
-                    `}}>
-              5
-            </span>
-          </button>
-          <button className="reply-btn flex items-center bg-[#C2C2C2] text-[#323232] border-2 border-black rounded pl-2 pr-1 py-[4px] text-[17px] font-semibold ml-3">
-            Répondre
-            <img src={IconFeather} alt="Répondre" className="w-[29px] h-[29px]" />
-          </button>
-        </div>
-      </div>
     </div>
   );
 }

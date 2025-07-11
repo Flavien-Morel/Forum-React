@@ -11,7 +11,7 @@ import usePanelSlide from "./Panel/PanelSlideaction.jsx";
 import { cutComment } from "./UtilsComment.jsx";
 
 //img
-import BackroundThreads from "../../../assets/img/ThreadPage/BackroundThread.png";
+import BackroundThreads from "../../../assets/img/ThreadPage/BackroundThread.webp";
 import CommentHead from "./CommentHead.jsx";
 
 const CommentsList = ({ threadId, userId = "null", dateFilter = "desc", setDateFilter, categoryFilter = "null", setCategoryFilter}) => {

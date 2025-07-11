@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import { getPaddingComment } from "../../../Utils";
 import { buildVisibleCommentsList, cutComment } from "../UtilsComment";
 
-import BackroundThreads from "../../../../assets/img/ThreadPage/BackroundThread.png";
+import BackroundThreads from "../../../../assets/img/ThreadPage/BackroundThread.webp";
 
 
 const ChildrenSidebar = ({

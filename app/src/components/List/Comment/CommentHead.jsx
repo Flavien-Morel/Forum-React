@@ -3,7 +3,7 @@ import { getAuth } from "firebase/auth";
 
 import { addComment } from "../../../Backend/Comment/CrudComments";
 
-import IconFeather from "../../../assets/img/HomePage/Icon/feather.png"; // Ajuste ce chemin si besoin
+import IconFeather from "../../../assets/img/HomePage/Icon/feather.webp"; // Ajuste ce chemin si besoin
 
 export default function CommentHead({
   isProfile,

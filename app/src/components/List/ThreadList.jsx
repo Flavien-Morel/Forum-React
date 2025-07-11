@@ -9,8 +9,8 @@ import { getComments } from "../../Backend/Comment/CrudComments.jsx";
 
 import { FormatDate, updateDate } from "../Utils.jsx"
 
-import IconBook from "../../assets/img/HomePage/Icon/book.png";
-import IconFeather from "../../assets/img/HomePage/Icon/feather.png";
+import IconBook from "../../assets/img/HomePage/Icon/book.webp";
+import IconFeather from "../../assets/img/HomePage/Icon/feather.webp";
 import IconBarrier from "../../assets/img/ThreadPage/Barrier.webp"
 
 const ThreadList = ({ key = 0, userId = "null", dateFilter = "desc", categoryFilter = "null", search ="", threadsLimit = "null" }) => {
@@ -163,7 +163,7 @@ const ThreadList = ({ key = 0, userId = "null", dateFilter = "desc", categoryFil
                               -2px 0 0 #A09172
                             `}}>{thread.content}</div>
                   <div className="thread-actions flex items-center justify-between gap-4 px-2 py-1">
-                    <LikePanel threadId={thread.id} userId={user.uid}/>
+                    <LikePanel threadId={thread.id} userId={userId}/>
                     <div className="message-btn-container flex items-center">
                       <button className="message-btn flex items-center bg-[#C2C2C2] text-[#323232] border-2 border-black rounded px-2 py-1 text-[17px] font-semibold">
                         Message <img src={IconBook} alt="Msg" className="w-[25px] h-[25px] mr-1 ml-1" />
